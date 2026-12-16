@@ -34,6 +34,33 @@
 /* Hijau WhatsApp, bukan jingga aplikasi: inilah satu-satunya tombol
    yang membawa pengguna keluar dari aplikasi. */
 #rkwa .rkwa-kirim{background:#25D366;color:#06281A}
+
+/* Lapisan tunggu saat narasi sedang dibaca AI. Sengaja memakai
+   kerangka yang sama dengan dialog tinjau supaya keduanya terasa
+   satu benda, bukan dua kotak yang kebetulan mirip. */
+#rkwa-muat{position:fixed;inset:0;z-index:99996;display:flex;align-items:center;
+  justify-content:center;padding:20px}
+#rkwa-muat .rkwa-tirai{position:absolute;inset:0;background:rgba(0,0,0,.55);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#rkwa-muat .rkwa-kotak{position:relative;width:min(380px,100%);display:flex;
+  flex-direction:column;gap:11px;padding:22px 24px 18px;border-radius:18px;
+  background:var(--rk-kartu,#fff);box-shadow:var(--rk-naikK);text-align:center;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--rk-tinta)}
+#rkwa-muat b{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
+  font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+#rkwa-muat s{text-decoration:none;font-size:12.5px;line-height:1.5;
+  color:var(--rk-tipis);min-height:38px}
+#rkwa-muat button{align-self:center;border:0;border-radius:999px;padding:9px 20px;
+  cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700}
+#rkwa-muat .rkwa-lanjut{background:#25D366;color:#06281A}
+#rkwa-muat .rkwa-lanjut[hidden]{display:none}
+#rkwa-muat .rkwa-batal{background:none;color:var(--rk-sedang);
+  border:1px solid var(--rk-sekat) !important}
+#rkwa-muat .rkwa-bilah{position:relative;height:4px;border-radius:999px;
+  overflow:hidden;background:color-mix(in srgb,var(--rk-api,#D9540B) 17%,transparent)}
+#rkwa-muat .rkwa-bilah::after{content:"";position:absolute;top:0;bottom:0;left:-42%;
+  width:42%;border-radius:999px;background:var(--rk-api,#D9540B);
+  animation:rkwa-lari 1.3s cubic-bezier(.62,0,.38,1) infinite}
 #rkwa .rkwa-salin:disabled{opacity:.6;cursor:default}
 /* Bilah berjalan dipakai ulang dari dialog narasi masif. */
 #rkwa .rkwa-bilah{position:relative;height:4px;margin-top:9px;border-radius:999px;

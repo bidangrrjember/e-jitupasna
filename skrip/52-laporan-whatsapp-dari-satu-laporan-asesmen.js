@@ -245,14 +245,40 @@ window.rkWaLaporan = (function () {
       });
   }
 
-  /* Halaman sementara di jendela yang baru dibuka. Tanpa ini pengguna
-     menatap tab kosong selama beberapa detik dan mengira macet. */
-  const TUNGGU = '<!DOCTYPE html><meta charset="utf-8">' +
-    '<title>Menyiapkan laporan\u2026<\/title>' +
-    '<body style="margin:0;display:grid;place-items:center;height:100vh;' +
-    'font:15px/1.6 system-ui,sans-serif;color:#4A5A55;background:#F2F6F7">' +
-    '<div style="text-align:center"><b style="font-size:17px;color:#0C1417">' +
-    'Menyiapkan laporan WhatsApp<\/b><br>Sebentar, narasinya sedang dibaca\u2026<\/div>';
+  /* Lapisan tunggu DI DALAM aplikasi. Tab kosong yang menunggu di
+     luar sana membingungkan: pengguna melihat halaman putih tanpa
+     tahu itu bagian dari aplikasinya. */
+  let lapisan = null;
+
+  function tutupMuat() {
+    if (!lapisan) return;
+    document.removeEventListener("keydown", kunciMuat, true);
+    lapisan.remove();
+    lapisan = null;
+  }
+  function kunciMuat(e) {
+    if (e.key === "Escape") { e.preventDefault(); tutupMuat(); }
+  }
+
+  function bukaMuat() {
+    tutupMuat();
+    lapisan = document.createElement("div");
+    lapisan.id = "rkwa-muat";
+    lapisan.innerHTML =
+      '<div class="rkwa-tirai"></div>' +
+      '<div class="rkwa-kotak" role="status" aria-live="polite">' +
+        "<b>Menyiapkan laporan WhatsApp</b>" +
+        '<s class="rkwa-tahap">Narasi pengkajian sedang dibaca\u2026</s>' +
+        '<div class="rkwa-bilah"></div>' +
+        '<button type="button" class="rkwa-lanjut" hidden>Buka WhatsApp</button>' +
+        '<button type="button" class="rkwa-batal">Batal</button>' +
+      "</div>";
+    document.body.appendChild(lapisan);
+    document.addEventListener("keydown", kunciMuat, true);
+    lapisan.querySelector(".rkwa-tirai").addEventListener("click", tutupMuat);
+    lapisan.querySelector(".rkwa-batal").addEventListener("click", tutupMuat);
+    return lapisan;
+  }
 
   /* Jalur utama tombol WhatsApp: langsung ke WhatsApp. */
   function kirim(idx) {
@@ -261,24 +287,37 @@ window.rkWaLaporan = (function () {
     if (!it) return;
     if (!window.rkDokJitupasna || !rkDokJitupasna.alat) return;
 
-    /* Sudah pernah diurai di sesi ini - tidak perlu jendela tunggu,
-       alamatnya bisa disusun seketika. */
+    /* Tidak ada yang perlu dibaca AI - buka seketika, masih di dalam
+       gerakan pengguna, jadi tidak mungkin diblokir. */
     const narasi = teksAman(it.pengkajian);
     if (!narasi || (it.__waUrai && it.__waNarasi === narasi)) {
       window.open(alamatWa(teks(it, it.__waUrai || {})), "_blank", "noopener");
       return;
     }
 
-    let jendela = null;
-    try { jendela = window.open("", "_blank"); } catch (e) {}
-    /* Diblokir penghalang jendela sembulan - jatuh ke dialog, yang
-       tombolnya nanti jadi gerakan pengguna baru dan lolos. */
-    if (!jendela) { buka(idx); return; }
-    try { jendela.document.write(TUNGGU); jendela.document.close(); } catch (e) {}
-
+    const la = bukaMuat();
     siapkanTeks(it).then(function (t) {
-      try { jendela.location.href = alamatWa(t); }
-      catch (e) { jendela.close(); buka(idx); }
+      /* Lapisan sudah ditutup pengguna selagi menunggu - jangan
+         membuka WhatsApp yang tidak lagi dimintanya. */
+      if (lapisan !== la) return;
+      let w = null;
+      try { w = window.open(alamatWa(t), "_blank", "noopener"); } catch (e) {}
+      if (w) { tutupMuat(); return; }
+      /* Diblokir. Lapisannya tidak dibubarkan - ia berubah jadi satu
+         tombol, dan tekanan pada tombol itu gerakan pengguna baru. */
+      const tahap = la.querySelector(".rkwa-tahap");
+      const bilah = la.querySelector(".rkwa-bilah");
+      const lanjut = la.querySelector(".rkwa-lanjut");
+      if (bilah) bilah.remove();
+      if (tahap) tahap.textContent = "Laporannya siap. Peramban menahan jendela baru, jadi bukanya perlu satu tekanan lagi.";
+      if (lanjut) {
+        lanjut.hidden = false;
+        lanjut.addEventListener("click", function () {
+          window.open(alamatWa(t), "_blank", "noopener");
+          tutupMuat();
+        });
+        lanjut.focus();
+      }
     });
   }
 
@@ -394,6 +433,7 @@ window.rkWaLaporan = (function () {
   }
 
   return { kirim: kirim, buka: buka, teks: teks, uraikan: uraikan,
+    tutupMuat: tutupMuat,
     alamatWa: alamatWa, siapkanTeks: siapkanTeks,
     komponenRusak: komponenRusak, lokasi: lokasi };
 })();
