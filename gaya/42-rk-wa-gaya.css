@@ -29,7 +29,11 @@
   font-family:inherit;font-size:12.5px;font-weight:700}
 #rkwa .rkwa-batal{margin-right:auto;background:none;color:var(--rk-sedang);
   border:1px solid var(--rk-sekat) !important}
-#rkwa .rkwa-salin{background:var(--rk-api);color:#fff}
+#rkwa .rkwa-salin{background:none;color:var(--rk-api);
+  border:1px solid var(--rk-api) !important}
+/* Hijau WhatsApp, bukan jingga aplikasi: inilah satu-satunya tombol
+   yang membawa pengguna keluar dari aplikasi. */
+#rkwa .rkwa-kirim{background:#25D366;color:#06281A}
 #rkwa .rkwa-salin:disabled{opacity:.6;cursor:default}
 /* Bilah berjalan dipakai ulang dari dialog narasi masif. */
 #rkwa .rkwa-bilah{position:relative;height:4px;margin-top:9px;border-radius:999px;

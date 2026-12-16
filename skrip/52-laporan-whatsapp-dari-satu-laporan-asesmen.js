@@ -229,6 +229,59 @@ window.rkWaLaporan = (function () {
     return it.__waUrai;
   }
 
+  function alamatWa(t) {
+    return "https://wa.me/?text=" + encodeURIComponent(t);
+  }
+
+  /* Teks akhir: diurai dulu kalau ada narasinya, dan kalau penguraian
+     gagal laporannya tetap tersusun dari data tetap. Tidak pernah
+     mengembalikan kosong. */
+  function siapkanTeks(it) {
+    return uraikan(it)
+      .then(function (urai) { return teks(it, urai); })
+      .catch(function (e) {
+        console.error("[wa] urai narasi:", e);
+        return teks(it, {});
+      });
+  }
+
+  /* Halaman sementara di jendela yang baru dibuka. Tanpa ini pengguna
+     menatap tab kosong selama beberapa detik dan mengira macet. */
+  const TUNGGU = '<!DOCTYPE html><meta charset="utf-8">' +
+    '<title>Menyiapkan laporan\u2026<\/title>' +
+    '<body style="margin:0;display:grid;place-items:center;height:100vh;' +
+    'font:15px/1.6 system-ui,sans-serif;color:#4A5A55;background:#F2F6F7">' +
+    '<div style="text-align:center"><b style="font-size:17px;color:#0C1417">' +
+    'Menyiapkan laporan WhatsApp<\/b><br>Sebentar, narasinya sedang dibaca\u2026<\/div>';
+
+  /* Jalur utama tombol WhatsApp: langsung ke WhatsApp. */
+  function kirim(idx) {
+    const semua = (typeof allData !== "undefined" && Array.isArray(allData)) ? allData : [];
+    const it = semua.find(function (d) { return String(d.idx) === String(idx); });
+    if (!it) return;
+    if (!window.rkDokJitupasna || !rkDokJitupasna.alat) return;
+
+    /* Sudah pernah diurai di sesi ini - tidak perlu jendela tunggu,
+       alamatnya bisa disusun seketika. */
+    const narasi = teksAman(it.pengkajian);
+    if (!narasi || (it.__waUrai && it.__waNarasi === narasi)) {
+      window.open(alamatWa(teks(it, it.__waUrai || {})), "_blank", "noopener");
+      return;
+    }
+
+    let jendela = null;
+    try { jendela = window.open("", "_blank"); } catch (e) {}
+    /* Diblokir penghalang jendela sembulan - jatuh ke dialog, yang
+       tombolnya nanti jadi gerakan pengguna baru dan lolos. */
+    if (!jendela) { buka(idx); return; }
+    try { jendela.document.write(TUNGGU); jendela.document.close(); } catch (e) {}
+
+    siapkanTeks(it).then(function (t) {
+      try { jendela.location.href = alamatWa(t); }
+      catch (e) { jendela.close(); buka(idx); }
+    });
+  }
+
   /* ── dialog tinjau ──────────────────────────────────────────────
      Teksnya WAJIB lewat mata manusia dulu: sebagian isinya karangan
      mesin, dan tujuannya meja Kabid. */
@@ -255,6 +308,7 @@ window.rkWaLaporan = (function () {
         '<div class="rkwa-aksi">' +
           '<button type="button" class="rkwa-batal">Tutup</button>' +
           '<button type="button" class="rkwa-salin">Salin teks</button>' +
+          '<button type="button" class="rkwa-kirim">Buka WhatsApp</button>' +
         "</div>" +
       "</div>";
     document.body.appendChild(layar);
@@ -263,6 +317,12 @@ window.rkWaLaporan = (function () {
     const nota = layar.querySelector(".rkwa-nota");
     const bilah = layar.querySelector(".rkwa-bilah");
     const tbSalin = layar.querySelector(".rkwa-salin");
+    const tbKirim = layar.querySelector(".rkwa-kirim");
+    /* Klik di sini gerakan pengguna yang baru, jadi jendelanya tidak
+       diblokir meski teksnya tadi disiapkan lewat panggilan AI. */
+    tbKirim.addEventListener("click", function () {
+      window.open(alamatWa(ta.value), "_blank", "noopener");
+    });
     let disentuh = false;
 
     ta.value = teks(it, {});
@@ -333,6 +393,7 @@ window.rkWaLaporan = (function () {
     });
   }
 
-  return { buka: buka, teks: teks, uraikan: uraikan,
+  return { kirim: kirim, buka: buka, teks: teks, uraikan: uraikan,
+    alamatWa: alamatWa, siapkanTeks: siapkanTeks,
     komponenRusak: komponenRusak, lokasi: lokasi };
 })();

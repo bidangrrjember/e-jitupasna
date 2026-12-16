@@ -1333,7 +1333,7 @@
       }
       case "wa": {
         const it = S.detail; if (!it) break;
-        try { rkWaLaporan.buka(it.idx); }
+        try { rkWaLaporan.kirim(it.idx); }
         catch (er) { console.error("[saku] wa", er); }
         break;
       }

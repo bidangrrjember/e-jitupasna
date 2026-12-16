@@ -4384,7 +4384,7 @@ function openImagePreview(originalUrl) {
                 btnWA.setAttribute('aria-label', 'Susun teks laporan WhatsApp');
                 btnWA.onclick = function (e) {
                     e.preventDefault();
-                    try { rkWaLaporan.buka(data.idx); }
+                    try { rkWaLaporan.kirim(data.idx); }
                     catch (err) { console.error('[wa] buka:', err); }
                 };
             }
