@@ -1,0 +1,7 @@
+# Seluruh berkas disimpan dan diambil kembali dengan akhir baris LF.
+#
+# Tanpa aturan ini, Git di Windows mengubah LF jadi CRLF setiap kali
+# berkas diambil. Berkas yang disajikan ke peramban memang LF apa
+# adanya, dan seluruh perkakas di folder web/ menolak berkas ber-CR -
+# satu kali `git pull` sudah cukup membuat semuanya berhenti bekerja.
+* text=auto eol=lf

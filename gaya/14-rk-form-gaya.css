@@ -1,0 +1,271 @@
+
+body.rk #form-view{padding:0 28px !important;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){body.rk #form-view{scroll-behavior:auto}}
+
+/* ── kepala ── */
+body.rk #form-view .rkf-kep{row-gap:10px}
+body.rk #form-view .rkf-kep p{margin:0;font-size:12.5px;color:var(--rk-tipis);max-width:56ch;padding-bottom:3px;line-height:1.5}
+.rkf-loncat{flex:1 0 100%;display:flex;gap:2px;flex-wrap:wrap;margin:0 -10px -4px}
+.rkf-loncat button{border:0;background:none;cursor:pointer;font:inherit;font-size:12px;font-weight:600;
+  color:var(--rk-tipis);padding:6px 11px;border-radius:99px;display:inline-flex;align-items:center;gap:7px;
+  white-space:nowrap;transition:background .15s,color .15s}
+.rkf-loncat button b{font-family:"DM Mono",monospace;font-size:10.5px;font-weight:500;color:var(--rk-tipis)}
+.rkf-loncat button:hover{background:var(--rk-sekat);color:var(--rk-tinta)}
+.rkf-loncat button[aria-current="true"]{background:color-mix(in srgb,var(--rk-api) 15%,transparent);color:var(--rk-api)}
+.rkf-loncat button[aria-current="true"] b{color:var(--rk-api)}
+
+/* ── bagian ── */
+.rkf-bagian{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:16px 52px;
+  padding:28px 0;border-bottom:1px solid var(--rk-sekat);scroll-margin-top:calc(var(--rkf-kepala,118px) - 1px)}
+.rkf-bagian:last-of-type{border-bottom:0}
+.rkf-kr{align-self:start;position:sticky;top:calc(var(--rkf-kepala,118px) + 24px)}
+.rkf-kr h3{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:-.015em;color:var(--rk-tinta)}
+.rkf-kr p{margin:0;font-size:13px;line-height:1.65;color:var(--rk-sedang);max-width:40ch}
+
+.rkf-kisi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;align-items:start}
+.rkf-kisi .s1{grid-column:span 1}.rkf-kisi .s2{grid-column:span 2}.rkf-kisi .s3{grid-column:span 3}
+.rkf-kisi .s4{grid-column:span 4}.rkf-kisi .s6{grid-column:1 / -1}
+.rkf-medan{min-width:0}
+.rkf-bawah{align-self:end}
+
+body.rk #assessmentForm .rkf-label{display:block;margin:0 0 7px;font-size:11.5px;font-weight:600;color:var(--rk-sedang);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rkf-label-baris{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+body.rk #assessmentForm .rkf-label-baris .rkf-label{margin:0}
+
+/* ── isian ── */
+body.rk #assessmentForm input[type="text"],
+body.rk #assessmentForm input[type="number"],
+body.rk #assessmentForm input[type="tel"],
+body.rk #assessmentForm input[type="datetime-local"],
+body.rk #assessmentForm select,
+body.rk #assessmentForm textarea{
+  width:100%;height:44px;margin:0;padding:0 14px;border-radius:11px;
+  border:1px solid var(--rk-sekat);background-color:var(--rk-muka);color:var(--rk-tinta);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:13.5px;font-weight:500;line-height:1.3;
+  box-shadow:none;outline:none;transition:border-color .15s,box-shadow .15s,background-color .15s;
+}
+html.dark body.rk #assessmentForm input,html.dark body.rk #assessmentForm select,
+html.dark body.rk #assessmentForm textarea{color-scheme:dark}
+body.rk #assessmentForm textarea{height:auto;min-height:128px;padding:12px 14px;line-height:1.65;resize:vertical}
+body.rk #assessmentForm ::placeholder{color:var(--rk-tipis);font-weight:400;opacity:1}
+body.rk #assessmentForm input:hover:not(:disabled):not(:focus),
+body.rk #assessmentForm select:hover:not(:disabled):not(:focus),
+body.rk #assessmentForm textarea:hover:not(:focus){border-color:color-mix(in srgb,var(--rk-tipis) 55%,var(--rk-sekat))}
+body.rk #assessmentForm input:focus,body.rk #assessmentForm select:focus,body.rk #assessmentForm textarea:focus{
+  border-color:var(--rk-api);background-color:var(--rk-padat);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--rk-api) 20%,transparent);
+}
+body.rk #assessmentForm select{
+  -webkit-appearance:none;appearance:none;cursor:pointer;padding-right:40px;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237B8B90" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  background-repeat:no-repeat;background-position:right 13px center;background-size:16px;
+  text-overflow:ellipsis;
+}
+/* pilihan yang belum dipilih dibaca seperti placeholder */
+body.rk #assessmentForm select:has(option[value=""]:checked){color:var(--rk-tipis);font-weight:400}
+body.rk #assessmentForm select option{color:var(--rk-tinta);background:var(--rk-padat)}
+body.rk #assessmentForm input:disabled,body.rk #assessmentForm select:disabled{opacity:.45;cursor:not-allowed}
+body.rk #assessmentForm .rkf-angka{font-family:"DM Mono",monospace;font-size:13px}
+body.rk #assessmentForm .lainnya-input{margin-top:8px}
+
+/* ── penyusun daftar: pilihan jadi kapsul ── */
+.rkf-susun{display:flex;gap:8px}
+.rkf-susun select{flex:1 1 auto;min-width:0}
+.rkf-susun-pendek{max-width:520px}
+.rkf-tambah,.rkf-tombol{flex:0 0 auto;height:44px;padding:0 16px;border-radius:11px;cursor:pointer;
+  border:1px solid var(--rk-sekat);background:transparent;color:var(--rk-api);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:12.5px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s}
+.rkf-tambah .material-symbols-outlined,.rkf-tombol .material-symbols-outlined{font-size:18px}
+.rkf-tambah:hover,.rkf-tombol:hover:not(:disabled){border-color:var(--rk-api);background:color-mix(in srgb,var(--rk-api) 12%,transparent)}
+
+/* ── keping tindakan sebaris judul blok Reports ──
+   Judulnya tetap jadi tetirah utama; kepingnya menumpang di sisanya
+   dan tidak menambah tinggi blok sedikit pun. Bentuknya bulat penuh
+   dan bergaris tipis supaya terbaca sebagai tombol tanpa harus jadi
+   benda berwarna di lembar yang tidak berkartu ini. */
+.rkt-kep3{display:flex;align-items:flex-start;gap:12px}
+.rkt-kep3 > h3{flex:1 1 auto;min-width:0}
+.rkt-keping{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  height:28px;margin-top:-2px;padding:0 10px 0 9px;border-radius:99px;
+  border:1px solid var(--rk-sekat);background:none;cursor:pointer;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:11.5px;
+  font-weight:700;color:var(--rk-tinta);white-space:nowrap;
+  transition:border-color .15s,background .15s,color .15s}
+.rkt-keping[hidden]{display:none}
+.rkt-keping .material-symbols-outlined{font-size:16px;color:var(--rk-api)}
+.rkt-keping u{text-decoration:none;font-family:"DM Mono",monospace;
+  font-weight:500;color:var(--rk-api);font-variant-numeric:tabular-nums}
+.rkt-keping:hover:not(:disabled){border-color:var(--rk-api);
+  background:color-mix(in srgb,var(--rk-api) 10%,transparent)}
+.rkt-keping:focus-visible{outline:2px solid var(--rk-api);outline-offset:2px}
+.rkt-keping:disabled{cursor:default;color:var(--rk-tipis);opacity:.65}
+.rkt-keping:disabled .material-symbols-outlined,
+.rkt-keping:disabled u{color:var(--rk-tipis)}
+.rkf-tombol{width:100%}
+.rkf-tombol:disabled{opacity:.6;cursor:progress}
+
+body.rk #assessmentForm .item-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+body.rk #assessmentForm .item-list:empty{display:none}
+body.rk #assessmentForm .item-list li{
+  display:inline-flex;align-items:center;gap:4px;max-width:100%;margin:0;
+  padding:5px 5px 5px 12px;border-radius:99px;border:0;box-shadow:none;
+  background:color-mix(in srgb,var(--rk-api) 14%,transparent);color:var(--rk-tinta);
+  font-size:12.5px;font-weight:600;
+}
+body.rk #assessmentForm .item-list li .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.rk #assessmentForm .item-list .remove-item{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:15px;color:var(--rk-api);cursor:pointer;transition:background .15s,color .15s}
+body.rk #assessmentForm .item-list .remove-item:hover{background:var(--rk-api);color:#fff}
+
+/* ── status lokasi ── */
+.rkf-status{font-size:12px;color:var(--rk-tipis);margin-top:-6px}
+.rkf-status:empty{display:none}
+.rkf-status .text-primary{color:var(--rk-api)}
+.rkf-status .text-green-600{color:var(--rk-laut)}
+.rkf-status .text-red-500{color:var(--rk-merah)}
+
+/* ── sakelar waktu ── */
+.rkf-sakelar{position:relative;display:flex;align-items:center;gap:16px;padding:14px 16px;
+  border-radius:13px;border:1px solid var(--rk-sekat);background:var(--rk-muka);cursor:pointer;max-width:620px}
+.rkf-sakelar-teks{flex:1;min-width:0}
+.rkf-sakelar-teks b{display:block;font-size:13.5px;font-weight:700;color:var(--rk-tinta)}
+.rkf-sakelar-teks b.text-primary{color:var(--rk-api)}
+.rkf-sakelar-teks s{display:block;text-decoration:none;font-size:12px;color:var(--rk-tipis);margin-top:2px}
+.rkf-cek{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rkf-trek{position:relative;flex:0 0 auto;width:42px;height:24px;border-radius:99px;background:var(--rk-sekat);transition:background .18s}
+.rkf-trek::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s}
+.rkf-cek:checked + .rkf-trek{background:var(--rk-api)}
+.rkf-cek:checked + .rkf-trek::after{transform:translateX(18px)}
+.rkf-cek:focus-visible + .rkf-trek{outline:2px solid var(--rk-api);outline-offset:2px}
+
+/* ── rincian kerusakan per bagian ── */
+.rkf-rinci{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rkf-rinci:not(:has(.kerusakan-fisik-group[style*="block"])){display:none}
+.rkf-rinci .kerusakan-fisik-group{padding:12px 14px 14px;border-radius:13px;
+  background:color-mix(in srgb,var(--rk-api) 7%,transparent);border-left:3px solid var(--rk-api)}
+
+/* ── tombol AI ── */
+.rkf-ai{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--rk-api) 40%,var(--rk-sekat));background:transparent;color:var(--rk-api);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:11.5px;font-weight:700;white-space:nowrap;
+  transition:background .15s}
+.rkf-ai:hover:not(:disabled){background:color-mix(in srgb,var(--rk-api) 12%,transparent)}
+.rkf-ai:disabled{opacity:.7;cursor:progress}
+.rkf-ai .material-symbols-outlined{font-size:15px}
+
+/* ── petak bantuan ── */
+.rkf-petak-kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:10px;align-content:start}
+.rkf-petak{position:relative;padding:10px 13px 6px;border-radius:13px;border:1px solid var(--rk-sekat);
+  background:var(--rk-muka);transition:border-color .15s,background .15s,box-shadow .15s;cursor:text}
+.rkf-petak label{display:block;font-size:11.5px;font-weight:600;color:var(--rk-sedang);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text}
+.rkf-petak label span{font-weight:400;color:var(--rk-tipis)}
+body.rk #assessmentForm .rkf-petak input{
+  height:36px;padding:0;border:0;border-radius:0;background:transparent !important;box-shadow:none !important;
+  font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:24px;font-weight:800;letter-spacing:-.03em;
+  -moz-appearance:textfield;
+}
+body.rk #assessmentForm .rkf-petak input::-webkit-inner-spin-button,
+body.rk #assessmentForm .rkf-petak input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+body.rk #assessmentForm .rkf-petak input::placeholder{color:var(--rk-sekat);font-weight:800}
+.rkf-petak:focus-within{border-color:var(--rk-api);box-shadow:0 0 0 3px color-mix(in srgb,var(--rk-api) 20%,transparent)}
+.rkf-petak:has(input:not(:placeholder-shown)){border-color:color-mix(in srgb,var(--rk-api) 45%,var(--rk-sekat));
+  background:color-mix(in srgb,var(--rk-api) 9%,var(--rk-muka))}
+.rkf-petak:has(input:not(:placeholder-shown)) input{color:var(--rk-api)}
+
+/* ── berkas: satu pintu masuk, golongannya dipilih dulu ──
+   Dulu empat kotak terpisah; begitu berkasnya dipilih yang berubah hanya
+   satu baris tulisan, jadi petugas tidak pernah melihat apa yang terpilih
+   dan tidak bisa membuang satu foto yang salah. */
+.rkf-file{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rkf-kisi .s6{grid-column:1 / -1}
+.rkb{min-width:0}
+.rkb-pil{display:flex;gap:8px;margin-bottom:14px}
+.rkb-pil button{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:44px;padding:0 12px;border:1px solid var(--rk-sekat);border-radius:12px;background:var(--rk-muka);
+  color:var(--rk-tipis);font-family:"Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;
+  transition:border-color .15s,background-color .15s,color .15s}
+.rkb-pil button > .material-symbols-outlined{flex:0 0 auto;font-size:18px}
+.rkb-pil button b{font-size:12.5px;font-weight:700;white-space:nowrap}
+.rkb-pil button i{font-style:normal;font:500 11px "DM Mono",monospace;opacity:.85}
+.rkb-pil button:hover{color:var(--rk-tinta)}
+.rkb-pil button.ada:not(.pilih){color:var(--rk-laut);border-color:color-mix(in srgb,var(--rk-laut) 45%,var(--rk-sekat))}
+.rkb-pil button.pilih{border-color:var(--rk-api);background:color-mix(in srgb,var(--rk-api) 12%,transparent);color:var(--rk-api)}
+.rkb-pil button:focus-visible{outline:2px solid var(--rk-api);outline-offset:2px}
+.rkb-lempar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:26px 18px;
+  border:1.5px dashed color-mix(in srgb,var(--rk-tipis) 45%,var(--rk-sekat));border-radius:16px;
+  background:var(--rk-muka);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.rkb-lempar > .material-symbols-outlined{font-size:26px;color:var(--rk-api)}
+.rkb-lempar b{font-size:13.5px;color:var(--rk-tinta)}
+.rkb-lempar s{text-decoration:none;font-size:11.5px;color:var(--rk-tipis)}
+.rkb-lempar:hover,.rkb-lempar.sambut{border-color:var(--rk-api);background:color-mix(in srgb,var(--rk-api) 9%,var(--rk-muka))}
+.rkb-tombol{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:99px;
+  border:1px solid var(--rk-api);background:none;color:var(--rk-api);font:700 12.5px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.rkb-tombol:hover{background:color-mix(in srgb,var(--rk-api) 12%,transparent)}
+.rkb-tombol.kecil{height:32px;padding:0 13px;font-size:12px}
+.rkb-gol{margin-top:16px}
+.rkb-gol-kep{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.rkb-gol-kep b{font-size:12.5px;color:var(--rk-tinta)}
+.rkb-gol-kep i{margin-left:auto;font-style:normal;font:500 11px "DM Mono",monospace;color:var(--rk-tipis)}
+.rkb-deret{display:flex;flex-wrap:wrap;gap:9px}
+.rkb-mini{position:relative;display:block;width:74px;height:74px;border-radius:12px;overflow:hidden;background:var(--rk-padat)}
+.rkb-mini img{display:block;width:100%;height:100%;object-fit:cover}
+.rkb-no{position:absolute;left:4px;bottom:4px;min-width:18px;height:18px;padding:0 5px;border-radius:6px;
+  display:grid;place-items:center;background:rgba(8,14,16,.72);color:#fff;font:600 10px "DM Mono",monospace}
+.rkb-x{position:absolute;top:4px;right:4px;width:22px;height:22px;border:0;border-radius:7px;display:grid;
+  place-items:center;background:rgba(8,14,16,.72);color:#fff;cursor:pointer}
+.rkb-x .material-symbols-outlined{font-size:15px}
+.rkb-x:hover{background:var(--rk-merah);color:#fff}
+.rkb-pdf{margin-top:18px;padding-top:16px;border-top:1px solid var(--rk-sekat)}
+.rkb-cip{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 6px 0 12px;border-radius:10px;
+  border:1px solid var(--rk-sekat);background:var(--rk-muka);font-size:12.5px;color:var(--rk-tinta);max-width:100%}
+.rkb-cip > .material-symbols-outlined{flex:0 0 auto;font-size:18px;color:var(--rk-api)}
+.rkb-cip span.nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkb-cip button{flex:0 0 auto;width:24px;height:24px;border:0;border-radius:7px;background:none;color:var(--rk-tipis);
+  cursor:pointer;display:grid;place-items:center}
+.rkb-cip button .material-symbols-outlined{font-size:16px}
+.rkb-cip button:hover{background:var(--rk-sekat);color:var(--rk-tinta)}
+@media (max-width:760px){.rkb-pil{flex-direction:column}.rkb-pil button{justify-content:flex-start}
+  .rkb-pil button i{margin-left:auto}}
+html[data-saku] .sk-form-wadah .rkb-lempar,html[data-saku] .sk-form-wadah .rkb-pil button{
+  background:var(--sk-kartu2) !important;border-color:transparent !important;border-radius:18px !important}
+html[data-saku] .sk-form-wadah .rkb-pil button.pilih{border-color:var(--sk-api) !important;
+  background:color-mix(in srgb,var(--sk-api) 14%,transparent) !important;color:var(--sk-api)}
+
+/* ── kaki: tombol kirim selalu terlihat ── */
+.rkf-kaki{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  margin:0 -28px;padding:14px 28px;background:var(--rk-padat);border-top:1px solid var(--rk-sekat)}
+.rkf-kaki p{margin:0;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--rk-tipis)}
+.rkf-kaki p .material-symbols-outlined{font-size:17px;color:var(--rk-emas)}
+.rkf-kirim{margin-left:auto;height:46px;padding:0 26px;border:0;border-radius:13px;cursor:pointer;
+  background:var(--rk-api);color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;font-weight:700;
+  display:inline-flex;align-items:center;gap:9px;box-shadow:0 8px 22px -10px var(--rk-api);transition:filter .15s,transform .15s}
+.rkf-kirim::before{content:"send";font-family:"Material Symbols Outlined";font-size:19px;font-weight:400;line-height:1;
+  letter-spacing:normal;text-transform:none;-webkit-font-feature-settings:"liga"}
+.rkf-kirim:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+.rkf-kirim:disabled{opacity:.75;cursor:progress}
+.rkf-kirim:disabled::before{display:none}
+.rkf-kirim .material-symbols-outlined{font-size:19px}
+
+/* ── layar sempit ── */
+@media (max-width:1180px){
+  .rkf-bagian{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rkf-kr{position:static}
+}
+@media (max-width:880px){
+  body.rk #form-view{padding:0 18px !important}
+  body.rk #form-view .rkf-kep,.rkf-kaki{margin:0 -18px;padding-left:18px;padding-right:18px}
+  .rkf-loncat{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px -4px;padding:0 12px}
+  .rkf-bagian{padding:22px 0}
+  .rkf-kisi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rkf-kisi .s1,.rkf-kisi .s2{grid-column:span 1}
+  .rkf-kisi .s3,.rkf-kisi .s4{grid-column:1 / -1}
+  .rkf-rinci{grid-template-columns:minmax(0,1fr)}
+  .rkf-kaki p{display:none}
+  .rkf-kirim{width:100%;justify-content:center}
+}

@@ -1,0 +1,97 @@
+
+/* ══════════════════════════════════════════════════════════════════════
+   NOTIFIKASI SATU TEMPAT
+   ══════════════════════════════════════════════════════════════════════
+   Dulu notifikasi muncul di dua tempat yang tidak berhubungan: pita
+   melayang di tengah atas (#notification) untuk kabar sehari-hari, dan
+   bilah merah di tengah bawah (#rk-putus-data) untuk gangguan server.
+   Keduanya menutupi peta dan bentuknya tidak senada dengan tile lain.
+
+   Sekarang semuanya berkumpul tepat di atas tile cuaca, selebar 340px -
+   sama dengan tile "Paling lama menunggu" dan tile cuaca, sehingga
+   ketiganya jadi satu kolom lurus. Saat ada notifikasi, tile daftar
+   kerja memendek ke atas: tingginya dibaca dari --rk-notif-tinggi.
+   ══════════════════════════════════════════════════════════════════════ */
+#rk-notif{
+  position:absolute;z-index:39;right:14px;bottom:74px;width:340px;
+  display:flex;flex-direction:column;gap:8px;pointer-events:none;
+}
+#rk-notif > *{pointer-events:auto}
+#rk-notif:empty{display:none}
+
+/* tile daftar kerja menyingkir ke atas, dengan lenggok yang sama seperti
+   panel lain di dasbor ini */
+body.rk #rk-kerja{
+  bottom:calc(74px + var(--rk-notif-tinggi, 0px)) !important;
+  transition:bottom .34s cubic-bezier(.2,.8,.25,1);
+}
+
+/* pita pesan lama tidak dipakai lagi - semua lewat #rk-notif */
+body.rk #notification{display:none !important}
+body.rk #rk-putus-data{display:none !important}
+
+.rkn-kartu{
+  border-radius:14px;overflow:hidden;
+  background:var(--rk-kaca2);border:1px solid var(--rk-sekat);box-shadow:var(--rk-naikK);
+  backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--rk-tinta);
+  animation:rkn-masuk .3s cubic-bezier(.2,.8,.25,1);
+}
+.rkn-kartu.rkn-pergi{animation:rkn-keluar .24s ease forwards}
+@keyframes rkn-masuk{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rkn-keluar{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){
+  .rkn-kartu{animation:none}
+  .rkn-kartu.rkn-pergi{animation:none;opacity:0}
+  body.rk #rk-kerja{transition:none}
+}
+
+/* kepala berwarna: jenisnya ditulis, tidak cuma disandikan lewat warna */
+.rkn-kep{
+  display:flex;align-items:center;gap:8px;padding:8px 12px;
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.rkn-kep .material-symbols-outlined{font-size:15px}
+.rkn-kep .rkn-wkt{
+  margin-left:auto;font-family:"DM Mono",monospace;font-weight:400;
+  letter-spacing:0;text-transform:none;opacity:.85;
+}
+.rkn-isi{display:flex;align-items:flex-start;gap:11px;padding:11px 13px 12px}
+.rkn-teks{min-width:0;flex:1}
+.rkn-teks b{
+  display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.rkn-teks s{
+  display:block;text-decoration:none;font-size:11.5px;color:var(--rk-tipis);margin-top:3px;
+  line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.rkn-teks s.mono{font-family:"DM Mono",monospace;font-size:11px;color:var(--rk-sedang);word-break:break-word}
+.rkn-tutup{
+  flex:0 0 auto;width:26px;height:26px;border:0;border-radius:8px;background:none;
+  color:var(--rk-tipis);display:grid;place-items:center;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.rkn-tutup:hover{background:var(--rk-sekat);color:var(--rk-tinta)}
+.rkn-tutup .material-symbols-outlined{font-size:16px}
+.rkn-aksi{
+  flex:0 0 auto;border:1px solid var(--rk-sekat);background:transparent;color:var(--rk-tinta);
+  border-radius:9px;padding:6px 11px;font:600 11.5px "Plus Jakarta Sans",sans-serif;
+  cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s;
+}
+.rkn-aksi:hover{background:var(--rk-kaca2);border-color:var(--rk-api)}
+
+/* warna per jenis */
+.rkn-baru  .rkn-kep{background:color-mix(in srgb,var(--rk-api) 18%,transparent);color:var(--rk-api)}
+.rkn-sukses .rkn-kep{background:color-mix(in srgb,var(--rk-laut) 18%,transparent);color:var(--rk-laut)}
+.rkn-info  .rkn-kep{background:color-mix(in srgb,var(--rk-sekat) 70%,transparent);color:var(--rk-sedang)}
+.rkn-galat .rkn-kep{background:color-mix(in srgb,var(--rk-merah) 18%,transparent);color:var(--rk-merah)}
+.rkn-galat{border-color:color-mix(in srgb,var(--rk-merah) 45%,var(--rk-sekat))}
+
+/* ── mode saku: tile kanan & pita bawah tidak ada, jadi notifikasi
+   mengambang di atas bilah navigasi ── */
+html[data-saku] #rk-notif{
+  position:fixed;left:12px;right:12px;width:auto;
+  bottom:calc(var(--sk-ruang-nav, 84px) + 12px);z-index:70;
+}
+html[data-saku] .rkn-kartu{background:var(--sk-kartu, var(--rk-kaca2));border-color:var(--sk-sekat, var(--rk-sekat))}

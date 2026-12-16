@@ -1,0 +1,44 @@
+
+/* Dialog tinjau teks WhatsApp. Sengaja mirip dialog tinjau narasi
+   kejadian masif: keduanya menampilkan teks karangan mesin yang HARUS
+   dibaca manusia dulu sebelum dipakai. */
+#rkwa{position:fixed;inset:0;z-index:99995;display:flex;align-items:center;
+  justify-content:center;padding:20px}
+#rkwa[hidden]{display:none}
+#rkwa .rkwa-tirai{position:absolute;inset:0;background:rgba(0,0,0,.55);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#rkwa .rkwa-kotak{position:relative;width:min(580px,100%);max-height:88vh;
+  display:flex;flex-direction:column;gap:12px;padding:20px 22px 18px;
+  border-radius:20px;background:var(--rk-kartu,#fff);box-shadow:var(--rk-naikK);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--rk-tinta)}
+#rkwa .rkwa-kep b{display:block;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
+  font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+#rkwa .rkwa-kep s{display:block;margin-top:3px;text-decoration:none;font-size:12px;
+  line-height:1.5;color:var(--rk-tipis)}
+#rkwa .rkwa-isi{flex:1 1 auto;min-height:min(46vh,430px);resize:vertical;
+  padding:12px 13px;
+  border-radius:13px;border:1px solid var(--rk-sekat);background:var(--rk-muka);
+  color:var(--rk-tinta);font-family:"DM Mono",ui-monospace,monospace;font-size:12px;
+  line-height:1.6;white-space:pre-wrap}
+#rkwa .rkwa-isi:focus{outline:2px solid var(--rk-api);outline-offset:1px}
+#rkwa .rkwa-nota{margin:0;font-size:11.5px;line-height:1.5;color:var(--rk-tipis)}
+#rkwa .rkwa-nota:empty{display:none}
+#rkwa .rkwa-nota.galat{color:var(--rk-merah)}
+#rkwa .rkwa-aksi{display:flex;align-items:center;gap:9px}
+#rkwa .rkwa-aksi button{border:0;border-radius:999px;padding:9px 18px;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:700}
+#rkwa .rkwa-batal{margin-right:auto;background:none;color:var(--rk-sedang);
+  border:1px solid var(--rk-sekat) !important}
+#rkwa .rkwa-salin{background:var(--rk-api);color:#fff}
+#rkwa .rkwa-salin:disabled{opacity:.6;cursor:default}
+/* Bilah berjalan dipakai ulang dari dialog narasi masif. */
+#rkwa .rkwa-bilah{position:relative;height:4px;margin-top:9px;border-radius:999px;
+  overflow:hidden;background:color-mix(in srgb,var(--rk-api,#D9540B) 17%,transparent)}
+#rkwa .rkwa-bilah::after{content:"";position:absolute;top:0;bottom:0;left:-42%;width:42%;
+  border-radius:999px;background:var(--rk-api,#D9540B);
+  animation:rkwa-lari 1.3s cubic-bezier(.62,0,.38,1) infinite}
+@keyframes rkwa-lari{to{left:100%}}
+@media (prefers-reduced-motion:reduce){
+  #rkwa .rkwa-bilah::after{left:0;width:100%;animation:rkwa-redup 1.7s ease-in-out infinite}
+  @keyframes rkwa-redup{0%,100%{opacity:.22}50%{opacity:1}}
+}

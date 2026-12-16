@@ -1,0 +1,6 @@
+
+/* Peredupannya sudah pindah ke aturan .rk-fokus di blok BERPINDAH LAMAN,
+   supaya mulai saat tombol ditekan dan berakhir saat lembar mulai mundur.
+   Di sini tinggal pengaman: selama lembar masih ada di layar, peta tetap
+   tidak menerima tetikus. */
+body.rk main.rk-lembar #dashboard-view{pointer-events:none !important;cursor:default}

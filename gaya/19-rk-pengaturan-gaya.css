@@ -1,0 +1,123 @@
+
+/* ── tombol di rel ── */
+body.rk #rk-pengaturan-btn{
+  width:40px;height:40px;border:0;border-radius:12px;background:none;cursor:pointer;
+  display:grid;place-items:center;color:var(--rk-tipis);transition:background .16s,color .16s,box-shadow .16s;
+}
+body.rk #rk-pengaturan-btn:hover{background:var(--rk-sekat);color:var(--rk-tinta)}
+body.rk #rk-pengaturan-btn .material-symbols-outlined{font-size:21px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+body.rk #rk-pengaturan-btn:hover .material-symbols-outlined{transform:rotate(60deg)}
+body.rk #rk-pengaturan-btn.aktif{background:var(--rk-api);color:#fff;box-shadow:0 4px 14px -5px var(--rk-api)}
+body.rk #rk-pengaturan-btn.aktif .material-symbols-outlined{transform:rotate(90deg)}
+
+/* ── lembar ── */
+body.rk #pengaturan-view{
+  position:absolute;top:70px;left:14px;right:14px;bottom:74px;z-index:52;
+  padding:0 28px 30px;overflow-y:auto;border-radius:18px;scrollbar-width:none;scroll-behavior:smooth;
+  background:var(--rk-kaca2);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);
+  box-shadow:var(--rk-naikK);color:var(--rk-tinta);font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  transform-origin:left center;
+}
+body.rk #pengaturan-view.opacity-100{opacity:1;transform:none;
+  transition:opacity .32s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.16,1,.3,1)}
+body.rk #pengaturan-view.opacity-0{opacity:0;transform:translateX(-44px) scale(.99);pointer-events:none;
+  transition:opacity .2s ease-in,transform .26s cubic-bezier(.5,0,.75,0)}
+body.rk #pengaturan-view .rkf-kep p{margin:0;font-size:12.5px;color:var(--rk-tipis);max-width:60ch;padding-bottom:3px;line-height:1.5}
+@media (max-width:880px){
+  body.rk #pengaturan-view{top:64px;left:10px;right:10px;bottom:10px;padding:0 18px 24px}
+  body.rk #pengaturan-view .rkf-kep{margin:0 -18px;padding-left:18px !important;padding-right:18px !important}
+}
+
+/* Atribut hidden harus menang atas display milik kelas tombol (.rkd-tombol-*) */
+#pengaturan-view [hidden]{display:none !important}
+
+/* ── baris pengaturan ── */
+.rkp-daftar{display:flex;flex-direction:column;min-width:0}
+.rkp-baris{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 28px;
+  padding:14px 0;border-bottom:1px solid var(--rk-sekat)}
+.rkp-baris:first-child{padding-top:2px}
+.rkp-baris:last-child{border-bottom:0}
+.rkp-baris.tumpuk{grid-template-columns:minmax(0,1fr)}
+.rkp-teks{min-width:0}
+.rkp-teks b{display:block;font-size:13.5px;font-weight:700;color:var(--rk-tinta)}
+.rkp-teks s{display:block;margin-top:2px;text-decoration:none;font-size:12px;line-height:1.55;color:var(--rk-tipis);max-width:62ch}
+.rkp-kontrol{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+.rkp-baris.tumpuk .rkp-kontrol{justify-content:flex-start}
+.rkp-baris.mati{opacity:.45;pointer-events:none}
+.rkp-nilai{font-family:"DM Mono",monospace;font-size:12.5px;color:var(--rk-tinta)}
+.rkp-nilai.baik{color:var(--rk-laut)} .rkp-nilai.buruk{color:var(--rk-merah)} .rkp-nilai.sedang{color:var(--rk-emas)}
+
+/* segmen */
+.rkp-segmen{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:12px;background:var(--rk-muka);border:1px solid var(--rk-sekat)}
+.rkp-segmen button{height:32px;padding:0 13px;border:0;border-radius:9px;background:none;cursor:pointer;white-space:nowrap;
+  font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:600;color:var(--rk-sedang);transition:background .15s,color .15s}
+.rkp-segmen button:hover{color:var(--rk-tinta)}
+.rkp-segmen button[aria-pressed="true"]{background:var(--rk-api);color:#fff;box-shadow:0 4px 12px -6px var(--rk-api)}
+
+/* sakelar - memakai .rkf-trek dari formulir */
+.rkp-sakelar{position:relative;display:inline-flex;cursor:pointer}
+
+/* pilihan & geser */
+.rkp-pilih{height:38px;min-width:170px;padding:0 34px 0 12px;border-radius:10px;border:1px solid var(--rk-sekat);cursor:pointer;
+  background-color:var(--rk-muka);color:var(--rk-tinta);font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:600;
+  -webkit-appearance:none;appearance:none;outline:none;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237B8B90" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  background-repeat:no-repeat;background-position:right 11px center;background-size:15px}
+.rkp-pilih:focus{border-color:var(--rk-api);box-shadow:0 0 0 3px color-mix(in srgb,var(--rk-api) 20%,transparent)}
+.rkp-pilih option{background:var(--rk-padat);color:var(--rk-tinta)}
+html.dark .rkp-pilih,html.dark .rkp-angka{color-scheme:dark}
+.rkp-geser{display:flex;align-items:center;gap:12px}
+.rkp-geser input[type=range]{width:180px;accent-color:var(--rk-api);cursor:pointer}
+.rkp-geser output{min-width:44px;text-align:right;font-family:"DM Mono",monospace;font-size:12.5px;color:var(--rk-tinta)}
+
+/* ambang */
+.rkp-ambang{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(84px,.6fr));gap:8px 12px;align-items:center}
+.rkp-ambang .kep{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--rk-tipis)}
+.rkp-ambang .kep.kanan{text-align:right}
+.rkp-ambang .nama{font-size:13px;font-weight:600;color:var(--rk-tinta)}
+.rkp-ambang .nama s{display:block;text-decoration:none;font-size:11px;font-weight:400;color:var(--rk-tipis)}
+.rkp-angka{width:100%;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--rk-sekat);outline:none;text-align:right;
+  background:var(--rk-muka);color:var(--rk-tinta);font-family:"DM Mono",monospace;font-size:13px;-moz-appearance:textfield}
+.rkp-angka::-webkit-inner-spin-button,.rkp-angka::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rkp-angka:focus{border-color:var(--rk-api);box-shadow:0 0 0 3px color-mix(in srgb,var(--rk-api) 20%,transparent)}
+.rkp-angka:disabled{opacity:.6;cursor:not-allowed}
+.rkp-angka.waspada{border-left:3px solid var(--rk-emas)} .rkp-angka.siaga{border-left:3px solid var(--rk-merah)}
+.rkp-pisah{grid-column:1 / -1;height:1px;background:var(--rk-sekat);margin:6px 0}
+.rkp-catatan{margin:12px 0 0;padding:10px 12px;border-radius:11px;font-size:12px;line-height:1.55;color:var(--rk-sedang);
+  background:var(--rk-muka);border:1px solid var(--rk-sekat)}
+.rkp-catatan.peringatan{border-color:color-mix(in srgb,var(--rk-emas) 45%,var(--rk-sekat));background:color-mix(in srgb,var(--rk-emas) 9%,var(--rk-muka))}
+.rkp-catatan b{color:var(--rk-tinta)}
+#rkp-tv-alamat:empty{display:none}
+#rkp-tv-alamat{word-break:break-all}
+
+@media (max-width:880px){
+  .rkp-baris{grid-template-columns:minmax(0,1fr)}
+  .rkp-kontrol{justify-content:flex-start}
+  .rkp-geser input[type=range]{width:100%;flex:1}
+  .rkp-geser{width:100%}
+}
+
+/* ══ efek setelan pada halaman ══ */
+/* Kurangi gerakan: sama dengan prefers-reduced-motion, tapi dipilih sendiri */
+html.rk-tenang *,html.rk-tenang *::before,html.rk-tenang *::after{
+  animation-duration:.001ms !important;animation-iteration-count:1 !important;
+  transition-duration:.001ms !important;scroll-behavior:auto !important;
+}
+/* Teks besar: diperbesar pada isi lembar & panel, bukan pada peta -
+   memperbesar wadah Leaflet merusak hitungan posisi klik. */
+html.rk-teks-besar body.rk #reports-view > *,
+html.rk-teks-besar body.rk #logistik-view > .stm-scope,
+html.rk-teks-besar body.rk #assessmentForm,
+html.rk-teks-besar body.rk #pengaturan-view > *,
+html.rk-teks-besar body.rk #sidebar-header,
+html.rk-teks-besar body.rk #sidebar-content,
+html.rk-teks-besar body.rk #sidebar-footer,
+html.rk-teks-besar body.rk #rk-filter .rk-gulir,
+html.rk-teks-besar body.rk #rk-kerja{zoom:1.12}
+/* Hemat data: foto & radar tidak dimuat (gambar lazy yang tidak tampil tidak diunduh) */
+html.rk-hemat .rkd-foto img{display:none !important}
+html.rk-hemat .rkd-foto:not(.rkd-foto-tambah)::after{content:"ketuk untuk lihat";position:absolute;left:0;right:0;bottom:7px;
+  text-align:center;font-size:9.5px;font-weight:600;color:var(--rk-tipis)}
+html.rk-hemat .rkw-radar > *{display:none !important}
+html.rk-hemat .rkw-radar{display:grid;place-items:center}
+html.rk-hemat .rkw-radar::before{content:"Radar dimatikan — Hemat Data aktif";font-size:12.5px;color:var(--rk-tipis)}

@@ -1,0 +1,116 @@
+
+#rkv{position:fixed;inset:0;z-index:10000;display:grid;grid-template-columns:minmax(0,1fr) 372px;
+  background:#070B0C;color:#EFF4F5;font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  opacity:0;transition:opacity .18s ease}
+#rkv[hidden]{display:none}
+#rkv.tampil{opacity:1}
+#rkv *{box-sizing:border-box}
+#rkv .rkv-mono{font-family:"DM Mono",monospace;font-variant-numeric:tabular-nums}
+
+/* ── sisi kiri: foto ── */
+.rkv-kiri{position:relative;display:flex;flex-direction:column;gap:20px;
+  padding:20px;min-width:0;min-height:0;overflow:hidden}
+.rkv-pang{position:relative;flex:1 1 auto;min-height:0;display:flex;
+  align-items:center;justify-content:center}
+#rkv-gbr{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.9);transition:transform .2s ease,opacity .18s ease;
+  transform-origin:center center;cursor:zoom-in}
+#rkv.rkv-besar #rkv-gbr{cursor:grab;transition:none}
+#rkv.rkv-seret #rkv-gbr{cursor:grabbing}
+#rkv-gbr.rkv-muat{opacity:0}
+.rkv-atas{display:flex;align-items:center;gap:10px;flex:0 0 auto;min-width:0}
+.rkv-no{padding:5px 11px;border-radius:9px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.14);font-family:"DM Mono",monospace;font-size:12px}
+.rkv-cip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;
+  font-size:11.5px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.rkv-cip i{width:7px;height:7px;border-radius:50%;background:#F5B544;display:block;flex:0 0 auto}
+.rkv-cip[hidden]{display:none}
+.rkv-bawah{flex:0 0 auto;display:flex;justify-content:center;min-width:0}
+.rkv-panah{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(10,14,16,.6);
+  color:#fff;cursor:pointer;z-index:6;padding:0}
+.rkv-panah:hover{background:rgba(255,255,255,.16)}
+.rkv-panah[disabled]{opacity:.28;cursor:default}
+.rkv-panah.kiri{left:12px} .rkv-panah.kanan{right:12px}
+
+/* pita gambar kecil */
+.rkv-strip{display:flex;gap:8px;align-items:center;max-width:100%;overflow-x:auto;padding:2px;
+  scrollbar-width:none}
+.rkv-strip::-webkit-scrollbar{display:none}
+.rkv-strip button{position:relative;flex:0 0 auto;width:64px;height:46px;padding:0;border-radius:9px;
+  overflow:hidden;cursor:pointer;border:1px solid transparent;background:#0d1214;opacity:.5}
+.rkv-strip button img{width:100%;height:100%;object-fit:cover;display:block}
+.rkv-strip button.on{opacity:1;border-color:#FF7A2F;box-shadow:0 0 0 3px rgba(255,122,47,.24)}
+.rkv-strip button:hover{opacity:.85}
+
+/* ── sisi kanan: keterangan laporan ── */
+.rkv-kanan{border-left:1px solid rgba(255,255,255,.14);background:#0B1113;
+  display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.rkv-kanan > header{padding:20px;border-bottom:1px solid rgba(255,255,255,.14);flex:0 0 auto}
+.rkv-mata{font:500 10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#FF7A2F;
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkv-kanan h2{margin:7px 0 4px;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
+  font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}
+.rkv-alamat{margin:0;font-size:12.5px;color:#A3B3B7;line-height:1.5;overflow-wrap:anywhere}
+.rkv-kisi{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.14);
+  border-bottom:1px solid rgba(255,255,255,.14);flex:0 0 auto}
+.rkv-kisi div{padding:12px 20px;background:#0B1113;min-width:0}
+.rkv-kisi s{text-decoration:none;display:block;font:500 9.5px "DM Mono",monospace;letter-spacing:.11em;
+  text-transform:uppercase;color:#75868B}
+.rkv-kisi b{display:block;margin-top:5px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.rkv-tab{display:flex;gap:6px;padding:16px 20px 12px;flex:0 0 auto}
+.rkv-tab button{flex:1;min-width:0;height:32px;padding:0 6px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.14);background:none;color:#A3B3B7;cursor:pointer;
+  font:600 11.5px "Plus Jakarta Sans",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkv-tab button.on{background:#FF7A2F;border-color:transparent;color:#fff}
+.rkv-tab button[disabled]{opacity:.4;cursor:default}
+.rkv-petak{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 20px 20px;
+  overflow-y:auto;flex:1 1 auto;min-height:0;align-content:start}
+.rkv-petak button{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;padding:0;
+  cursor:pointer;border:1px solid transparent;background:#0d1214}
+.rkv-petak button img{width:100%;height:100%;object-fit:cover;display:block}
+.rkv-petak button.on{border-color:#FF7A2F;box-shadow:0 0 0 3px rgba(255,122,47,.22)}
+.rkv-kosong{grid-column:1 / -1;margin:6px 0 0;font-size:12.5px;color:#75868B}
+.rkv-kaki{padding:16px 20px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:8px;flex:0 0 auto}
+
+#rkv .rkv-tbl{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 13px;
+  border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;
+  cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;white-space:nowrap;text-decoration:none}
+#rkv .rkv-tbl:hover{background:rgba(255,255,255,.14)}
+#rkv .rkv-tbl.bulat{width:36px;padding:0;flex:0 0 auto}
+#rkv .rkv-tbl .material-symbols-outlined{font-size:18px}
+.rkv-kaki .rkv-tbl{flex:1;min-width:0}
+
+/* ── tanpa keterangan laporan (mis. foto dokumen) ── */
+#rkv.rkv-polos{grid-template-columns:minmax(0,1fr)}
+#rkv.rkv-polos .rkv-kanan{display:none}
+#rkv.rkv-polos .rkv-tutup-kiri{display:grid}
+.rkv-tutup-kiri{display:none;margin-left:auto;flex:0 0 auto}
+
+/* ── mode saku: bertumpuk, foto di atas ── */
+html[data-saku] #rkv{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,58%) minmax(0,1fr)}
+html[data-saku] #rkv .rkv-kiri{padding:14px;gap:14px}
+html[data-saku] #rkv .rkv-kanan{border-left:0;border-top:1px solid rgba(255,255,255,.14)}
+html[data-saku] #rkv .rkv-panah{width:40px;height:40px}
+html[data-saku] #rkv .rkv-panah.kiri{left:8px} html[data-saku] #rkv .rkv-panah.kanan{right:8px}
+html[data-saku] #rkv .rkv-petak{grid-template-columns:repeat(4,1fr)}
+/* seluruh panel yang digulir, bukan kisi gambarnya saja */
+html[data-saku] #rkv .rkv-kanan{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html[data-saku] #rkv .rkv-petak{overflow:visible;flex:0 0 auto}
+html[data-saku] #rkv .rkv-kaki{position:sticky;bottom:0;z-index:2;background:#0B1113}
+/* panel kanan turun ke bawah, jadi tombol tutupnya dinaikkan ke atas foto */
+html[data-saku] #rkv .rkv-tutup-kiri{display:grid}
+
+@media (max-width:1100px){
+  #rkv{grid-template-columns:minmax(0,1fr) 320px}
+  .rkv-kiri{padding:16px;gap:16px}
+}
+@media (max-width:860px){
+  #rkv{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,58%) minmax(0,1fr)}
+  #rkv .rkv-kanan{border-left:0;border-top:1px solid rgba(255,255,255,.14);
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #rkv .rkv-petak{overflow:visible;flex:0 0 auto}
+  #rkv .rkv-kaki{position:sticky;bottom:0;z-index:2;background:#0B1113}
+  #rkv .rkv-tutup-kiri{display:grid}
+  .rkv-kiri{padding:14px;gap:14px}
+}

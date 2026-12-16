@@ -1,0 +1,158 @@
+
+/* ══════════════════════════════════════════════════════════════════════
+   PANEL DETAIL JADI BERKAS TENGAH TIGA KOLOM
+   ══════════════════════════════════════════════════════════════════════
+   Laci kanan selebar 432px harus memuat sembilan bagian, jadi semuanya
+   menumpuk jadi satu gulungan panjang. Di layar lebar panel itu sekarang
+   pindah ke tengah sebagai kartu 1120x760 dengan tiga kolom:
+
+     kiri    peta lokasi + alamat + galeri foto
+     tengah  informasi utama + rekomendasi
+     kanan   bantuan, personil, register surat, dokumen
+
+   Yang berubah hanya PEMBUNGKUS dan gaya: setiap id, onclick, dan data-*
+   yang dipegang mode edit, penyimpan, unggah, galeri, dan modul Logistik
+   tetap sama persis, dan .rkd-rusak tetap tinggal di dalam
+   #sidebar-content karena perbaruiBlokKerusakan() mencarinya di situ.
+
+   Mode saku (ponsel & tablet, lebar <= 1180) TIDAK disentuh sama sekali -
+   tata letaknya sendiri sudah dirancang untuk layar sempit.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── latar gelap di belakang berkas ── */
+#rkd-latar{position:fixed;inset:0;z-index:109;background:rgba(4,8,9,.72);opacity:0;pointer-events:none;
+  transition:opacity .22s ease}
+html[data-saku] #rkd-latar{display:none}
+body.rkd-berkas-buka #rkd-latar{opacity:1;pointer-events:auto}
+
+html:not([data-saku]) body.rk #sidebar{
+  background:var(--rk-kaca2) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  border:1px solid var(--rk-sekat) !important;box-shadow:0 44px 100px -30px rgba(0,0,0,.92) !important;
+  top:50% !important;left:50% !important;right:auto !important;bottom:auto !important;
+  width:min(1120px, calc(100vw - 80px)) !important;height:min(760px, calc(100vh - 80px)) !important;
+  max-width:none !important;border-radius:22px !important;
+  transition:transform .24s cubic-bezier(.2,.8,.25,1), opacity .2s ease !important;
+}
+html:not([data-saku]) body.rk #sidebar.translate-x-full{
+  transform:translate(-50%,-50%) scale(.975) !important;opacity:0;pointer-events:none}
+html:not([data-saku]) body.rk #sidebar.translate-x-0{
+  transform:translate(-50%,-50%) scale(1) !important;opacity:1;pointer-events:auto}
+
+/* ── kepala ──
+   Ubin lambang bencana jadi jangkar di kiri, lalu nama, lalu tiga
+   keterangan berjajar yang dipisah garis rambut.
+
+   Daftar bagian rusak panjangnya tidak bisa ditebak - satu laporan bisa
+   "Atap" saja, laporan lain "Atap, Dinding, Lantai, Plafon, Pintu,
+   Jendela". Kalau semuanya ditulis, kelompok kanan melebar dan meremukkan
+   nama di kiri. Jadi hanya bagian pertama yang ditulis; sisanya diringkas
+   jadi cip hitungan yang isinya muncul saat disentuh. Dengan begitu lebar
+   maupun tinggi kepala tidak berubah berapa pun jumlah bagian rusaknya.
+
+   Blok kerusakan aslinya tetap tinggal di #sidebar-content (disembunyikan)
+   karena pembaru kerusakan saat mode edit mencarinya persis di situ; yang
+   tampil di kepala adalah cerminnya, disalin ulang tiap kali blok asli
+   berubah. */
+html:not([data-saku]) body.rk #sidebar .rkd-kep{padding:16px 16px 16px 20px;gap:18px;align-items:center}
+html:not([data-saku]) body.rk #sidebar .rkd-kep-teks{min-width:280px}
+html:not([data-saku]) body.rk #sidebar-title{font-size:26px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not([data-saku]) body.rk #sidebar .rkd-mata{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* baris status tidak boleh turun baris: tanggalnya dipangkas elipsis */
+html:not([data-saku]) body.rk #sidebar .rkd-status{flex-wrap:nowrap;min-width:0}
+html:not([data-saku]) body.rk #sidebar .rkd-status > *{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not([data-saku]) body.rk #sidebar .rkd-status .rkd-cip{flex:0 0 auto;overflow:visible}
+
+/* ubin lambang jenis bencana */
+.rkd-lambang{flex:0 0 auto;display:grid;place-items:center;width:56px;height:56px;border-radius:15px;
+  background:color-mix(in srgb, var(--rk-api) 14%, transparent);color:var(--rk-api);
+  border:1px solid color-mix(in srgb, var(--rk-api) 30%, transparent)}
+.rkd-lambang .material-symbols-outlined{font-size:27px}
+html[data-saku] .rkd-lambang{display:none}
+
+html:not([data-saku]) body.rk #sidebar-content > .rkd-rusak{display:none}
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-cermin{
+  display:flex;align-items:center;flex:0 0 auto;padding:0;border:0;margin-left:auto;gap:0}
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-tingkat{
+  display:grid;grid-template-columns:auto auto;grid-template-areas:"lbl lbl" "nilai cip";
+  align-items:center;column-gap:9px;padding:0 20px 0 0}
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-tingkat > s{grid-area:lbl}
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-tingkat > b{grid-area:nilai;font-size:17px}
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-bagian{grid-area:cip;margin:0;flex-wrap:nowrap}
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-angka{
+  flex-direction:row;gap:0;text-align:left;padding:0;border-left:1px solid var(--rk-sekat)}
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-angka > div{padding:0 20px}
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-angka > div + div{border-left:1px solid var(--rk-sekat)}
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-angka b{font-size:17px}
+/* cip hitungan untuk bagian rusak yang tidak ditulis */
+html:not([data-saku]) body.rk #sidebar-header .rkd-rusak-bagian .rkd-bagian-lagi{
+  padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;cursor:default;white-space:nowrap;
+  color:var(--rk-api);background:color-mix(in srgb, var(--rk-api) 12%, transparent);
+  border:1px solid color-mix(in srgb, var(--rk-api) 42%, transparent)}
+/* garis rambut pemisah sebelum tombol tutup */
+html:not([data-saku]) body.rk #sidebar .rkd-pisah-tutup{
+  flex:0 0 auto;width:1px;align-self:stretch;background:var(--rk-sekat);margin:0 4px 0 16px}
+html[data-saku] .rkd-pisah-tutup{display:none}
+html:not([data-saku]) body.rk #sidebar .rkd-tutup{align-self:center;margin-top:0}
+
+/* ── isi: pita di atas, tiga kolom yang bergulir sendiri-sendiri ── */
+html:not([data-saku]) body.rk #sidebar-content{
+  display:flex;flex-direction:column;overflow:hidden;padding:0}
+html:not([data-saku]) body.rk #sidebar-content > *{flex:0 0 auto}
+html:not([data-saku]) body.rk #sidebar-content > .rkd-kolom{
+  flex:1 1 auto;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr) 330px}
+html:not([data-saku]) body.rk .rkd-kol{
+  min-width:0;overflow-y:auto;padding:16px;scrollbar-width:thin}
+html:not([data-saku]) body.rk .rkd-kol + .rkd-kol{border-left:1px solid var(--rk-sekat)}
+/* tile */
+html:not([data-saku]) body.rk .rkd-kol > .rkd-bagian{
+  margin:0 0 13px;padding:0 14px 14px;border:1px solid var(--rk-sekat);border-radius:14px;background:var(--rk-muka)}
+html:not([data-saku]) body.rk .rkd-kol > .rkd-bagian:last-child{margin-bottom:0}
+html:not([data-saku]) body.rk .rkd-kol > .rkd-bagian > .rkd-bagian-kep{
+  margin:0 -14px 13px;padding:11px 14px;border-bottom:1px solid var(--rk-sekat);min-height:0}
+html:not([data-saku]) body.rk .rkd-kol > .rka-kartu{margin:0 0 13px}
+/* kartu yang disisipkan modul lain tetap jadi pita selebar berkas */
+html:not([data-saku]) body.rk #sidebar-content > .rka-kartu{margin-left:26px;margin-right:26px}
+
+/* di mode saku pembungkus kolom dianggap tidak ada, urutan lama kembali berlaku */
+html[data-saku] .rkd-kolom,html[data-saku] .rkd-kol{display:contents}
+
+/* ── blok peta lokasi (hanya di tata letak berkas) ── */
+.rkd-petak{margin:0 0 13px;padding:0;border:1px solid var(--rk-sekat);border-radius:14px;
+  background:var(--rk-muka);overflow:hidden}
+.rkd-petak-kotak{position:relative;height:200px;overflow:hidden;border-bottom:1px solid var(--rk-sekat);background:#101819}
+.rkd-petak-peta{position:absolute;inset:0}
+.rkd-petak-koor{position:absolute;z-index:500;left:9px;bottom:9px;padding:4px 9px;border-radius:8px;
+  background:rgba(11,18,20,.86);font-family:"DM Mono",monospace;font-size:10.5px;color:#C9D4D1}
+.rkd-petak-tbl{position:absolute;z-index:500;right:9px;bottom:9px;height:28px;padding:0 11px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(11,18,20,.8);color:#EAF0EE;cursor:pointer;
+  font-family:"Plus Jakarta Sans",sans-serif;font-size:11.5px;font-weight:600}
+.rkd-petak-tbl:hover{border-color:var(--rk-api);color:#FDBA74}
+.rkd-petak-alamat{margin:0;padding:13px 14px;display:flex;flex-direction:column;gap:11px}
+.rkd-petak-alamat s{display:block;margin:0 0 4px;text-decoration:none;font-family:"DM Mono",monospace;font-size:10px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--rk-tipis)}
+.rkd-petak-alamat b{display:block;font-size:13.5px;font-weight:600;color:var(--rk-tinta)}
+
+/* ── kaki: ubin ikon berjajar di kiri, tombol cetak di kanan ──
+   "Unduh Laporan" yang dulu sebatang penuh di atas ikut jadi ubin; ia tetap
+   memakai id dan kelas .hidden yang sama, jadi logikanya tidak berubah. */
+html:not([data-saku]) body.rk #sidebar .rkd-kaki{
+  flex-direction:row;align-items:center;gap:9px;padding:13px 22px 14px 26px}
+html:not([data-saku]) body.rk #sidebar .rkd-kaki-baris{display:contents}
+html:not([data-saku]) body.rk #sidebar #route-button-link{order:1}
+html:not([data-saku]) body.rk #sidebar #download-laporan-btn{
+  order:2;flex:0 0 48px;width:48px;height:48px;padding:0;gap:0;border-radius:13px;
+  border:1px solid var(--rk-sekat);background:var(--rk-muka);color:var(--rk-api);box-shadow:none;
+  align-items:center;justify-content:center}
+html:not([data-saku]) body.rk #sidebar #download-laporan-btn:hover{border-color:var(--rk-api)}
+html:not([data-saku]) body.rk #sidebar #download-laporan-btn span:last-child{display:none}
+html:not([data-saku]) body.rk #sidebar #share-wa-btn{
+  order:3;background:#22C55E;border-color:#22C55E;color:#06281A;transition:filter .15s}
+html:not([data-saku]) body.rk #sidebar #share-wa-btn:hover{filter:brightness(1.07);border-color:#22C55E}
+html:not([data-saku]) body.rk #sidebar .rkd-ikon-tombol{height:48px}
+html:not([data-saku]) body.rk #sidebar .rkd-cetak-grup{order:4;margin-left:auto;flex:0 0 250px;height:48px}
+html:not([data-saku]) body.rk #sidebar-footer{border-radius:0 0 22px 22px}
+
+@media (max-width:1320px){
+  html:not([data-saku]) body.rk #sidebar-content > .rkd-kolom{grid-template-columns:288px minmax(0,1fr) 300px}
+  html:not([data-saku]) body.rk .rkd-kol{padding:4px 16px 16px}
+}

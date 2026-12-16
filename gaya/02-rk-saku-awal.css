@@ -1,0 +1,164 @@
+
+:root{
+  --sk-app:#F3F5F2; --sk-kartu:#FFFFFF; --sk-kartu2:#ECF0EC; --sk-tinta:#141917; --sk-sedang:#56605B; --sk-tipis:#8A948F;
+  --sk-garis:#E1E6E2; --sk-api:#E0600E; --sk-api-lembut:#FCE3CF; --sk-api-tua:#9A3F05;
+  --sk-laut:#2A9384; --sk-laut-lembut:#D6EEEA; --sk-emas:#C98A12; --sk-emas-lembut:#F7EACB; --sk-merah:#CC4430; --sk-merah-lembut:#F8DDD8;
+  --sk-fab:#141917; --sk-fab-isi:#F3F5F2;
+  --sk-j1:#F08A3C; --sk-j2:#E3B04A; --sk-j3:#B48A66; --sk-j4:#4FB0A1; --sk-j5:#9AA7B6;
+  /* Tangga kerusakan berona MERAH, bukan jingga: --sk-j1 sudah jingga,
+     dan dulu --sk-r3 #C64E09 nyaris sewarna dengannya. */
+  --sk-r1:#F3CFC8; --sk-r2:#D4705C; --sk-r3:#B33524;
+  --sk-bayang:0 1px 2px rgba(20,25,23,.05),0 14px 32px -20px rgba(20,25,23,.28);
+  --sk-bayang-tinggi:0 2px 6px rgba(20,25,23,.08),0 30px 60px -30px rgba(20,25,23,.45);
+  --sk-peta1:#DCE6DE; --sk-peta2:#D0DCD3; --sk-peta3:#C3D2C8; --sk-peta4:#B4C6BA; --sk-jalan:#FFFFFF; --sk-sungai:#AFCFDD;
+  --sk-tirai:rgba(20,25,23,.28);
+  --sk-aman-a:env(safe-area-inset-top,0px); --sk-aman-b:env(safe-area-inset-bottom,0px); --sk-aman-k:env(safe-area-inset-left,0px);
+  --sk-ruang-nav:calc(var(--sk-aman-b) + 104px);
+  --sk-panel-w:360px; --sk-rel-w:84px;
+}
+html.dark{
+  --sk-app:#0F1513; --sk-kartu:#18201D; --sk-kartu2:#212B28; --sk-tinta:#EDF2EF; --sk-sedang:#A5B0AB; --sk-tipis:#76827D;
+  --sk-garis:#28322E; --sk-api:#FF7A2F; --sk-api-lembut:#3A2213; --sk-api-tua:#FFB07C;
+  --sk-laut:#48C2AF; --sk-laut-lembut:#123330; --sk-emas:#F2B647; --sk-emas-lembut:#33280E; --sk-merah:#FF846F; --sk-merah-lembut:#3A1B16;
+  --sk-fab:#EDF2EF; --sk-fab-isi:#0F1513;
+  --sk-j1:#FF8A3D; --sk-j2:#F2BE55; --sk-j3:#C29B78; --sk-j4:#5CC7B6; --sk-j5:#A8B5C4;
+  /* Dulu --sk-r3 #FF8A3D - heks yang SAMA PERSIS dengan --sk-j1 di
+     atasnya, jadi Rusak Berat dan Cuaca Ekstrem benar-benar tidak bisa
+     dibedakan. Sekarang merah, searah --sk-merah, dan ujungnya sama
+     dengan --rk-r3 gelap supaya satu arti satu warna di kedua mode. */
+  --sk-r1:#582923; --sk-r2:#B85A4B; --sk-r3:#FF8E7A;
+  --sk-bayang:0 1px 2px rgba(0,0,0,.4),0 14px 32px -20px rgba(0,0,0,.8);
+  --sk-bayang-tinggi:0 2px 8px rgba(0,0,0,.5),0 30px 60px -30px rgba(0,0,0,.95);
+  --sk-peta1:#111916; --sk-peta2:#16201C; --sk-peta3:#1C2824; --sk-peta4:#23322C; --sk-jalan:#2E3B36; --sk-sungai:#1D3843;
+  --sk-tirai:rgba(0,0,0,.45);
+}
+html[data-saku="hp-rebah"]{--sk-panel-w:min(360px,46vw);--sk-rel-w:78px}
+html[data-saku="tab-rebah"]{--sk-panel-w:396px;--sk-rel-w:104px}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SPLASH & LOGIN VERSI SAKU
+   ══════════════════════════════════════════════════════════════════════
+   Di <head> supaya layar pembuka sudah bergaya mobile sejak frame pertama.
+   Markup splash & login tetap disusun modul "SPLASH & LOGIN"; di sini
+   hanya rupanya. Elemen tambahan (.sk-masuk-hero, .sk-masuk-kartu)
+   disisipkan modul saku dan disembunyikan/dileburkan di desktop.
+   ══════════════════════════════════════════════════════════════════════ */
+.sk-masuk-hero{display:none}
+.sk-masuk-kartu{display:contents}
+@keyframes skPutar{to{transform:rotate(360deg)}}
+@keyframes skAlur{0%{transform:translateX(-105%)}100%{transform:translateX(245%)}}
+@keyframes skMuncul{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ── splash ── */
+html[data-saku] body #loader{background:var(--sk-app) !important}
+html[data-saku] #loader .rk-latar,html[data-saku] #auth-modal .rk-latar{display:none !important}
+html[data-saku] #rk-splash{width:100%;max-width:420px;padding:24px 28px calc(24px + var(--sk-aman-b))}
+html[data-saku] #rk-splash .rk-cincin{width:150px;height:150px;margin-bottom:30px}
+html[data-saku] #rk-splash .rk-cincin::before,html[data-saku] #rk-splash .rk-cincin::after{content:"";position:absolute;inset:0;border:0;border-radius:50%;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px),#000 calc(100% - 1px),transparent 100%);
+  mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px),#000 calc(100% - 1px),transparent 100%)}
+html[data-saku] #rk-splash .rk-cincin::before{background:var(--sk-kartu2);animation:none}
+html[data-saku] #rk-splash .rk-cincin::after{
+  background:conic-gradient(from 0deg,transparent 0deg,color-mix(in srgb,var(--sk-api) 0%,transparent) 200deg,
+    color-mix(in srgb,var(--sk-api) 55%,transparent) 300deg,var(--sk-api) 356deg,transparent 356deg);
+  animation:skPutar 1.4s linear infinite}
+html[data-saku] #rk-splash .rk-lencana{width:106px;height:106px;border:0;border-radius:36px;background:var(--sk-kartu);box-shadow:var(--sk-bayang-tinggi)}
+html[data-saku] #rk-splash .rk-lencana img{width:64px;height:64px}
+html[data-saku] #rk-splash h1{font-size:46px;letter-spacing:-.05em;line-height:.92;color:var(--sk-tinta)}
+html[data-saku] #rk-splash h1 span{color:var(--sk-api)}
+html[data-saku] #rk-splash .rk-instansi{margin-top:14px;font-size:10.5px;letter-spacing:.16em;color:var(--sk-tipis)}
+html[data-saku] #rk-splash .rk-instansi i{width:5px;height:5px;background:var(--sk-api)}
+html[data-saku] #rk-splash .rk-jalur{margin-top:40px;width:min(220px,62vw);height:8px;background:var(--sk-kartu2)}
+html[data-saku] #rk-splash .rk-jalur b{left:0;width:42%;animation:skAlur 1.6s cubic-bezier(.6,0,.35,1) infinite;
+  background:var(--sk-api)}
+html[data-saku] #rk-splash .rk-tahap{margin-top:14px;font-size:11px;color:var(--sk-tipis)}
+
+/* ── login: satu halaman aplikasi, bukan kartu mengambang ── */
+html[data-saku] body #auth-modal{background:var(--sk-app) !important;padding:0 !important;align-items:flex-start !important;
+  justify-content:center !important;overflow-y:auto !important;overscroll-behavior:contain}
+html[data-saku] #rk-masuk{width:100%;max-width:460px;min-height:100%;margin:0 auto;border:0;border-radius:0;background:transparent;box-shadow:none;
+  padding:calc(var(--sk-aman-a) + 14px) 14px calc(var(--sk-aman-b) + 18px);display:flex;flex-direction:column;gap:12px;
+  color:var(--sk-tinta);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+html[data-saku] #rk-masuk > *{animation:skMuncul .5s cubic-bezier(.22,.61,.36,1) both}
+html[data-saku] #rk-masuk > :nth-child(2){animation-delay:.06s}
+html[data-saku] #rk-masuk > :nth-child(3){animation-delay:.12s}
+html[data-saku] #rk-masuk > :nth-child(4){animation-delay:.18s}
+html[data-saku] #rk-masuk > :nth-child(5){animation-delay:.22s}
+
+html[data-saku] #rk-masuk .rk-kep{gap:11px;margin:0;padding:2px 4px}
+html[data-saku] #rk-masuk .rk-kep .rk-ubin{width:42px;height:42px;border:0;border-radius:14px;background:var(--sk-kartu);box-shadow:var(--sk-bayang)}
+html[data-saku] #rk-masuk .rk-kep .rk-ubin img{width:28px;height:28px}
+html[data-saku] #rk-masuk .rk-kep h2{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--sk-tinta)}
+html[data-saku] #rk-masuk .rk-kep p{margin-top:3px;font-size:9.5px;letter-spacing:.1em;color:var(--sk-tipis)}
+
+html[data-saku] .sk-masuk-hero{display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:26px;background:var(--sk-kartu);box-shadow:var(--sk-bayang)}
+.sk-masuk-peta{position:relative;height:170px;border-radius:20px;overflow:hidden;background:var(--sk-peta1)}
+.sk-masuk-peta .sk-pil{position:absolute;z-index:5;left:10px;bottom:10px;height:30px;padding:0 11px;gap:8px;font-size:12px;pointer-events:none}
+.sk-masuk-peta .sk-pil[hidden]{display:none}
+.sk-masuk-peta .sk-pil i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.sk-masuk-peta .sk-pil b{font-family:"DM Mono",monospace;font-weight:500;margin-right:2px}
+.sk-masuk-teks{padding:0 4px 4px}
+.sk-masuk-teks h1{margin:8px 0 0;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:34px;font-weight:800;letter-spacing:-.045em;
+  line-height:.98;color:var(--sk-tinta);text-wrap:balance}
+.sk-masuk-teks p{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--sk-sedang)}
+
+html[data-saku] .sk-masuk-kartu{display:block;padding:16px;border-radius:26px;background:var(--sk-kartu);box-shadow:var(--sk-bayang)}
+html[data-saku] #rk-masuk .rk-lab{margin-bottom:9px;font-family:"DM Mono",monospace;font-size:10.5px;font-weight:400;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--sk-tipis)}
+html[data-saku] #rk-masuk .rk-isian .rk-gembok{left:17px;color:var(--sk-tipis)}
+html[data-saku] #rk-masuk #login-password{height:54px !important;padding:0 62px 0 46px !important;border-radius:99px !important;
+  background:var(--sk-kartu2) !important;border:1.5px solid transparent !important;color:var(--sk-tinta) !important;font-size:15px !important}
+html[data-saku] #rk-masuk #login-password::placeholder{color:var(--sk-tipis)}
+html[data-saku] #rk-masuk #login-password:focus{border-color:var(--sk-api) !important;background:var(--sk-kartu) !important;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--sk-api) 16%,transparent) !important}
+html[data-saku] #rk-masuk .rk-kirim{right:7px;width:42px;height:42px;border-radius:50%;background:var(--sk-fab);color:var(--sk-fab-isi);box-shadow:none;
+  transition:transform .15s}
+html[data-saku] #rk-masuk .rk-kirim:hover{filter:none}
+html[data-saku] #rk-masuk .rk-kirim:active{transform:scale(.92)}
+html[data-saku] #rk-masuk #btn-biometric-login{height:50px !important;margin-top:10px !important;border:0 !important;border-radius:99px !important;
+  background:var(--sk-kartu2) !important;color:var(--sk-tinta) !important;font-size:13.5px !important}
+html[data-saku] #rk-masuk #btn-biometric-login .material-symbols-outlined{color:var(--sk-api)}
+html[data-saku] #rk-masuk #btn-biometric-login:hover{background:var(--sk-api-lembut) !important;color:var(--sk-api-tua) !important}
+html[data-saku] #rk-masuk #login-error{margin-top:10px !important;padding:9px 12px;border-radius:14px;background:var(--sk-merah-lembut);color:var(--sk-merah) !important;
+  font-size:12px !important}
+
+html[data-saku] #rk-masuk .rk-pisah{margin:4px 10px}
+html[data-saku] #rk-masuk .rk-pisah span{background:var(--sk-garis)}
+html[data-saku] #rk-masuk .rk-pisah b{font-size:9.5px;letter-spacing:.14em;color:var(--sk-tipis)}
+html[data-saku] #rk-masuk .rk-tamu{height:54px !important;border:0 !important;border-radius:99px !important;background:var(--sk-kartu) !important;
+  box-shadow:var(--sk-bayang);color:var(--sk-tinta) !important;font-size:14px !important}
+html[data-saku] #rk-masuk .rk-tamu .material-symbols-outlined{color:var(--sk-api)}
+html[data-saku] #rk-masuk .rk-tamu:hover{background:var(--sk-kartu2) !important}
+html[data-saku] #rk-masuk .rk-tamu:active{transform:scale(.98) !important}
+html[data-saku] #rk-masuk .rk-kaki{margin:auto 0 0;padding-top:6px;font-size:9.5px;letter-spacing:.1em;color:var(--sk-tipis)}
+
+/* tablet tegak: kolom yang sama, lebih lega */
+html[data-saku="tab"] #rk-masuk{max-width:520px;padding-top:calc(var(--sk-aman-a) + 48px);gap:14px}
+html[data-saku="tab"] .sk-masuk-peta{height:240px}
+html[data-saku="tab"] .sk-masuk-teks h1{font-size:44px}
+
+/* rebah: peta & sapaan di kiri, isian di kanan */
+html[data-saku="hp-rebah"] #rk-masuk,html[data-saku="tab-rebah"] #rk-masuk{max-width:980px;display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto minmax(0,1fr);column-gap:16px;row-gap:10px;align-content:stretch;
+  padding:calc(var(--sk-aman-a) + 12px) calc(14px + env(safe-area-inset-right,0px)) 12px calc(14px + var(--sk-aman-k))}
+html[data-saku="hp-rebah"] #rk-masuk .rk-kep,html[data-saku="tab-rebah"] #rk-masuk .rk-kep{grid-column:1;grid-row:1}
+html[data-saku="hp-rebah"] .sk-masuk-hero,html[data-saku="tab-rebah"] .sk-masuk-hero{grid-column:1;grid-row:2 / 7}
+html[data-saku="hp-rebah"] .sk-masuk-kartu,html[data-saku="tab-rebah"] .sk-masuk-kartu{grid-column:2;grid-row:3}
+html[data-saku="hp-rebah"] #rk-masuk .rk-pisah,html[data-saku="tab-rebah"] #rk-masuk .rk-pisah{grid-column:2;grid-row:4}
+html[data-saku="hp-rebah"] #rk-masuk .rk-tamu,html[data-saku="tab-rebah"] #rk-masuk .rk-tamu{grid-column:2;grid-row:5}
+html[data-saku="hp-rebah"] #rk-masuk .rk-kaki,html[data-saku="tab-rebah"] #rk-masuk .rk-kaki{grid-column:2;grid-row:6;align-self:start;margin:4px 0 0}
+html[data-saku="hp-rebah"] #rk-masuk{min-height:100%;height:auto}
+html[data-saku="hp-rebah"] .sk-masuk-hero{flex-direction:row;align-items:stretch;gap:12px;padding:10px}
+html[data-saku="hp-rebah"] .sk-masuk-peta{flex:0 0 42%;height:auto;min-height:120px}
+html[data-saku="hp-rebah"] .sk-masuk-teks{align-self:center;padding:0}
+html[data-saku="hp-rebah"] .sk-masuk-teks h1{font-size:25px}
+html[data-saku="hp-rebah"] .sk-masuk-teks p{font-size:12px}
+html[data-saku="hp-rebah"] #rk-masuk #login-password,html[data-saku="hp-rebah"] #rk-masuk .rk-tamu{height:48px !important}
+html[data-saku="hp-rebah"] .sk-masuk-kartu{padding:12px 14px}
+html[data-saku="tab-rebah"] .sk-masuk-peta{flex:1;height:auto;min-height:260px}
+html[data-saku="tab-rebah"] .sk-masuk-teks h1{font-size:44px}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-saku] #rk-masuk > *{animation:none}
+  html[data-saku] #rk-splash .rk-cincin::after{animation-duration:6s}
+}

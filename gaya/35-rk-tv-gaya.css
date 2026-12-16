@@ -1,0 +1,146 @@
+
+/* ══════════════════════════════════════════════════════════════════════
+   MODE TV - layar besar ruang Pusdalops (desain "O", versi publik)
+   Panggung tetap 1920x1080 yang diskalakan ke layar. Selalu gelap.
+   Layarnya dilihat publik: TIDAK ada nama korban, status bantuan, atau
+   tunggakan. Isinya: titik panas kejadian, laporan terbaru (foto kerusakan
+   + zoom satelit), dan angka-angka umum.
+   ══════════════════════════════════════════════════════════════════════ */
+#rk-tv{position:fixed;inset:0;z-index:200000;background:#05090A;display:none;overflow:hidden;cursor:none}
+#rk-tv.buka{display:block}
+#rk-tv.gerak{cursor:default}
+#rk-tv *{box-sizing:border-box}
+#rk-tv .tv-panggung{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;
+  background:#0B1214;color:#EEF3F1;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#rk-tv #rk-tv-peta{position:absolute;left:0;right:0;top:0;height:780px;background:#05090A}
+/* Ubin satelit dulu diredupkan ke 42% dan hampir tidak terbaca di layar TV.
+   .78 masih menjaga watak gelap Mode TV tapi daratannya kembali terbaca. */
+#rk-tv #rk-tv-peta .leaflet-tile-pane{filter:brightness(.78) saturate(.62) contrast(1.02)}
+#rk-tv .leaflet-control-container{display:none}
+#rk-tv .tv-pudar{position:absolute;left:0;right:0;top:640px;height:140px;z-index:400;background:linear-gradient(0deg,#0B1214,rgba(11,18,20,0));pointer-events:none}
+#rk-tv .tv-garis{position:absolute;z-index:550;left:0;top:0;width:1920px;height:780px;pointer-events:none}
+#rk-tv .tv-kep{position:absolute;z-index:500;left:48px;top:36px;display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border-radius:18px;background:rgba(11,18,20,.8);backdrop-filter:blur(10px)}
+#rk-tv .tv-logo{width:52px;height:52px;border-radius:50%;background:#fff;padding:4px;display:grid;place-items:center}
+#rk-tv .tv-logo img{width:100%;height:100%;object-fit:contain}
+#rk-tv .tv-kep small{font:500 12px "DM Mono",monospace;letter-spacing:.2em;color:#F2711C}
+#rk-tv .tv-kep b{display:block;font:800 28px "Bricolage Grotesque",sans-serif}
+#rk-tv .tv-jam{position:absolute;z-index:500;right:48px;top:36px;text-align:right;padding:14px 22px;border-radius:18px;background:rgba(11,18,20,.8)}
+#rk-tv .tv-jam b{display:block;font:500 52px/1 "DM Mono",monospace;font-variant-numeric:tabular-nums}
+#rk-tv .tv-jam span{display:block;font-size:15px;color:#9FB0B4;margin-top:4px}
+
+#rk-tv .tv-baru{position:absolute;z-index:600;right:48px;top:168px;width:660px;border-radius:20px;overflow:hidden;background:#0B1214;border:2px solid #F2711C;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+#rk-tv .tv-baru[hidden]{display:none}
+#rk-tv .tv-dua{display:grid;grid-template-columns:1.55fr 1fr;height:300px}
+#rk-tv .tv-baru.tanpa-foto .tv-dua{grid-template-columns:1fr}
+#rk-tv .tv-baru.tanpa-foto .tv-foto{display:none}
+#rk-tv .tv-foto{position:relative;overflow:hidden;background:#111;transition:opacity .24s ease}
+#rk-tv .tv-foto.tv-foto-pudar{opacity:0}
+#rk-tv .tv-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+#rk-tv .tv-foto img.aktif{opacity:1}
+#rk-tv .tv-foto em{position:absolute;z-index:2;left:12px;bottom:12px;font:500 12px "DM Mono",monospace;letter-spacing:.12em;font-style:normal;color:#fff;background:rgba(0,0,0,.6);padding:5px 9px;border-radius:8px}
+#rk-tv .tv-titik{position:absolute;z-index:2;right:12px;bottom:15px;display:flex;gap:5px}
+#rk-tv .tv-titik i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
+#rk-tv .tv-titik i.aktif{background:#fff}
+#rk-tv #rk-tv-zoom{height:300px;border-left:2px solid #0B1214;background:#111}
+#rk-tv .tv-baru.tanpa-foto #rk-tv-zoom{border-left:0}
+#rk-tv .tv-ket{padding:14px 18px;transition:opacity .24s ease}
+#rk-tv .tv-ket.tv-ket-pudar{opacity:0}
+#rk-tv .tv-ket small{font:500 12px "DM Mono",monospace;letter-spacing:.16em;color:#FDBA74;text-transform:uppercase}
+#rk-tv .tv-ket b{display:block;font:700 22px "Bricolage Grotesque",sans-serif;margin-top:4px}
+#rk-tv .tv-ket p{margin:4px 0 0;font-size:15px;color:#9FB0B4}
+
+/* Baris giliran: kelima giliran berjajar seperti pita babak. Yang sedang
+   tampil melebar, ikonnya menyala, dan bilah sisa waktunya mengisi ruas itu
+   sendiri - jadi urutan, jumlah tiap jenis, dan sisa waktu terbaca sekaligus
+   tanpa perlu tulisan "berikutnya". Bentuk & warnanya meminjam kotak angka
+   di bawahnya, supaya tidak ada benda berborder tebal yang menonjol sendiri. */
+#rk-tv .tv-legenda{position:absolute;z-index:500;left:48px;right:48px;top:718px;font-size:15px;color:#C9D4D1}
+#rk-tv .gl-babak{display:flex;border-radius:16px;overflow:hidden;background:#101A1C;border:1px solid #1E2B2F}
+/* Semua yang berbeda antara ruas aktif & tidak aktif diberi transition.
+   Keluarga hurufnya sengaja sama (Bricolage) di dua keadaan: ukuran huruf
+   bisa dianimasikan, keluarga huruf tidak - kalau berbeda, tulisannya
+   akan berganti mendadak di tengah ruas yang sedang melebar. */
+#rk-tv .gl-babak > div{position:relative;flex:1 1 0;min-width:0;padding:11px 16px;display:flex;align-items:center;
+  gap:10px;border-left:1px solid #1E2B2F;overflow:hidden;
+  transition:flex-grow .6s cubic-bezier(.22,.61,.36,1),padding .6s cubic-bezier(.22,.61,.36,1)}
+#rk-tv .gl-babak > div:first-child{border-left:0}
+#rk-tv .gl-ik{position:relative;z-index:2;display:grid;place-items:center;width:30px;height:30px;
+  border-radius:9px;background:#1E2B2F;color:#8FA39C;flex:0 0 auto;
+  transition:background .5s ease,color .5s ease}
+#rk-tv .gl-ik .material-symbols-outlined{font-size:19px}
+#rk-tv .gl-tk{position:relative;z-index:2;min-width:0}
+#rk-tv .gl-tk b{display:block;font:700 15px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;
+  color:#8FA39C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:font-size .6s cubic-bezier(.22,.61,.36,1),font-weight .5s ease,color .5s ease}
+#rk-tv .gl-tk s{display:block;text-decoration:none;font:500 12px "DM Mono",monospace;color:#5A6B70;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .5s ease}
+#rk-tv .gl-babak > div.on{flex-grow:2.4;padding-left:18px}
+#rk-tv .gl-babak > div.on .gl-ik{background:var(--w);color:#fff}
+#rk-tv .gl-babak > div.on .gl-tk b{font-size:22px;font-weight:800;color:#EEF3F1}
+#rk-tv .gl-babak > div.on .gl-tk s{color:#9FB0B4}
+/* garis atas dipasang di semua ruas lalu dipudarkan, supaya ruas yang
+   selesai sempat memudar dengan warnanya sendiri */
+#rk-tv .gl-garis{position:absolute;left:0;right:0;top:0;height:3px;background:var(--w);
+  opacity:0;z-index:3;transition:opacity .5s ease}
+#rk-tv .gl-babak > div.on .gl-garis{opacity:1}
+/* bilah sisa waktu = isian ruas yang sedang tampil */
+#rk-tv .gl-maju{position:absolute;left:0;top:0;bottom:0;width:0;z-index:1;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--w) 26%,transparent),color-mix(in srgb,var(--w) 13%,transparent))}
+/* titik kejadian jenis lain: memudar masuk & keluar mengikuti morph awan */
+#rk-tv .gl-redup{transition:fill-opacity .55s ease}
+
+#rk-tv .tv-bawah{position:absolute;left:48px;right:48px;top:790px;bottom:36px;display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;gap:18px}
+#rk-tv .tv-k{padding:22px 24px;border-radius:20px;background:#121C1F;border:1px solid #1E2B2F;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+#rk-tv .tv-k small{font:500 12px "DM Mono",monospace;letter-spacing:.14em;color:#9FB0B4;text-transform:uppercase}
+/* keterangan cakupan pita: barisnya sendiri, bukan menumpang baris judul */
+#rk-tv .tv-kapsi{font:500 10.5px "DM Mono",monospace;letter-spacing:.08em;color:#5A6B70;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* tabel tiga kolom: nama di atas, angka besar di bawah */
+#rk-tv .tv-tabel{display:flex;gap:0}
+#rk-tv .tv-tabel div{flex:1;min-width:0;padding-right:8px}
+#rk-tv .tv-tabel div + div{border-left:1px solid #1E2B2F;padding-left:10px;padding-right:0}
+#rk-tv .tv-tabel s{text-decoration:none;display:flex;align-items:center;gap:5px;font-size:11.5px;
+  color:#9FB0B4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rk-tv .tv-tabel s i{width:8px;height:8px;border-radius:3px;flex:0 0 auto}
+#rk-tv .tv-tabel em{font-style:normal;display:block;margin-top:3px;font:700 20px "Bricolage Grotesque",sans-serif;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#EFF4F5}
+#rk-tv .tv-k b{font:800 64px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rk-tv .tv-k b.sedang{font-size:48px}
+#rk-tv .tv-k p{margin:0;font-size:15px;color:#9FB0B4}
+#rk-tv .naik{color:#FCA5A5}#rk-tv .turun{color:#86EFAC}
+#rk-tv .tv-jenis .tv-j-nama{display:block;font:800 40px/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;color:#FFB27A;white-space:normal}
+#rk-tv .tv-jenis .tv-j-jml{display:block;font-size:15px;color:#9FB0B4;margin-top:6px}
+#rk-tv .tv-komposisi{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden;background:#1E2B2F}
+#rk-tv .tv-komposisi i{display:block;height:100%}
+#rk-tv .tv-j-lain{display:flex;gap:12px;flex-wrap:wrap;min-height:18px}
+#rk-tv .tv-j-lain span{display:flex;align-items:center;gap:5px;font-size:13px;color:#C9D4D1}
+#rk-tv .tv-j-lain i{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+/* angka besar dan keterangannya dikelompokkan, supaya pita komposisi dan
+   legendanya jadi baris tersendiri di bawah - sama seperti tile 3 */
+#rk-tv .tv-k > div > p{margin-top:4px}
+/* perbandingan jiwa: bulan ini vs bulan lalu vs rata-rata bulanan */
+#rk-tv .tv-banding{display:flex;flex-direction:column;gap:6px}
+#rk-tv .tv-banding span{display:flex;align-items:center;gap:7px;font-size:13px;color:#C9D4D1;
+  font-variant-numeric:tabular-nums}
+#rk-tv .tv-banding u{text-decoration:none;width:42px;flex:0 0 auto;color:#75868B;
+  font:500 11px "DM Mono",monospace}
+#rk-tv .tv-banding i{height:9px;border-radius:99px;flex:0 0 auto;min-width:3px}
+#rk-tv .tv-grafik{padding:18px 22px 14px;border-radius:20px;background:#121C1F;border:1px solid #1E2B2F;display:flex;flex-direction:column;min-width:0}
+#rk-tv .tv-grafik h3{margin:0;font:700 18px "Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between;align-items:baseline}
+#rk-tv .tv-grafik h3 span{font:500 12px "DM Mono",monospace;color:#9FB0B4}
+#rk-tv .tv-batang{flex:1;display:flex;align-items:flex-end;gap:8px;margin-top:10px;min-height:0}
+#rk-tv .tv-batang div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+#rk-tv .tv-batang i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:#2B3B40;min-height:3px;transition:height .8s ease}
+#rk-tv .tv-batang b{font:700 14px "Bricolage Grotesque",sans-serif;color:#C9D4D1}
+#rk-tv .tv-batang span{font:500 11px "DM Mono",monospace;color:#9FB0B4}
+#rk-tv .tv-batang .ini i{background:#F2711C}
+#rk-tv .tv-batang .ini b{color:#FFB27A}
+
+#rk-tv .tv-tutup{position:absolute;right:18px;top:18px;z-index:10;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:99px;
+  background:rgba(255,255,255,.12);color:#fff;font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+#rk-tv.gerak .tv-tutup{opacity:1;pointer-events:auto}
+#rk-tv .tv-tutup:hover{background:rgba(255,255,255,.2)}
+#rk-tv .tv-tutup:focus-visible{outline:2px solid #F2711C;outline-offset:2px;opacity:1}
+@media (prefers-reduced-motion:reduce){#rk-tv .tv-foto img,#rk-tv .tv-batang i,#rk-tv .gl-maju,#rk-tv .gl-redup,
+  #rk-tv .gl-babak > div,#rk-tv .gl-ik,#rk-tv .gl-tk b,#rk-tv .gl-tk s,#rk-tv .gl-garis,
+  #rk-tv .tv-ket,#rk-tv .tv-foto{transition:none}}

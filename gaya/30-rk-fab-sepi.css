@@ -1,0 +1,47 @@
+
+/* ── Tombol "Laporan Baru" ikut menyingkir saat perangkat diam ──
+   Panel kiri & kanan menggeser keluar layar; tombol ini tidak bisa ikut
+   menghilang (ia jalan masuk satu-satunya ke formulir), jadi ia memendek
+   jadi ubin "+" saja, sudutnya tetap. Gerakan apa pun mengembalikannya -
+   kelas .rk-sepi dilepas modul PANEL MENYINGKIR SAAT PERANGKAT DIAM.
+
+   Iramanya SAMA PERSIS dengan panel kanan (#rk-kerja): gerak .55s
+   cubic-bezier(.22,.61,.36,1), pudar .38s ease. Semua yang berubah
+   (padding, jarak, lebar tulisan) memakai satu durasi & kurva yang sama,
+   dan tidak ada sifat yang melompat (perataan tengah, lebar minimum) -
+   jadi lebarnya menyusut searah tanpa sentakan.
+   Lebar ringkas 44px = padding 12.5px + ikon 19px + padding 12.5px. */
+body.rk #open-form-btn{
+  transition:filter .15s,
+    padding-left .55s cubic-bezier(.22,.61,.36,1),padding-right .55s cubic-bezier(.22,.61,.36,1),
+    gap .55s cubic-bezier(.22,.61,.36,1),
+    background-color .55s cubic-bezier(.22,.61,.36,1),color .55s cubic-bezier(.22,.61,.36,1),
+    box-shadow .55s cubic-bezier(.22,.61,.36,1);
+}
+#rk-label-form{
+  display:inline-block;max-width:180px;overflow:hidden;white-space:nowrap;
+  transition:max-width .55s cubic-bezier(.22,.61,.36,1),opacity .38s ease;
+}
+body.rk.rk-sepi #open-form-btn{padding-left:12.5px !important;padding-right:12.5px !important;gap:0 !important}
+/* Formulir sedang terbuka (kode lama memberi kelas bg-red-600 dan memutar
+   ikonnya jadi "X"): tulisannya ikut menyingkir, tersisa ubin "X" saja -
+   dengan irama yang sama seperti saat menyingkir karena diam. */
+body.rk #open-form-btn.bg-red-600{padding-left:12.5px !important;padding-right:12.5px !important;gap:0 !important}
+body.rk #open-form-btn.bg-red-600 #rk-label-form{max-width:0;opacity:0}
+/* Saat ringkas, tampilannya ikut keluarga ubin kaca di sebelahnya (sakelar
+   tema): latar kaca yang mengikuti tema terang/gelap, bayangan tipis yang
+   sama, dan ikon jingga seperti ikon tema yang sedang aktif.
+   HANYA di tampilan dasbor: selama formulir terbuka (tombol jadi "X",
+   kelas bg-red-600) atau ada lembar lain yang aktif (main.rk-fokus),
+   tombolnya tetap jingga walau perangkat diam. */
+body.rk.rk-sepi:not(:has(main.rk-fokus)) #open-form-btn:not(.bg-red-600){
+  background:var(--rk-kaca) !important;color:var(--rk-api) !important;
+  backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:var(--rk-naik) !important;
+}
+body.rk.rk-sepi:not(:has(main.rk-fokus)) #open-form-btn:not(.bg-red-600):hover{background:var(--rk-kaca2) !important}
+body.rk.rk-sepi #rk-label-form{max-width:0;opacity:0}
+@media (prefers-reduced-motion:reduce){
+  body.rk #open-form-btn,#rk-label-form{transition:none}
+}
+html.rk-tenang body.rk #open-form-btn,html.rk-tenang #rk-label-form{transition:none}

@@ -1,0 +1,182 @@
+
+/* ── elemen asli: tetap ada, tidak terlihat ── */
+.rkx-asli{
+  position:absolute !important;width:1px !important;height:1px !important;min-width:0 !important;
+  margin:0 !important;padding:0 !important;border:0 !important;opacity:0 !important;
+  pointer-events:none !important;clip-path:inset(50%) !important;overflow:hidden !important;
+}
+.rkx-sembunyi{display:none !important}
+
+/* ── tombol pemicu ── */
+.rkx-pilih{
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;
+  display:flex;align-items:center;gap:9px;width:100%;min-width:0;
+  height:var(--rkx-h,42px);margin:0;padding:0 12px 0 14px;
+  border:1px solid var(--rk-sekat);border-radius:var(--rkx-r,11px);
+  background:var(--rk-muka);color:var(--rk-tinta);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:var(--rkx-fs,13.5px);font-weight:500;
+  line-height:1.3;text-align:left;cursor:pointer;
+  transition:border-color .15s,box-shadow .15s,background-color .15s;
+}
+.rkx-pilih.rkx-otomatis{width:auto}
+.rkx-pilih:hover:not(:disabled){border-color:color-mix(in srgb,var(--rk-tipis) 55%,var(--rk-sekat))}
+.rkx-pilih:focus-visible,.rkx-pilih.buka{
+  outline:none;border-color:var(--rk-api);background-color:var(--rk-padat);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--rk-api) 20%,transparent);
+}
+.rkx-pilih:disabled{opacity:.45;cursor:not-allowed}
+.rkx-teks{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkx-pilih.kosong .rkx-teks{color:var(--rk-tipis);font-weight:400}
+.rkx-pilih svg{flex:0 0 auto;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.1;
+  stroke-linecap:round;stroke-linejoin:round;color:var(--rk-tipis);transition:transform .22s cubic-bezier(.22,.61,.36,1),color .15s}
+.rkx-pilih.buka .rkx-panah{transform:rotate(180deg);color:var(--rk-api)}
+.rkx-pilih .rkx-ikon-kal{color:var(--rk-api)}
+.rkx-pilih.kosong .rkx-ikon-kal{color:var(--rk-tipis)}
+.rkx-pilih .rkx-jam{flex:0 0 auto;font-family:"DM Mono",monospace;font-size:.92em;color:var(--rk-sedang)}
+
+/* ── wadah melayang ── */
+.rkx-pop{
+  position:fixed;z-index:100050;box-sizing:border-box;
+  background:var(--rk-kaca2);color:var(--rk-tinta);
+  backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);
+  border:1px solid var(--rk-sekat);border-radius:15px;box-shadow:var(--rk-naikK);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  animation:rkxMasuk .2s cubic-bezier(.22,.61,.36,1) both;transform-origin:top center;
+}
+html.dark .rkx-pop{color-scheme:dark}
+.rkx-pop:focus{outline:none}
+.rkx-pop[data-arah="atas"]{transform-origin:bottom center;animation-name:rkxMasukAtas}
+.rkx-pop.keluar{animation:rkxKeluar .13s ease-in both;pointer-events:none}
+@keyframes rkxMasuk{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rkxMasukAtas{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rkxKeluar{to{opacity:0;transform:translateY(-4px) scale(.98)}}
+.rkx-tirai{position:fixed;inset:0;z-index:100040;background:color-mix(in srgb,var(--rk-dasar) 55%,transparent);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:rkxTirai .2s ease both}
+.rkx-tirai.keluar{animation:rkxTirai .13s ease reverse both}
+@keyframes rkxTirai{from{opacity:0}to{opacity:1}}
+
+/* layar sempit: jadi lembar dari bawah */
+.rkx-pop.lembar-bawah{left:8px !important;right:8px;top:auto !important;bottom:8px;width:auto !important;
+  min-width:0 !important;max-width:none;border-radius:20px;transform-origin:bottom center;animation-name:rkxLembar}
+.rkx-pop.lembar-bawah.keluar{animation:rkxLembarKeluar .16s ease-in both}
+@keyframes rkxLembar{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes rkxLembarKeluar{to{opacity:0;transform:translateY(40px)}}
+
+/* ── daftar pilihan ── */
+.rkx-pop-pilih{padding:6px;max-width:min(460px,calc(100vw - 20px))}
+.rkx-cari{position:relative;margin:2px 2px 6px}
+.rkx-cari svg{position:absolute;left:11px;top:50%;width:15px;height:15px;transform:translateY(-50%);
+  fill:none;stroke:var(--rk-tipis);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.rkx-cari input{box-sizing:border-box;width:100%;height:36px;margin:0;padding:0 12px 0 33px;border-radius:10px;
+  border:1px solid var(--rk-sekat);background:var(--rk-muka);color:var(--rk-tinta);outline:none;
+  font-family:inherit;font-size:13px;font-weight:500}
+.rkx-cari input::placeholder{color:var(--rk-tipis);font-weight:400}
+.rkx-cari input:focus{border-color:var(--rk-api);box-shadow:0 0 0 3px color-mix(in srgb,var(--rk-api) 18%,transparent)}
+.rkx-daftar{max-height:min(330px,var(--rkx-ruang,330px));overflow-y:auto;overscroll-behavior:contain;
+  scroll-padding:6px;padding:1px}
+.lembar-bawah .rkx-daftar{max-height:min(55vh,420px)}
+.rkx-opsi{position:relative;display:block;padding:9px 34px 9px 12px;border-radius:10px;
+  font-size:13px;line-height:1.45;color:var(--rk-tinta);cursor:pointer;user-select:none;
+  transition:background-color .12s,color .12s}
+.rkx-opsi.aktif{background:color-mix(in srgb,var(--rk-api) 11%,transparent)}
+.rkx-opsi.dipilih{color:var(--rk-api);font-weight:700}
+.rkx-opsi.kosong{color:var(--rk-tipis)}
+.rkx-opsi.mati{opacity:.4;cursor:not-allowed}
+.rkx-opsi svg{position:absolute;right:11px;top:50%;width:15px;height:15px;margin-top:-7.5px;
+  fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  opacity:0;transform:scale(.4);transition:opacity .15s,transform .2s cubic-bezier(.22,.61,.36,1)}
+.rkx-opsi.dipilih svg{opacity:1;transform:none}
+.rkx-cocok{background:color-mix(in srgb,var(--rk-api) 22%,transparent);color:inherit;border-radius:3px;
+  font-weight:700;padding:0 1px}
+.rkx-grup{padding:10px 12px 4px;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--rk-tipis)}
+.rkx-nihil{padding:16px 12px;text-align:center;font-size:12.5px;color:var(--rk-tipis)}
+.rkx-pop.baru .rkx-opsi{animation:rkxBaris .26s cubic-bezier(.22,.61,.36,1) both}
+.rkx-pop.baru .rkx-opsi:nth-child(2){animation-delay:.02s}
+.rkx-pop.baru .rkx-opsi:nth-child(3){animation-delay:.04s}
+.rkx-pop.baru .rkx-opsi:nth-child(4){animation-delay:.06s}
+.rkx-pop.baru .rkx-opsi:nth-child(5){animation-delay:.08s}
+.rkx-pop.baru .rkx-opsi:nth-child(6){animation-delay:.1s}
+.rkx-pop.baru .rkx-opsi:nth-child(n+7){animation-delay:.12s}
+@keyframes rkxBaris{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ── kalender ── */
+.rkx-pop-kal{padding:12px;width:304px;max-width:calc(100vw - 20px)}
+.rkx-pop-kal.dengan-jam{width:auto}
+.rkx-kal-tubuh{display:flex;gap:12px}
+.rkx-kal{width:278px;flex:0 0 auto}
+.lembar-bawah .rkx-kal-tubuh{flex-direction:column}
+.lembar-bawah .rkx-kal{width:auto}
+.rkx-kal-kep{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.rkx-kal-judul{display:inline-flex;align-items:center;gap:6px;height:34px;margin:0 auto 0 0;padding:0 10px;
+  border:0;border-radius:10px;background:none;cursor:pointer;color:var(--rk-tinta);
+  font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:17px;font-weight:800;letter-spacing:-.025em}
+.rkx-kal-judul:hover{background:color-mix(in srgb,var(--rk-sekat) 70%,transparent)}
+.rkx-kal-judul svg{width:14px;height:14px;fill:none;stroke:var(--rk-api);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .2s}
+.rkx-kal-judul[data-mode="bulan"] svg,.rkx-kal-judul[data-mode="tahun"] svg{transform:rotate(180deg)}
+.rkx-geser{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--rk-sekat);border-radius:10px;
+  background:var(--rk-muka);color:var(--rk-sedang);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.rkx-geser:hover{border-color:var(--rk-api);color:var(--rk-api)}
+.rkx-geser svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rkx-hari-nama{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:2px}
+.rkx-hari-nama span{padding:4px 0;text-align:center;font-family:"DM Mono",monospace;font-size:10px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--rk-tipis)}
+.rkx-hari-nama span:last-child{color:color-mix(in srgb,var(--rk-merah) 75%,var(--rk-tipis))}
+.rkx-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.rkx-grid.geser-kiri{animation:rkxGeserKiri .24s cubic-bezier(.22,.61,.36,1)}
+.rkx-grid.geser-kanan{animation:rkxGeserKanan .24s cubic-bezier(.22,.61,.36,1)}
+.rkx-grid.berganti{animation:rkxGanti .22s cubic-bezier(.22,.61,.36,1)}
+@keyframes rkxGeserKiri{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes rkxGeserKanan{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes rkxGanti{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.rkx-tgl{position:relative;height:36px;margin:0;padding:0;border:0;border-radius:10px;background:none;cursor:pointer;
+  font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:600;color:var(--rk-tinta);
+  font-variant-numeric:tabular-nums;transition:background .12s,color .12s,transform .12s}
+.rkx-tgl:hover:not(:disabled){background:color-mix(in srgb,var(--rk-api) 13%,transparent)}
+.rkx-tgl:active:not(:disabled){transform:scale(.92)}
+.rkx-tgl.minggu{color:color-mix(in srgb,var(--rk-merah) 80%,var(--rk-tinta))}
+.rkx-tgl.luar{color:var(--rk-tipis);opacity:.45;font-weight:500}
+.rkx-tgl.kini::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;
+  border-radius:50%;background:var(--rk-api)}
+.rkx-tgl.dipilih{background:var(--rk-api);color:#fff;opacity:1;box-shadow:0 6px 14px -8px var(--rk-api)}
+.rkx-tgl.dipilih::after{background:#fff}
+.rkx-tgl:disabled{opacity:.2;cursor:not-allowed}
+.rkx-tgl:focus-visible,.rkx-sel:focus-visible,.rkx-jam-pilih:focus-visible{outline:2px solid var(--rk-api);outline-offset:1px}
+.rkx-grid.tiga{grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 0}
+.rkx-sel{height:52px;border:0;border-radius:12px;background:var(--rk-muka);cursor:pointer;color:var(--rk-tinta);
+  font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:600;transition:background .12s,color .12s}
+.rkx-sel:hover{background:color-mix(in srgb,var(--rk-api) 13%,var(--rk-muka))}
+.rkx-sel.kini{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rk-api) 55%,transparent)}
+.rkx-sel.dipilih{background:var(--rk-api);color:#fff}
+
+.rkx-waktu{display:flex;gap:6px;padding-left:12px;border-left:1px solid var(--rk-sekat)}
+.lembar-bawah .rkx-waktu{padding:10px 0 0;border-left:0;border-top:1px solid var(--rk-sekat);justify-content:center}
+.rkx-kolom{display:flex;flex-direction:column;width:58px}
+.rkx-kolom > span{height:34px;display:grid;place-items:center;margin-bottom:8px;font-family:"DM Mono",monospace;
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--rk-tipis)}
+.rkx-gulir{height:262px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity;
+  display:flex;flex-direction:column;gap:2px;padding:108px 0;
+  -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);
+  mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.lembar-bawah .rkx-gulir{height:180px;padding:66px 0}
+.rkx-jam-pilih{flex:0 0 auto;height:34px;border:0;border-radius:10px;background:none;cursor:pointer;scroll-snap-align:center;
+  font-family:"DM Mono",monospace;font-size:14px;font-weight:500;color:var(--rk-sedang);transition:background .12s,color .12s,transform .15s}
+.rkx-jam-pilih:hover{background:color-mix(in srgb,var(--rk-api) 13%,transparent);color:var(--rk-tinta)}
+.rkx-jam-pilih.dipilih{background:var(--rk-api);color:#fff;transform:scale(1.04);box-shadow:0 6px 14px -8px var(--rk-api)}
+.rkx-titik-dua{align-self:center;margin-top:42px;font-family:"DM Mono",monospace;font-size:16px;color:var(--rk-tipis)}
+
+.rkx-kal-kaki{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rk-sekat)}
+.rkx-kal-kaki button{height:32px;padding:0 12px;border:0;border-radius:10px;background:none;cursor:pointer;
+  font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:700;color:var(--rk-sedang);transition:background .12s,color .12s}
+.rkx-kal-kaki button:hover{background:color-mix(in srgb,var(--rk-sekat) 70%,transparent);color:var(--rk-tinta)}
+.rkx-kal-kaki [data-aksi="kini"]{color:var(--rk-api);margin-right:auto}
+.rkx-kal-kaki [data-aksi="selesai"]{background:var(--rk-api);color:#fff;box-shadow:0 6px 14px -8px var(--rk-api)}
+.rkx-kal-kaki [data-aksi="selesai"]:hover{background:var(--rk-api);color:#fff;filter:brightness(1.07)}
+.rkx-ringkas{margin:-2px 0 8px 10px;font-family:"DM Mono",monospace;font-size:11px;color:var(--rk-tipis)}
+
+@media (prefers-reduced-motion:reduce){
+  .rkx-pop,.rkx-pop.keluar,.rkx-tirai,.rkx-grid,.rkx-pop.baru .rkx-opsi{animation:none !important}
+}
+html.rk-tenang .rkx-pop,html.rk-tenang .rkx-tirai,html.rk-tenang .rkx-grid,
+html.rk-tenang .rkx-pop.baru .rkx-opsi{animation:none !important}

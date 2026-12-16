@@ -1,0 +1,163 @@
+
+body.rk #weather-focus-view{padding:0 28px 26px !important}
+body.rk #weather-focus-view .rkw-kep p{margin:0;font-size:12.5px;color:var(--rk-tipis);max-width:60ch;padding-bottom:3px;line-height:1.5}
+
+.rkw-baris{display:grid;gap:22px 44px;padding:26px 0;border-bottom:1px solid var(--rk-sekat);align-items:stretch}
+.rkw-baris:last-child{border-bottom:0}
+.rkw-baris h3{margin:0 0 14px;font-size:15px;font-weight:700;letter-spacing:-.015em;color:var(--rk-tinta)}
+.rkw-nota{margin:14px 0 0;font-size:11.5px;line-height:1.6;color:var(--rk-tipis)}
+#weather-focus-view .rkr-no{margin-bottom:8px}
+
+/* ── baris 1: sekarang · 7 hari · udara ── */
+.rkw-sekarang{grid-template-columns:minmax(250px,320px) minmax(0,1fr) 230px}
+.rkw-hero{display:flex;flex-direction:column;min-width:0}
+.rkw-kini{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.rkw-ikon-besar{width:78px;height:78px;flex:0 0 auto}
+.rkw-suhu{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:76px;font-weight:800;
+  letter-spacing:-.05em;line-height:.85;color:var(--rk-tinta);font-variant-numeric:tabular-nums}
+.rkw-suhu sup{font-size:.5em;vertical-align:top;position:relative;top:.08em;color:var(--rk-tipis);margin-left:-.08em;letter-spacing:0}
+.rkw-desk{margin-top:8px;font-size:13px;font-weight:600;color:var(--rk-sedang)}
+.rkw-mini{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;border-top:1px solid var(--rk-sekat)}
+.rkw-mini div{padding:11px 0 0}
+.rkw-mini div + div{padding-left:14px;border-left:1px solid var(--rk-sekat)}
+.rkw-mini s,.rkw-sel s,.rkw-matahari-angka s,.rkw-sehari s{display:block;text-decoration:none;
+  font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--rk-tipis)}
+.rkw-mini b{display:block;margin-top:3px;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:21px;
+  font-weight:800;letter-spacing:-.03em;color:var(--rk-tinta)}
+
+.rkw-tujuh{min-width:0;display:flex;flex-direction:column}
+.rkw-hari{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.rkw-sehari{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;
+  padding:12px 4px 12px;border-radius:14px;text-align:center;cursor:default;transition:background .15s;min-width:0}
+.rkw-sehari:hover{background:color-mix(in srgb,var(--rk-sekat) 55%,transparent)}
+.rkw-sehari b{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:20px;font-weight:800;
+  letter-spacing:-.03em;line-height:1;color:var(--rk-tinta)}
+.rkw-sehari .rkw-ikon{width:44px;height:44px;margin:4px 0}
+.rkw-sehari em{font-style:normal;font-family:"DM Mono",monospace;font-size:15px;font-weight:500;color:var(--rk-tinta)}
+.rkw-sehari.kini{background:color-mix(in srgb,var(--rk-api) 13%,transparent)}
+.rkw-sehari.kini s,.rkw-sehari.kini em{color:var(--rk-api)}
+
+/* Kolom kualitas udara rata tengah: label, cincin, status, dan PM2.5 dibaca
+   sebagai satu tumpukan di bawah cincinnya. */
+.rkw-udara{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;
+  --aqi:var(--rk-laut)}
+.rkw-udara[data-tingkat="sedang"]{--aqi:var(--rk-emas)}
+.rkw-udara[data-tingkat="sensitif"]{--aqi:var(--rk-api)}
+.rkw-udara[data-tingkat="tidaksehat"],.rkw-udara[data-tingkat="bahaya"]{--aqi:var(--rk-merah)}
+.rkw-cincin{position:relative;width:118px;height:118px;margin:4px 0 12px}
+.rkw-cincin svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rkw-cincin-dasar{stroke:var(--rk-sekat)}
+.rkw-cincin-isi{stroke:var(--aqi);transition:stroke-dasharray 1s ease-out}
+.rkw-cincin-angka{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rkw-cincin-angka b{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:34px;font-weight:800;
+  letter-spacing:-.04em;line-height:.9;color:var(--rk-tinta)}
+.rkw-cincin-angka s{text-decoration:none;margin-top:3px;font-family:"DM Mono",monospace;font-size:9.5px;letter-spacing:.08em;color:var(--rk-tipis)}
+/* Titik warna ditaruh sebaris dengan teks (bukan anak flex), supaya tetap
+   menempel di depan kata pertama saat statusnya panjang dan terlipat. */
+.rkw-status{display:block;max-width:220px;font-size:12px;font-weight:700;line-height:1.45;color:var(--aqi);text-wrap:balance}
+.rkw-status::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;
+  background:var(--aqi);vertical-align:1px}
+/* Tiga bagian dipisah jarak nyata, bukan spasi: spasi di antara dua keluarga
+   huruf yang berbeda (Plus Jakarta & DM Mono) nyaris tidak terlihat. */
+.rkw-pm{display:inline-flex;align-items:baseline;justify-content:center;gap:5px;margin:7px 0 0;font-size:11.5px;color:var(--rk-tipis)}
+.rkw-pm b{font-family:"DM Mono",monospace;font-weight:500;color:var(--rk-tinta)}
+
+/* ── baris 2: risiko · atmosfer · radar ── */
+.rkw-tengah{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.1fr)}
+.rkw-kolom{display:flex;flex-direction:column;min-width:0}
+
+.rkw-risiko{display:flex;flex-direction:column}
+.rkw-resiko{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--rk-sekat);--r:var(--rk-laut)}
+.rkw-resiko:first-child{padding-top:2px}
+.rkw-resiko.waspada{--r:var(--rk-emas)}
+.rkw-resiko.siaga{--r:var(--rk-merah)}
+.rkw-resiko > .material-symbols-outlined{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  font-size:21px;color:var(--r);background:color-mix(in srgb,var(--r) 14%,transparent)}
+.rkw-resiko-teks{flex:1;min-width:0}
+.rkw-resiko-teks b{display:block;font-size:13.5px;font-weight:700;color:var(--rk-tinta)}
+.rkw-resiko-teks s{display:block;text-decoration:none;margin-top:1px;font-size:11.5px;color:var(--rk-tipis);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkw-resiko em{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--r)}
+.rkw-resiko em::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--r)}
+.rkw-resiko.siaga em::before{box-shadow:0 0 0 0 var(--r);animation:rkwDenyut 1.8s ease-out infinite}
+@keyframes rkwDenyut{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rk-merah) 60%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+
+.rkw-matahari{margin-top:18px}
+.rkw-matahari:empty{display:none}
+.rkw-busur{display:block;width:100%;max-width:210px;height:auto;margin:0 auto;overflow:visible}
+.rkw-busur-dasar{stroke:var(--rk-sekat)}
+.rkw-busur-isi{stroke:var(--rk-emas)}
+.rkw-busur-titik{fill:var(--rk-emas);stroke:var(--rk-padat);stroke-width:2}
+.rkw-matahari-angka{display:flex;justify-content:space-between;max-width:250px;margin:6px auto 0}
+.rkw-matahari-angka .kanan{text-align:right}
+.rkw-matahari-angka b{display:block;margin-top:2px;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
+  font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--rk-tinta)}
+
+.rkw-petak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rk-sekat)}
+.rkw-sel{padding:13px 12px 13px 0;border-bottom:1px solid var(--rk-sekat);min-width:0}
+.rkw-sel:not(:nth-child(3n+1)){padding-left:14px;border-left:1px solid var(--rk-sekat)}
+.rkw-sel s{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rkw-sel s .material-symbols-outlined{font-size:14px;color:var(--rk-tipis)}
+.rkw-sel b{display:block;margin-top:5px;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:23px;
+  font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--rk-tinta);white-space:nowrap}
+.rkw-sel b u{text-decoration:none;margin-left:3px;font-family:"Plus Jakarta Sans",sans-serif;font-size:11.5px;
+  font-weight:600;letter-spacing:0;color:var(--rk-tipis)}
+.rkw-sel.tinggi b{color:var(--rk-api)}
+
+.rkw-h3-baris{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rkw-h3-baris #radar-waktu{font-family:"DM Mono",monospace;font-size:11.5px;font-weight:500;color:var(--rk-tipis)}
+/* isolation: panel Leaflet ber-z-index 400+, tanpa ini petanya menembus kepala lembar yang menempel */
+.rkw-radar{position:relative;z-index:0;isolation:isolate;flex:1;min-height:300px;border-radius:14px;overflow:hidden;
+  border:1px solid var(--rk-sekat);background:var(--rk-muka)}
+.rkw-radar .leaflet-control-zoom{border:0 !important;box-shadow:var(--rk-naik) !important;border-radius:11px !important;overflow:hidden}
+.rkw-radar .leaflet-control-zoom a{background:var(--rk-kaca2) !important;color:var(--rk-tinta) !important;border-color:var(--rk-sekat) !important}
+.rkw-radar .leaflet-control-attribution{background:color-mix(in srgb,var(--rk-padat) 80%,transparent) !important;color:var(--rk-tipis) !important}
+.rkw-radar .leaflet-control-attribution a{color:var(--rk-sedang) !important}
+
+/* ── baris 3: tren 24 jam ── */
+.rkw-bawah{display:block}
+.rkw-tren-kep{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rkw-tren-kep h3{margin:0}
+.rkw-tren-kep .rkr-leg{margin:0}
+.rkw-tren{--sela:clamp(2px,.4vw,6px)}
+.rkw-plot{position:relative;height:220px}
+.rkw-kisi{position:absolute;left:0;right:0;height:1px;background:var(--rk-sekat);pointer-events:none}
+.rkw-kolom-jam{position:absolute;inset:0;display:flex;align-items:flex-end;gap:var(--sela)}
+.rkw-jam{position:relative;flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.rkw-jam::before{content:"";position:absolute;inset:0 calc(var(--sela) / -2);border-radius:8px;background:var(--rk-sekat);opacity:0;transition:opacity .15s}
+.rkw-jam:hover::before{opacity:.45}
+.rkw-jam i{position:relative;display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;
+  background:color-mix(in srgb,var(--rk-laut) 70%,transparent)}
+.rkw-garis{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rkw-garis-isi{fill:color-mix(in srgb,var(--rk-api) 9%,transparent)}
+.rkw-garis-jalur{fill:none;stroke:var(--rk-api);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.rkw-titik-suhu{position:absolute;inset:0;pointer-events:none}
+.rkw-titik-suhu em{position:absolute;transform:translate(-50%,calc(-100% - 8px));font-style:normal;font-family:"DM Mono",monospace;
+  font-size:11.5px;font-weight:500;color:var(--rk-tinta);white-space:nowrap}
+.rkw-titik-suhu em::after{content:"";position:absolute;left:50%;bottom:-8px;width:7px;height:7px;margin-left:-3.5px;
+  transform:translateY(50%);border-radius:50%;background:var(--rk-api);box-shadow:0 0 0 2px var(--rk-padat)}
+.rkw-titik-suhu em.kini{color:var(--rk-api)}
+.rkw-label-jam{display:flex;gap:var(--sela);padding-top:8px}
+.rkw-label-jam span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:visible;
+  font-family:"DM Mono",monospace;font-size:10.5px;color:var(--rk-tipis)}
+
+@media (max-width:1280px){
+  .rkw-sekarang{grid-template-columns:minmax(0,1fr) 230px}
+  .rkw-tujuh{grid-column:1 / -1;grid-row:2}
+  .rkw-tengah{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rkw-tengah > .rkw-kolom:last-child{grid-column:1 / -1}
+}
+@media (max-width:880px){
+  body.rk #weather-focus-view{padding:0 18px 20px !important}
+  body.rk #weather-focus-view .rkw-kep{margin:0 -18px;padding-left:18px !important;padding-right:18px !important}
+  .rkw-sekarang,.rkw-tengah{grid-template-columns:minmax(0,1fr)}
+  .rkw-tujuh,.rkw-tengah > .rkw-kolom:last-child{grid-column:auto;grid-row:auto}
+  .rkw-hari{overflow-x:auto;grid-template-columns:repeat(7,minmax(62px,1fr))}
+  .rkw-udara{align-items:center}
+  .rkw-petak{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rkw-sel:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .rkw-sel:nth-child(2n){padding-left:14px;border-left:1px solid var(--rk-sekat)}
+  .rkw-suhu{font-size:64px}
+  .rkw-plot{height:180px}
+  .rkw-label-jam span:nth-child(3n+1):not(:nth-child(6n+1)){visibility:hidden}
+}

@@ -1,0 +1,494 @@
+
+body.rk #sidebar{
+  background:var(--rk-kaca2) !important;color:var(--rk-tinta);
+  backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);
+  box-shadow:var(--rk-naikK) !important;font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+
+/* ── kepala ── */
+.rkd-kep{flex:0 0 auto;display:flex;align-items:flex-start;gap:12px;padding:18px 16px 15px 20px;
+  border-bottom:1px solid var(--rk-sekat);transition:border-color .2s}
+.rkd-menyunting .rkd-kep{border-bottom-color:var(--rk-api)}
+.rkd-kep-teks{flex:1;min-width:0}
+.rkd-mata{display:block;margin-bottom:6px;font-family:"DM Mono",monospace;font-size:10.5px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--rk-api);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.rk #sidebar-title{margin:0;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:25px;
+  font-weight:800;letter-spacing:-.035em;line-height:1.05;color:var(--rk-tinta);overflow-wrap:anywhere}
+.rkd-status{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:10px}
+.rkd-status:empty{display:none}
+.rkd-waktu{font-family:"DM Mono",monospace;font-size:11px;color:var(--rk-tipis)}
+.rkd-tutup{flex:0 0 auto;width:34px;height:34px;margin-top:-4px;border:0;border-radius:11px;background:none;
+  color:var(--rk-tipis);display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+.rkd-tutup:hover{background:var(--rk-sekat);color:var(--rk-tinta)}
+.rkd-tutup svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+
+.rkd-cip{--c:var(--rk-laut);display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  color:var(--c);white-space:nowrap}
+.rkd-cip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.rkd-cip.salur{--c:var(--rk-merah)}
+.rkd-cip.monitor{--c:var(--rk-emas)}
+.rkd-cip.tuntas{--c:var(--rk-laut)}
+.rkd-cip.kosong{--c:var(--rk-tipis)}
+
+/* ── isi ── */
+.rkd-isi{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 20px 6px;scrollbar-width:none}
+.rkd-label,.rkd-rusak s{display:block;margin:0 0 5px;text-decoration:none;font-family:"DM Mono",monospace;
+  font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--rk-tipis)}
+.rkd-kosong{margin:0;font-size:12.5px;color:var(--rk-tipis)}
+.rkd-kosong.kecil{font-size:11.5px}
+.rkd-kosong.tengah{padding:10px;text-align:center}
+.rkd-catatan{margin:0 0 10px;font-size:11.5px;line-height:1.55;color:var(--rk-tipis)}
+
+/* kerusakan & kerugian - paling atas */
+.rkd-rusak{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:17px 0 18px;border-bottom:1px solid var(--rk-sekat)}
+.rkd-rusak-tingkat b{display:flex;align-items:center;gap:8px;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
+  font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--rk-tinta)}
+.rkd-rusak-tingkat b i{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+.rkd-rusak-bagian{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.rkd-rusak-bagian span{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;color:var(--rk-sedang);
+  background:color-mix(in srgb,var(--rk-sekat) 70%,transparent)}
+.rkd-rusak-bagian em{font-style:normal;font-size:11.5px;color:var(--rk-tipis)}
+.rkd-rusak-angka{display:flex;flex-direction:column;gap:11px;text-align:right}
+.rkd-rusak-angka b{display:block;font-family:"DM Mono",monospace;font-size:13.5px;font-weight:500;color:var(--rk-tinta);white-space:nowrap}
+
+/* bagian */
+.rkd-bagian{padding:18px 0;border-bottom:1px solid var(--rk-sekat)}
+.rkd-bagian:last-child{border-bottom:0}
+.rkd-bagian-kep{display:flex;align-items:center;gap:8px;min-height:28px;margin-bottom:12px}
+.rkd-bagian-kep > .material-symbols-outlined{font-size:17px;color:var(--rk-api)}
+.rkd-bagian-kep h4{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--rk-tinta)}
+.rkd-aksi{margin-left:auto;display:flex;align-items:center}
+.rkd-hitung{font-family:"DM Mono",monospace;font-size:11px;color:var(--rk-tipis)}
+
+/* kolom informasi */
+.rkd-kisi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px}
+.rkd-kisi.satu{grid-template-columns:minmax(0,1fr)}
+.rkd-lebar{grid-column:1 / -1}
+.rkd-medan{min-width:0}
+.rkd-nilai{margin:0;font-size:13.5px;font-weight:600;color:var(--rk-tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkd-nilai.panjang{white-space:pre-wrap;font-size:13px;font-weight:500;line-height:1.7;color:var(--rk-sedang)}
+.rkd-edit .rkd-ai{margin-bottom:8px}
+
+/* kotak isian */
+body.rk #sidebar .rkd-input{
+  width:100%;height:40px;margin:0;padding:0 12px;border-radius:10px;border:1px solid var(--rk-sekat);
+  background-color:var(--rk-muka);color:var(--rk-tinta);box-shadow:none;outline:none;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:13px;font-weight:500;
+  transition:border-color .15s,box-shadow .15s,background-color .15s;
+}
+html.dark body.rk #sidebar .rkd-input{color-scheme:dark}
+body.rk #sidebar textarea.rkd-input{height:auto;min-height:130px;padding:10px 12px;line-height:1.6;resize:vertical}
+body.rk #sidebar select.rkd-input{
+  -webkit-appearance:none;appearance:none;padding-right:34px;cursor:pointer;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237B8B90" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  background-repeat:no-repeat;background-position:right 11px center;background-size:15px;
+}
+body.rk #sidebar select.rkd-input option{background:var(--rk-padat);color:var(--rk-tinta)}
+body.rk #sidebar .rkd-input::placeholder{color:var(--rk-tipis);font-weight:400}
+body.rk #sidebar .rkd-input:focus{border-color:var(--rk-api);background-color:var(--rk-padat);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--rk-api) 20%,transparent)}
+body.rk #sidebar .rkd-input:disabled{opacity:.6}
+
+/* tombol */
+.rkd-tombol-garis,.rkd-tombol-utama,.rkd-tombol-hantu,.rkd-ai,.rkd-taut{
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,color .15s,filter .15s}
+.rkd-tombol-garis .material-symbols-outlined,.rkd-tombol-utama .material-symbols-outlined,
+.rkd-taut .material-symbols-outlined{font-size:16px}
+.rkd-tombol-garis{height:34px;margin-top:12px;padding:0 13px;border-radius:10px;border:1px solid var(--rk-sekat);
+  background:transparent;color:var(--rk-api);font-size:12px;font-weight:700}
+.rkd-tombol-garis:hover{border-color:var(--rk-api);background:color-mix(in srgb,var(--rk-api) 12%,transparent)}
+.rkd-tombol-garis:disabled{opacity:.6;cursor:progress}
+.rkd-tombol-utama{height:34px;padding:0 14px;border:0;border-radius:10px;background:var(--rk-api);color:#fff;
+  font-size:12px;font-weight:700;box-shadow:0 6px 16px -8px var(--rk-api)}
+.rkd-tombol-utama:hover:not(:disabled){filter:brightness(1.07)}
+.rkd-tombol-utama:disabled{opacity:.7;cursor:progress}
+.rkd-tombol-hantu{height:34px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--rk-sedang);font-size:12px;font-weight:600}
+.rkd-tombol-hantu:hover{background:var(--rk-sekat);color:var(--rk-tinta)}
+.rkd-tombol-garis.kecil,.rkd-tombol-utama.kecil,.rkd-tombol-hantu.kecil{height:28px;margin-top:0;padding:0 10px;border-radius:9px;font-size:11.5px}
+.rkd-tombol-baris{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rkd-tombol-baris.kiri{justify-content:flex-start}
+.rkd-tombol-baris.rapat{margin-top:0}
+.rkd-tombol-baris .rkd-tombol-garis{margin-top:0}
+/* dua tombol dalam satu baris alat unggah dibagi rata lebarnya; min-width
+   fit-content supaya tulisannya tidak pernah terdesak - kalau tidak muat
+   bersebelahan, keduanya turun jadi satu tombol selebar baris */
+.rkd-unggah .rkd-tombol-baris:has(> button + button) > button{flex:1 1 0;min-width:fit-content}
+.rkd-taut{margin:2px 0 0;padding:4px 0;border:0;background:none;color:var(--rk-api);font-size:12px;font-weight:700}
+.rkd-taut:hover{gap:8px}
+.rkd-ai{height:28px;padding:0 11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--rk-api) 40%,var(--rk-sekat));
+  background:transparent;color:var(--rk-api);font-size:11px;font-weight:700}
+.rkd-ai .material-symbols-outlined{font-size:14px}
+.rkd-ai:hover:not(:disabled){background:color-mix(in srgb,var(--rk-api) 12%,transparent)}
+
+/* rekomendasi */
+.rkd-nomor{list-style:none;counter-reset:rek;margin:0;padding:0}
+.rkd-nomor li{counter-increment:rek;display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px;padding:8px 0;
+  border-bottom:1px dashed var(--rk-sekat);font-size:13px;line-height:1.6;color:var(--rk-sedang)}
+.rkd-nomor li:last-child{border-bottom:0}
+.rkd-nomor li::before{content:counter(rek,decimal-leading-zero);padding-top:2px;font-family:"DM Mono",monospace;font-size:11px;color:var(--rk-api)}
+.rkd-rek-baris{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.rkd-rek-baris .rek-number{flex:0 0 22px;text-align:right;font-family:"DM Mono",monospace;font-size:11.5px;color:var(--rk-tipis)}
+.rkd-hapus{flex:0 0 auto;width:34px;height:34px;border:0;border-radius:10px;background:none;color:var(--rk-tipis);
+  display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+.rkd-hapus .material-symbols-outlined{font-size:18px}
+.rkd-hapus:hover{background:color-mix(in srgb,var(--rk-merah) 14%,transparent);color:var(--rk-merah)}
+
+/* bantuan - daftar bernomor.
+   Dulu nama materialnya abu-abu dan angkanya putih tebal, jadi yang
+   menonjol justru angkanya. Sekarang namanya yang utama, dan nomor urut
+   menggantikan ikon - katalog Inventori bisa ditambah sendiri, jadi daftar
+   padanan nama-ikon pasti ketinggalan. */
+.rkbt-daftar{display:flex;flex-direction:column;gap:6px}
+.rkbt-baris{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;
+  padding:9px 11px;border-radius:11px;background:color-mix(in srgb,var(--rk-tinta) 5%,transparent)}
+.rkbt-no{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;
+  background:color-mix(in srgb,var(--rk-laut) 16%,transparent);color:var(--rk-laut);
+  font:600 10.5px "DM Mono",monospace}
+.rkbt-nama{min-width:0;font-size:12.5px;font-weight:700;color:var(--rk-tinta);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkbt-jml{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-family:"DM Mono",monospace}
+.rkbt-jml b{font-size:14.5px;font-weight:600;letter-spacing:-.02em;color:var(--rk-tinta)}
+.rkbt-jml i{font-style:normal;font-size:10.5px;color:var(--rk-tipis)}
+.rkbt-kosong{display:flex;align-items:center;gap:9px;margin:0;padding:11px;border-radius:11px;
+  border:1.5px dashed var(--rk-sekat);color:var(--rk-sedang);font-size:12px}
+.rkbt-kosong .material-symbols-outlined{flex:0 0 auto;font-size:17px;color:var(--rk-tipis)}
+.rkd-daftar-isi{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow-y:auto}
+/* mode Edit: catatan tiga baris diringkas, dan katalog Inventori yang
+   panjang itu diberi kotak cari */
+.rkbt-bantu{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:10px;
+  background:color-mix(in srgb,var(--rk-tinta) 5%,transparent);font-size:11px;line-height:1.5;color:var(--rk-sedang)}
+.rkbt-bantu .material-symbols-outlined{flex:0 0 auto;margin-top:1px;font-size:15px;color:var(--rk-tipis)}
+.rkbt-cari{display:flex;align-items:center;gap:8px;height:36px;padding:0 11px;margin-bottom:9px;border-radius:10px;
+  border:1px solid var(--rk-sekat);background:var(--rk-padat);color:var(--rk-tipis)}
+.rkbt-cari .material-symbols-outlined{flex:0 0 auto;font-size:16px}
+.rkbt-cari:focus-within{border-color:var(--rk-api)}
+.rkbt-cari-isi{flex:1 1 auto;min-width:0;height:100%;border:0;background:none;outline:none;
+  font:500 12.5px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--rk-tinta)}
+.rkbt-cari-isi::placeholder{color:var(--rk-tipis)}
+.rkbt-cari-isi::-webkit-search-cancel-button{filter:grayscale(1) opacity(.6)}
+.rkd-isi-bantuan.rkbt-sembunyi{display:none !important}
+.rkbt-nihil{margin:9px 0 0;padding:10px 11px;border-radius:10px;border:1px dashed var(--rk-sekat);
+  font-size:11.5px;color:var(--rk-tipis);text-align:center}
+.rkbt-nihil[hidden]{display:none}
+.rkd-isi-bantuan{display:flex;align-items:center;gap:10px;padding:6px 7px 6px 12px;border-radius:11px;
+  border:1px solid var(--rk-sekat);background:var(--rk-muka);cursor:text;transition:border-color .15s,background .15s}
+/* Hanya latarnya yang berubah, tepinya tetap seperti baris lain - persis
+   seperti rancangannya, dan warnanya laut supaya sejalan dengan bar stok. */
+.rkd-isi-bantuan:has(input:not(:placeholder-shown)){
+  background:color-mix(in srgb,var(--rk-laut) 10%,var(--rk-muka))}
+.rkd-isi-nama{flex:1;min-width:0}
+.rkd-isi-nama b{display:block;font-size:12.5px;font-weight:700;color:var(--rk-tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkd-isi-nama s{display:block;text-decoration:none;font-family:"DM Mono",monospace;font-size:10.5px;color:var(--rk-tipis)}
+/* ── bar pemakaian stok ──
+   Barisnya jadi dua tingkat: isian di atas, bar setipis rambut di bawah.
+   Semua baris memakai susunan ini, juga yang tanpa bar, supaya tingginya
+   tidak melompat saat material yang belum ada di Inventori ikut terdaftar. */
+.rkd-isi-bantuan:has(> .rkb-atas){display:block;padding:6px 8px 8px 12px}
+.rkb-atas{display:flex;align-items:center;gap:10px}
+.rkb-bar{display:block;height:3px;margin:6px 0 0;border-radius:99px;background:var(--rk-sekat);overflow:hidden}
+.rkb-bar > b{display:block;height:100%;width:0;border-radius:99px;background:var(--rk-laut);
+  transition:width .2s ease,background-color .2s ease}
+/* Aturan "terisi" yang sudah ada memakai :has(), jadi kekhususannya lebih
+   tinggi dari satu kelas - warna kurang/mepet perlu jangkar #sidebar. */
+body.rk #sidebar .rkd-isi-bantuan.rkb-mepet > .rkb-bar > b{background:var(--rk-emas)}
+body.rk #sidebar .rkd-isi-bantuan.rkb-kurang > .rkb-bar > b{background:var(--rk-merah)}
+body.rk #sidebar .rkd-isi-bantuan.rkb-mepet .rkd-isi-nama s{color:var(--rk-emas)}
+body.rk #sidebar .rkd-isi-bantuan.rkb-kurang .rkd-isi-nama s{color:var(--rk-merah)}
+body.rk #sidebar .rkd-isi-bantuan.rkb-kurang{
+  border-color:color-mix(in srgb,var(--rk-merah) 55%,var(--rk-sekat));
+  background:color-mix(in srgb,var(--rk-merah) 10%,var(--rk-muka))}
+@media (prefers-reduced-motion:reduce){.rkb-bar > b{transition:none}}
+body.rk #sidebar .rkd-input-angka{flex:0 0 84px;width:84px;height:34px;text-align:right;font-family:"DM Mono",monospace;font-size:13.5px;background-color:var(--rk-padat)}
+.tanpa-spin::-webkit-inner-spin-button,.tanpa-spin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tanpa-spin{-moz-appearance:textfield}
+.rkd-salur{margin-top:12px;padding:10px 12px;border-radius:12px;
+  background:color-mix(in srgb,var(--rk-laut) 10%,transparent);border:1px solid color-mix(in srgb,var(--rk-laut) 30%,var(--rk-sekat))}
+.rkd-salur-kep{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--rk-laut)}
+.rkd-salur-kep .material-symbols-outlined{font-size:15px}
+.rkd-salur-baris{display:flex;gap:10px;padding:5px 0;border-top:1px dashed var(--rk-sekat);font-size:11.5px}
+.rkd-salur-baris span{flex:0 0 auto;font-family:"DM Mono",monospace;color:var(--rk-tipis)}
+.rkd-salur-baris b{font-weight:500;color:var(--rk-sedang)}
+
+/* personil */
+.rkd-orang-daftar{display:flex;flex-direction:column;gap:2px}
+.rkd-orang{display:flex;align-items:center;gap:10px;padding:5px 0}
+.rkd-orang i{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+  font-family:"DM Mono",monospace;font-size:10.5px;font-weight:500;color:var(--rk-api);
+  background:color-mix(in srgb,var(--rk-api) 14%,transparent)}
+.rkd-orang span{min-width:0;font-size:13px;font-weight:600;color:var(--rk-tinta)}
+.rkd-cip-daftar{display:flex;flex-wrap:wrap;gap:6px;min-height:26px;margin-bottom:10px}
+.rkd-cip-orang{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 11px;border-radius:99px;
+  background:color-mix(in srgb,var(--rk-api) 14%,transparent);color:var(--rk-tinta);font-size:12px;font-weight:600}
+.rkd-cip-orang button{width:20px;height:20px;border:0;border-radius:50%;background:none;color:var(--rk-api);
+  display:grid;place-items:center;font-size:15px;line-height:1;cursor:pointer}
+.rkd-cip-orang button:hover{background:var(--rk-api);color:#fff}
+.rkd-cari{position:relative}
+.rkd-cari > .material-symbols-outlined{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--rk-tipis);pointer-events:none}
+body.rk #sidebar .rkd-cari .rkd-input{padding-left:36px}
+.rkd-pilihan{max-height:190px;margin-top:6px;padding:4px;overflow-y:auto;border:1px solid var(--rk-sekat);border-radius:11px;background:var(--rk-muka)}
+.rkd-pilih{display:block;width:100%;padding:7px 10px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;
+  font-family:"Plus Jakarta Sans",sans-serif;font-size:12.5px;font-weight:500;color:var(--rk-tinta);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkd-pilih:hover{background:color-mix(in srgb,var(--rk-api) 12%,transparent)}
+.rkd-pilih.baru{color:var(--rk-api);font-weight:700}
+
+/* linimasa penanganan */
+.rkl{margin-top:2px}
+.rkl-baris,.rkl-sela{display:grid;grid-template-columns:58px 13px 1fr;gap:0 10px}
+.rkl-baris{align-items:start}
+.rkl-tgl{text-align:right;font:500 10.5px "DM Mono",monospace;color:var(--rk-tipis);
+  padding-top:1px;line-height:1.35}
+.rkl-tgl i{display:block;font-style:normal;font-size:9px;opacity:.7}
+.rkl-tgl.kosong{opacity:.5}
+.rkl-rel{position:relative;justify-self:center;align-self:stretch;width:13px;min-height:15px}
+.rkl-rel b{position:absolute;left:0;top:2px;width:13px;height:13px;border-radius:50%;
+  background:var(--rk-laut)}
+.rkl-rel.tunggu b{background:var(--rk-muka);box-shadow:inset 0 0 0 2px var(--rk-emas)}
+.rkl-rel.telat b{background:var(--rk-muka);box-shadow:inset 0 0 0 2px var(--rk-merah)}
+.rkl-rel.lewat b{background:var(--rk-sekat)}
+.rkl-rel i{position:absolute;left:6px;top:17px;bottom:-2px;width:1px;background:var(--rk-sekat)}
+.rkl-sela .rkl-rel{min-height:0;align-self:stretch}
+.rkl-sela .rkl-rel i{top:0;bottom:0}
+.rkl-sela.tunggu .rkl-rel i{background:repeating-linear-gradient(to bottom,
+  var(--rk-emas) 0 3px,transparent 3px 7px)}
+.rkl-sela.telat .rkl-rel i{background:repeating-linear-gradient(to bottom,
+  var(--rk-merah) 0 3px,transparent 3px 7px)}
+.rkl-sela > span{align-self:center;padding:5px 0;font:500 10px "DM Mono",monospace;
+  color:var(--rk-tipis)}
+.rkl-sela.tunggu > span{color:var(--rk-emas)}
+.rkl-sela.telat > span{color:var(--rk-merah)}
+/* judul dan lencana sebaris, lencana menempel tepi kanan - inilah yang
+   membuat barisnya memakai seluruh lebar panel, bukan separuhnya */
+.rkl-kep{display:flex;align-items:baseline;gap:10px}
+.rkl-kep > b{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;
+  line-height:1.3;color:var(--rk-tinta)}
+.rkl-isi.tunggu .rkl-kep > b{color:var(--rk-emas)}
+.rkl-isi.telat .rkl-kep > b{color:var(--rk-merah)}
+.rkl-isi.lewat .rkl-kep > b{color:var(--rk-tipis);font-weight:600}
+.rkl-isi > em{display:block;font-style:normal;font-size:10.5px;line-height:1.35;
+  color:var(--rk-tipis);margin-top:2px;overflow-wrap:anywhere}
+.rkl-cip{flex:0 0 auto;padding:2px 8px;border-radius:999px;
+  font-size:9.5px;font-weight:700;color:var(--rk-laut);
+  background:color-mix(in srgb,var(--rk-laut) 15%,transparent)}
+.rkl-cip.kosong{color:var(--rk-emas);background:color-mix(in srgb,var(--rk-emas) 15%,transparent)}
+html[data-saku] .rkl-tgl{font-size:11px}
+html[data-saku] .rkl-kep > b{font-size:13.5px}
+html[data-saku] .rkl-isi > em{font-size:11.5px}
+
+/* dokumen */
+.rkd-dok-daftar{display:flex;flex-direction:column;gap:10px}
+.rkd-dok{padding:12px 14px 14px;border-radius:13px;border:1px solid var(--rk-sekat);background:var(--rk-muka)}
+.rkd-dok > * + *{margin-top:11px}
+.rkd-dok-kep{display:flex;align-items:center;gap:8px}
+.rkd-dok-kep > .material-symbols-outlined{font-size:17px;color:var(--rk-tipis)}
+.rkd-dok.ada .rkd-dok-kep > .material-symbols-outlined{color:var(--rk-laut)}
+.rkd-dok-kep b{font-size:13px;font-weight:700;color:var(--rk-tinta)}
+.rkd-dok-kep .rkd-cip{margin-left:auto;font-size:11px}
+.rkd-tanggal{display:block}
+body.rk #sidebar .rkd-tanggal .rkd-input{background-color:var(--rk-padat)}
+.rkd-berkas-daftar{display:flex;flex-wrap:wrap;gap:6px}
+.rkd-berkas-taut{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:9px;
+  border:1px solid var(--rk-sekat);background:var(--rk-padat);color:var(--rk-tinta);font-size:12px;font-weight:600;text-decoration:none}
+.rkd-berkas-taut .material-symbols-outlined{font-size:16px;color:var(--rk-api)}
+.rkd-berkas-taut:hover{border-color:var(--rk-api)}
+.rkd-unggah{padding-top:11px;border-top:1px dashed var(--rk-sekat)}
+.rkd-unggah .rkd-tombol-baris{margin-top:8px}
+body.rk #sidebar .rkd-file{display:block;width:100%;font-family:"Plus Jakarta Sans",sans-serif;font-size:11.5px;color:var(--rk-tipis);cursor:pointer}
+body.rk #sidebar .rkd-file::file-selector-button{margin-right:10px;height:30px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--rk-sekat);background:var(--rk-padat);color:var(--rk-tinta);
+  font-family:"Plus Jakarta Sans",sans-serif;font-size:11.5px;font-weight:600;cursor:pointer}
+
+/* galeri */
+.rkd-galeri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+/* tile Foto: tiga jenis dalam satu tile, berpindah lewat tab. Dulu tiga
+   tile terpisah yang saat kosong memakan 462px tinggi panel. */
+.rkd-galtab{display:flex;gap:5px;margin-bottom:11px}
+.rkd-galtab button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;height:40px;padding:0 6px;border:1px solid var(--rk-sekat);border-radius:11px;background:none;
+  color:var(--rk-tipis);cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.rkd-galtab button b{font:700 11px "Plus Jakarta Sans",sans-serif;white-space:nowrap;letter-spacing:-.01em}
+.rkd-galtab button s{text-decoration:none;font:500 9.5px "DM Mono",monospace;color:inherit;opacity:.85}
+.rkd-galtab button:hover{color:var(--rk-tinta)}
+.rkd-galtab button.pilih{border-color:var(--rk-api);background:color-mix(in srgb,var(--rk-api) 12%,transparent);color:var(--rk-api)}
+.rkd-galtab button:focus-visible{outline:2px solid var(--rk-api);outline-offset:2px}
+.rkd-gal-isi[hidden]{display:none}
+/* tile Foto: satu foto besar + deret kecil bergulir */
+.rkg-pita{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;padding:7px 10px;border-radius:9px;
+  background:color-mix(in srgb,var(--rk-tinta) 5%,transparent);font-size:11px;line-height:1.5;color:var(--rk-sedang)}
+.rkg-pita > .material-symbols-outlined{flex:0 0 auto;margin-top:1px;font-size:15px;color:var(--rk-tipis)}
+.rkg-pita.utama{background:color-mix(in srgb,var(--rk-laut) 12%,transparent)}
+.rkg-pita.utama > .material-symbols-outlined{color:var(--rk-laut)}
+.rkg-besar{position:relative;aspect-ratio:4 / 3;border-radius:12px;overflow:hidden;background:var(--rk-padat);cursor:pointer}
+.rkg-besar img{display:block;width:100%;height:100%;object-fit:cover}
+.rkg-besar .rkd-foto-latar{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--rk-sekat)}
+.rkg-besar-no{position:absolute;left:8px;bottom:8px;height:22px;padding:0 8px;border-radius:7px;display:grid;
+  place-items:center;background:rgba(8,14,16,.72);color:#fff;font:600 10.5px "DM Mono",monospace}
+.rkg-besar-lihat{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:8px;display:grid;
+  place-items:center;background:rgba(8,14,16,.6);color:#fff;font-size:16px;opacity:0;transition:opacity .15s}
+.rkg-besar:hover .rkg-besar-lihat,.rkg-besar:focus-visible .rkg-besar-lihat{opacity:1}
+.rkd-film{display:flex;gap:6px;margin-top:8px;padding-bottom:2px;overflow-x:auto;scrollbar-width:thin}
+.rkd-film .rkd-foto{flex:0 0 auto;width:54px;border-radius:9px;opacity:.6;transition:opacity .15s}
+.rkd-film .rkd-foto.on{opacity:1;outline:2px solid var(--rk-api);outline-offset:-2px}
+.rkd-film .rkd-foto:hover{opacity:1}
+.rkd-film .rkd-foto-tambah{width:54px;opacity:1}
+.rkd-film .rkd-foto-tambah > .material-symbols-outlined{font-size:18px}
+.rkd-film .rkd-foto-tambah > span:last-child{font-size:9px}
+.rkd-film .rkd-foto-pindah{top:3px;right:3px;width:22px;height:22px;border-radius:7px}
+.rkd-film .rkd-foto-pindah .material-symbols-outlined{font-size:14px}
+.rkd-foto-no{position:absolute;left:3px;bottom:3px;z-index:2;min-width:16px;height:16px;padding:0 4px;border-radius:5px;
+  display:grid;place-items:center;background:rgba(8,14,16,.7);color:#fff;font:600 9px "DM Mono",monospace}
+html[data-saku] .rkd-film .rkd-foto,html[data-saku] .rkd-film .rkd-foto-tambah{width:62px;border-radius:12px}
+html[data-saku] .rkg-besar{border-radius:16px}
+html[data-saku] .rkg-pita{color:var(--sk-sedang)}
+/* tile Tahapan Bantuan memakai baris tab yang sama dengan tile Foto */
+.rkd-tahap-isi[hidden]{display:none}
+.rkd-tahap-kaki{margin-top:11px;padding-top:11px;border-top:1px solid var(--rk-sekat)}
+.rkd-tahap-kaki .rkd-tombol-garis{width:100%;margin-top:0}
+/* tanda bahwa tanggal tahap itu belum diisi - supaya terlihat walau
+   tabnya sedang tidak dibuka */
+.rkd-galtab button.perlu b::after{content:"";display:inline-block;width:5px;height:5px;margin-left:5px;
+  vertical-align:middle;border-radius:50%;background:var(--rk-emas)}
+.rkd-tahapan .rkd-galeri{margin-top:11px}
+.rkd-tahapan .rkd-foto-strip{margin-top:11px}
+/* keadaan kosong: satu garis, bukan satu kotak besar yang menyisakan dua
+   pertiga kisi kosong di sebelahnya */
+.rkd-foto-strip{grid-column:1 / -1;display:flex;align-items:center;gap:9px;width:100%;height:46px;padding:0 13px;
+  border:1.5px dashed var(--rk-sekat);border-radius:12px;background:none;color:var(--rk-sedang);cursor:pointer;
+  font:700 12px "Plus Jakarta Sans",sans-serif;text-align:left}
+.rkd-foto-strip > .material-symbols-outlined{flex:0 0 auto;font-size:18px;color:var(--rk-api)}
+.rkd-foto-strip i{margin-left:auto;font-style:normal;font:500 10.5px "DM Mono",monospace;color:var(--rk-tipis)}
+.rkd-foto-strip:hover{border-color:var(--rk-api);color:var(--rk-api)}
+/* saat berkasnya sedang diunggah, kotak ini dipakai ulang sebagai
+   penunjuk progres (lihat handleSidebarUpload) - cincinnya dikecilkan
+   supaya muat di garis setinggi 46px */
+.rkd-foto-strip.rkd-foto-unggah{justify-content:center;gap:10px;border-style:solid;border-color:var(--rk-api);color:var(--rk-api)}
+.rkd-foto-strip .rkd-unggah-pratinjau{display:none}
+.rkd-foto-strip .rkd-unggah-cincin{width:26px;max-width:26px}
+.rkd-foto-strip .rkd-unggah-cincin b{font-size:9px}
+.rkd-foto-strip .rkd-unggah-label{font:700 12px "Plus Jakarta Sans",sans-serif}
+.rkd-foto{position:relative;aspect-ratio:1 / 1;border-radius:11px;overflow:hidden;cursor:pointer;
+  border:1px solid var(--rk-sekat);background:var(--rk-muka)}
+.rkd-foto img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;transition:transform .4s ease,opacity .3s ease}
+.rkd-foto img.opacity-0{opacity:0}
+.rkd-foto img.rkd-foto-ikon{object-fit:contain;padding:14px}
+.rkd-foto:hover img{transform:scale(1.06)}
+.rkd-foto .rkd-foto-latar{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:var(--rk-sekat)}
+.rkd-foto .rkd-foto-lihat{position:absolute;inset:0;z-index:2;display:grid;place-items:center;font-size:26px;color:#fff;
+  background:rgba(0,0,0,.3);opacity:0;transition:opacity .2s}
+.rkd-foto:hover .rkd-foto-lihat{opacity:1}
+.rkd-foto-tambah{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border-style:dashed;background:transparent;color:var(--rk-tipis);transition:border-color .15s,color .15s}
+.rkd-foto-tambah > .material-symbols-outlined{font-size:24px}
+.rkd-foto-tambah > span:last-child{font-size:11px;font-weight:600}
+.rkd-foto-tambah:hover{border-color:var(--rk-api);color:var(--rk-api)}
+/* kartu unggah foto (rk-unggah-foto): pratinjau berkas + cincin progres */
+.rkd-foto.rkd-foto-unggah{cursor:progress !important;border:1.5px solid var(--rk-api,#E0600E) !important;background:var(--rk-muka) !important;color:var(--rk-tinta) !important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.rkd-foto-unggah.ada-pratinjau{color:#fff !important}
+.rkd-foto-unggah.selesai{border-color:#2A9384 !important}
+.rkd-unggah-pratinjau{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);
+  filter:blur(1.5px) brightness(.42) saturate(.85);transition:opacity .3s ease}
+.rkd-unggah-pratinjau.ada{opacity:1}
+.rkd-unggah-cincin{position:relative;z-index:1;width:48%;max-width:54px;aspect-ratio:1 / 1;display:grid;place-items:center}
+.rkd-unggah-cincin svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rkd-unggah-cincin circle{fill:none;stroke-width:3.4}
+.rkd-unggah-cincin .jalur{stroke:currentColor;opacity:.18}
+.rkd-unggah-cincin .isi{stroke:var(--rk-api,#E0600E);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.rkd-foto-unggah.selesai .rkd-unggah-cincin .isi{stroke:#2A9384}
+.rkd-unggah-cincin b{position:relative;font:600 11.5px/1 "DM Mono",ui-monospace,monospace;letter-spacing:-.02em}
+.rkd-unggah-cincin b .material-symbols-outlined{font-size:18px;color:#2A9384;font-weight:700}
+.rkd-foto-unggah.ada-pratinjau .rkd-unggah-cincin b .material-symbols-outlined{color:#7FD6C6}
+.rkd-unggah-label{position:relative;z-index:1;font-size:10.5px;font-weight:600;letter-spacing:.01em;opacity:.85}
+/* tombol unggah dokumen yang sedang bekerja: tidak diredupkan, latar terisi sesuai kemajuan */
+.rkd-tombol-garis.rkd-tombol-unggah,.rkd-tombol-garis.rkd-tombol-unggah:disabled{position:relative;overflow:hidden;isolation:isolate;opacity:1;cursor:progress;
+  border-color:var(--rk-api,#E0600E);background:transparent;color:var(--rk-api,#E0600E);gap:7px;padding:0 12px}
+.rkd-tu-isi{position:absolute;inset:0;z-index:-1;transform-origin:left center;transform:scaleX(0);
+  background:color-mix(in srgb,var(--rk-api,#E0600E) 18%,transparent)}
+.rkd-tu-cincin{flex:0 0 auto;width:16px;height:16px;transform:rotate(-90deg)}
+.rkd-tu-cincin circle{fill:none;stroke-width:2.6}
+.rkd-tu-cincin .jalur{stroke:currentColor;opacity:.22}
+.rkd-tu-cincin .isi{stroke:currentColor;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.rkd-tu-teks{font-weight:700}
+.rkd-tu-angka{font:600 11px/1 "DM Mono",ui-monospace,monospace;opacity:.8;display:inline-flex;align-items:center}
+.rkd-tu-angka .material-symbols-outlined{font-size:15px !important;font-weight:700}
+.rkd-tombol-garis.rkd-tombol-unggah.selesai{border-color:#2A9384;color:#2A9384}
+.rkd-tombol-unggah.selesai .rkd-tu-isi{background:color-mix(in srgb,#2A9384 16%,transparent)}
+html[data-saku] .rkd-tombol-garis.rkd-tombol-unggah{background:var(--sk-kartu);color:var(--sk-api,#E0600E);border-color:var(--sk-api,#E0600E)}
+html[data-saku] .rkd-tombol-unggah .rkd-tu-isi{background:color-mix(in srgb,var(--sk-api,#E0600E) 18%,transparent)}
+html[data-saku] .rkd-tombol-garis.rkd-tombol-unggah.selesai{color:#2A9384;border-color:#2A9384}
+@media (prefers-reduced-motion:reduce){.rkd-unggah-cincin .isi,.rkd-tu-cincin .isi,.rkd-tu-isi{transition:none !important}}
+
+/* ── kaki ── */
+.rkd-kaki{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;padding:12px 16px 14px;
+  border-top:1px solid var(--rk-sekat);background:transparent}
+.rkd-unduh{align-items:center;justify-content:center;gap:7px;height:40px;border-radius:12px;text-decoration:none;
+  background:var(--rk-laut);color:#fff;font-size:13px;font-weight:700;box-shadow:0 6px 18px -8px var(--rk-laut)}
+.rkd-unduh:not(.hidden){display:flex}
+.rkd-unduh .material-symbols-outlined{font-size:19px}
+.rkd-kaki-baris{display:flex;gap:8px;height:48px}
+.rkd-ikon-tombol{flex:0 0 48px;display:grid;place-items:center;border-radius:13px;text-decoration:none;
+  border:1px solid var(--rk-sekat);background:var(--rk-muka);color:var(--rk-api);transition:border-color .15s,background .15s}
+.rkd-ikon-tombol:hover{border-color:var(--rk-api)}
+.rkd-ikon-tombol .material-symbols-outlined{font-size:22px}
+/* WhatsApp tetap hijau: itu warna pengenal layanannya */
+.rkd-ikon-tombol.wa{color:#25D366}
+.rkd-ikon-tombol.wa:hover{border-color:#25D366}
+.rkd-ikon-tombol.wa svg{width:22px;height:22px;fill:currentColor}
+.rkd-cetak-grup{flex:1;min-width:0;display:flex;border-radius:13px;overflow:hidden;box-shadow:0 8px 20px -10px var(--rk-api)}
+.rkd-cetak{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  background:var(--rk-api);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:700;transition:filter .15s}
+.rkd-cetak .material-symbols-outlined{font-size:20px}
+.rkd-cetak:hover{filter:brightness(1.07)}
+.rkd-cetak-ulang{width:46px;place-items:center;border:0;border-left:1px solid rgba(255,255,255,.28);cursor:pointer;
+  background:var(--rk-api);color:#fff;filter:brightness(.9);transition:filter .15s}
+.rkd-cetak-ulang:not(.hidden){display:grid}
+.rkd-cetak-ulang:hover{filter:brightness(1)}
+.rkd-cetak-ulang .material-symbols-outlined{font-size:19px}
+.rkd-cetak-panah{font-size:18px !important;margin-left:-2px;opacity:.85}
+/* ══ MENU DOKUMEN CETAK ══
+   Memakai kerangka .rkx-pop yang sudah ada (termasuk bentuk lembar-bawah
+   di layar sempit); di sini hanya isinya. */
+.rkm{padding:6px}
+.rkm-kep{display:flex;align-items:center;gap:8px;padding:8px 10px;color:var(--rk-tipis);
+  font:500 10.5px "DM Mono",monospace;letter-spacing:.07em;text-transform:uppercase}
+.rkm-kep .material-symbols-outlined{font-size:15px}
+.rkm-pisah{height:1px;margin:5px 8px;background:var(--rk-sekat)}
+.rkm-opsi{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;
+  border-radius:10px;background:none;color:var(--rk-tinta);text-align:left;cursor:pointer;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.rkm-opsi:hover{background:color-mix(in srgb,var(--rk-api) 11%,transparent)}
+.rkm-opsi:focus-visible{outline:2px solid var(--rk-api);outline-offset:-2px}
+.rkm-opsi > .material-symbols-outlined{flex:0 0 auto;font-size:19px;color:var(--rk-api)}
+.rkm-tk{flex:1 1 auto;min-width:0}
+.rkm-tk b{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.rkm-tk s{display:block;margin-top:2px;text-decoration:none;font-size:11px;color:var(--rk-tipis);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkm-tk s.perlu{color:var(--rk-emas)}
+.rkm-tk s.nomor{font-family:"DM Mono",monospace;font-size:10.5px}
+.rkm-ujung{flex:0 0 auto;color:var(--rk-tipis)}
+.rkm-ujung .material-symbols-outlined{font-size:18px}
+/* Dokumen yang tidak berlaku tetap ditampilkan beserta alasannya.
+   Kalau disembunyikan, separuh laporan hanya punya satu baris di menu
+   dan petugas wajar mengira menunya rusak. */
+.rkm-opsi.mati{cursor:default;opacity:.55}
+.rkm-opsi.mati:hover{background:none}
+.rkm-opsi.mati > .material-symbols-outlined{color:var(--rk-tipis)}
+.rkm-opsi.mati .rkm-tk b{font-weight:500;color:var(--rk-sedang)}
+.rkm-mini{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;
+  border:1px solid var(--rk-sekat);background:none;color:var(--rk-tipis);cursor:pointer}
+.rkm-mini .material-symbols-outlined{font-size:16px}
+.rkm-mini:hover{border-color:var(--rk-api);color:var(--rk-api)}
+html[data-saku] .rkm-opsi{padding:13px 12px}
+html[data-saku] .rkm-tk b{font-size:14px}
+html[data-saku] .rkm-mini{width:36px;height:36px;border-radius:50%}
+/* Baris "kembali" di tingkat kedua. Bukan tombol silang: tingkat
+   pertama harus tetap bisa dicapai tanpa menutup lalu membuka lagi. */
+.rkm-balik{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;
+  border-radius:10px;background:none;color:var(--rk-tinta);cursor:pointer;
+  font:600 12.5px "Plus Jakarta Sans",system-ui,sans-serif}
+.rkm-balik:hover{background:color-mix(in srgb,var(--rk-api) 11%,transparent)}
+.rkm-balik:focus-visible{outline:2px solid var(--rk-api);outline-offset:-2px}
+.rkm-balik .material-symbols-outlined{font-size:18px;color:var(--rk-tipis)}
+html[data-saku] .rkm-balik{padding:12px 10px;font-size:13.5px}

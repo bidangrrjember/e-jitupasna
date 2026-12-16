@@ -1,0 +1,14 @@
+
+/* Splash: logo BPBD tampil apa adanya - tanpa kotak squircle dan tanpa cincin
+   berputar. Satu-satunya penanda proses adalah bilah memuat di bawah judul. */
+#rk-splash .rk-cincin,html[data-saku] #rk-splash .rk-cincin{width:auto !important;height:auto !important;margin-bottom:26px !important}
+#rk-splash .rk-cincin::before,#rk-splash .rk-cincin::after,
+html[data-saku] #rk-splash .rk-cincin::before,html[data-saku] #rk-splash .rk-cincin::after{content:none !important;display:none !important;animation:none !important}
+#rk-splash .rk-lencana,html[data-saku] #rk-splash .rk-lencana{width:auto !important;height:auto !important;border:0 !important;border-radius:0 !important;
+  background:none !important;box-shadow:none !important}
+#rk-splash .rk-lencana img,html[data-saku] #rk-splash .rk-lencana img{width:108px !important;height:108px !important;object-fit:contain;display:block;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.28));animation:rkLogoMasuk .9s cubic-bezier(.2,.8,.25,1) both}
+html[data-saku] #rk-splash .rk-lencana img{width:100px !important;height:100px !important}
+@keyframes rkLogoMasuk{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@media (max-width:420px){#rk-splash .rk-lencana img{width:92px !important;height:92px !important}}
+@media (prefers-reduced-motion:reduce){#rk-splash .rk-lencana img{animation:none}}

@@ -1,0 +1,24 @@
+
+/* ══════════════════════════════════════════════════════════════════════
+   SPLASH LAMA - DIMATIKAN SEBELUM SEMPAT TERGAMBAR
+   ══════════════════════════════════════════════════════════════════════
+   Harus berada di sini, bukan di blok gaya Ruang Kendali di ekor body:
+   aturan yang datang belakangan tetap benar hasil akhirnya, tapi tidak
+   mencegah gambarnya terlanjur muncul lebih dulu.
+
+   Yang disembunyikan hanya anak BAWAAN #loader. Isi susunan baru
+   (.rk-latar dan #rk-splash) dikecualikan, dan sengaja tidak dipaksa
+   display-nya supaya masing-masing tetap memakai display sendiri -
+   #rk-splash itu flex, memaksanya jadi block merusak tata letaknya.
+   ══════════════════════════════════════════════════════════════════════ */
+#loader > *:not(.rk-latar):not(#rk-splash){display:none !important}
+
+/* Warna dasarnya ditulis harfiah, bukan var(--rk-dasar): token itu baru
+   ditetapkan di blok gaya ekor body, yang belum terbaca di titik ini.
+   Nilainya cerminan --rk-dasar terang & gelap - kalau salah satunya
+   diubah kelak, yang ini ikut diubah. */
+#loader{background:#E8EDEF !important}
+html.dark #loader{background:#0B1215 !important}
+@media (prefers-color-scheme:dark){
+  html:not(.light) #loader{background:#0B1215 !important}
+}

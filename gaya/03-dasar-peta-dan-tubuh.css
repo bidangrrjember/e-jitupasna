@@ -1,0 +1,492 @@
+
+      body {
+        font-family: 'Inter', sans-serif;
+        overflow-y: hidden;
+
+      }
+      .leaflet-pane[style*="z-index: 650"] {
+        pointer-events: none;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        background-color: #007BFF;
+        border-radius: 50%;
+      }
+		
+      @keyframes loader-dot-pulse {
+        0%, 80%, 100% {
+          transform: scale(0);
+          opacity: 0.5;
+        }
+        40% {
+          transform: scale(1.0);
+          opacity: 1;
+        }
+      }
+
+      .animate-loader-dot {
+        animation: loader-dot-pulse 1.4s infinite ease-in-out both;
+      }
+
+      .animation-delay-200 {
+        animation-delay: 0.16s;
+      }
+      .animation-delay-400 {
+        animation-delay: 0.32s;
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+    	display: none;
+      }
+      .no-scrollbar {
+    	-ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Kotak angka tanpa panah naik-turun, di SELURUH web - e-form, panel
+         laporan, maupun Logistik. Panah bawaan peramban menempel di atas
+         angkanya sendiri saat kotaknya sempit, dan tidak ada satu pun angka
+         di sini yang wajar dinaikkan setahap demi setahap: jumlah material,
+         nilai kerugian, ukuran rumah, jumlah jiwa - semuanya diketik. */
+      input[type="number"]::-webkit-outer-spin-button,
+      input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      input[type="number"] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+      }
+     
+      @keyframes pulse-glow {
+        0% { 
+          filter: drop-shadow(0 0 2px rgba(23, 162, 184, 0.7)); 
+
+        } 
+        70% { 
+          filter: drop-shadow(0 0 10px rgba(23, 162, 184, 0));
+
+        }
+        100% { 
+          filter: drop-shadow(0 0 2px rgba(23, 162, 184, 0)); 
+
+        }
+      }
+
+      .marker-new img {
+        animation: pulse-glow 2s infinite;
+      }
+
+      .leaflet-control-container {
+        z-index: 10 !important;
+      }
+
+      /* Mode tamu: tombol Logistik disembunyikan, nav menyusut jadi 2 kolom.
+         Lebar pil penanda ikut disesuaikan supaya tidak meleset posisinya.
+         Ditulis sebagai CSS (bukan kelas Tailwind yang ditempel lewat JS)
+         supaya tidak bergantung pada JIT-nya Tailwind CDN. */
+      #main-nav.nav-tamu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #main-nav.nav-tamu #nav-logistik { display: none; }
+      #main-nav.nav-tamu #nav-pill { width: calc(50% - 0.25rem); }
+      @media (min-width: 1024px) {
+        #main-nav.nav-tamu { width: 14rem; }
+      }
+
+      /* Mode Gelap dibuat dengan membalik warna ubin OSM. Filter hanya kena
+         ke layer ubinnya, bukan ke marker (marker ada di pane berbeda). */
+      .peta-gelap {
+        filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92);
+      }
+
+      /* Klik pada <path> SVG membuat browser menggambar garis fokus
+         mengikuti KOTAK PEMBATAS bentuknya, bukan bentuk wilayahnya - itu
+         yang tampak seperti kotak persegi di sekitar kecamatan terpilih.
+         Dimatikan; penandaan wilayah ditangani lewat gaya poligonnya. */
+      .leaflet-interactive:focus { outline: none; }
+
+      /* Pengguna papan ketik tetap butuh penanda fokus. Kotak pembatas
+         memang tidak ideal, tapi lebih baik daripada tidak ada penanda
+         sama sekali - dan hanya muncul saat berpindah dengan Tab. */
+      .leaflet-interactive:focus-visible { outline: 2px dashed #007BFF; outline-offset: 2px; }
+
+      /* Peta radar: hanya ubin DASAR yang dibalik saat mode gelap. Lapisan
+         radarnya sengaja tidak ikut supaya warna intensitas hujannya tetap
+         benar (biru = ringan, merah = sangat lebat). */
+      .dark .radar-dasar {
+        filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92);
+      }
+
+      /* Atribusi wajib tampil (syarat pemakaian ubin OSM), dibuat sekecil
+         mungkin supaya tidak mengganggu tampilan. */
+      .leaflet-control-attribution {
+        font-size: 10px;
+        line-height: 1.4;
+        padding: 1px 6px;
+        background: rgba(255, 255, 255, 0.72);
+        color: #555;
+        border-radius: 4px 0 0 0;
+      }
+      .leaflet-control-attribution a { color: #0069c2; }
+      .dark .leaflet-control-attribution {
+        background: rgba(30, 30, 30, 0.72);
+        color: #BBB;
+      }
+      .dark .leaflet-control-attribution a { color: #7EC0FF; }
+
+
+    @media (max-width: 1024px) {
+        .fixed.inset-0 {
+            height: 100dvh !important; 
+        }
+        
+
+        #main-scroller {
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+    }
+
+.flatpickr-month {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 40px !important;
+        padding: 0 !important;
+        margin-bottom: 10px !important;
+        position: relative !important;
+        overflow: visible !important;
+    }
+
+    .flatpickr-prev-month, .flatpickr-next-month { display: none !important; }
+
+    .flatpickr-current-month {
+        position: static !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important; 
+        padding: 0 !important;
+    }
+
+    .flatpickr-current-month .flatpickr-monthDropdown-months,
+    .flatpickr-current-month input.cur-year {
+        font-family: 'Inter', sans-serif !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        color: inherit !important;
+        appearance: none !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 2px 4px !important;
+        margin: 0 !important;
+        outline: none !important;
+    }
+    .flatpickr-current-month .numInputWrapper span { display: none !important; }
+    
+    .flatpickr-current-month .flatpickr-monthDropdown-months:hover,
+    .flatpickr-current-month input.cur-year:hover {
+        background-color: rgba(0,0,0,0.05) !important;
+        border-radius: 4px !important;
+    }
+    html.dark .flatpickr-current-month .flatpickr-monthDropdown-months:hover,
+    html.dark .flatpickr-current-month input.cur-year:hover {
+        background-color: rgba(255,255,255,0.1) !important;
+    }
+    .flatpickr-monthDropdown-months option {
+        background-color: #FFFFFF !important;
+        color: #333333 !important;
+    }
+    html.dark .flatpickr-monthDropdown-months option {
+        background-color: #1E1E1E !important;
+        color: #EAEAEA !important;
+    }
+
+    .flatpickr-calendar {
+        font-family: 'Inter', sans-serif !important;
+        border-radius: 0.75rem !important;
+        border: none !important;
+        width: 340px !important;
+        padding: 15px !important;
+        margin-top: 8px !important;
+    }
+    .flatpickr-calendar:before, .flatpickr-calendar:after { display: none !important; }
+    .flatpickr-innerContainer, .flatpickr-rContainer, .dayContainer {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .flatpickr-weekdays { 
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        height: 30px !important;
+        margin-bottom: 5px !important; 
+        overflow: hidden !important;
+    }
+    
+    .flatpickr-weekdaycontainer {
+        display: flex !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    span.flatpickr-weekday {
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        color: #9CA3AF !important;
+        text-align: center !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex: 0 0 14.2857% !important; 
+        max-width: 14.2857% !important;
+        margin: 0 !important;
+    }
+
+    .flatpickr-day {
+        border-radius: 0.5rem !important;
+        font-weight: 500 !important;
+        font-size: 0.9rem !important;
+        height: 38px !important;
+        line-height: 38px !important;
+        margin: 2px 0 !important;
+        border: 1px solid transparent !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-basis: 14.2857% !important;
+        max-width: 14.2857% !important;
+    }
+
+    html.light .flatpickr-calendar {
+        background: #FFFFFF !important;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.01) !important;
+        border: 1px solid #E5E7EB !important;
+    }
+    html.light .flatpickr-day { color: #374151 !important; } 
+    html.light .flatpickr-month { color: #111827 !important; fill: #6B7280 !important; }
+    html.light .flatpickr-day:hover { background: #EFF6FF !important; color: #007BFF !important; }
+
+    html.dark .flatpickr-calendar {
+        background: #1E1E1E !important; 
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
+        border: 1px solid #333333 !important; 
+    }
+    html.dark .flatpickr-month { color: #EAEAEA !important; fill: #9CA3AF !important; }
+    html.dark .flatpickr-day { color: #D1D5DB !important; }
+    html.dark .flatpickr-day:hover { background: rgba(0, 123, 255, 0.15) !important; color: #007BFF !important; }
+		
+    .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange, 
+    .flatpickr-day.selected:focus, .flatpickr-day.selected:hover {
+        background: #007BFF !important;
+        border-color: #007BFF !important;
+        color: #FFFFFF !important;
+        box-shadow: none !important;
+    }
+    .flatpickr-day.today { border-color: #E5E7EB !important; }
+    html.dark .flatpickr-day.today { border-color: #4B5563 !important; }
+
+      /* ---- Pemilih peta: mengikuti tema dashboard (Inter, #007BFF,
+             sudut 12px, border & bayangan sehalus kartu lain) ---- */
+      .leaflet-control-layers {
+        background: #FFFFFF;
+        border: 1px solid #E0E0E0;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+      }
+
+      /* Tombol saat tertutup: 40px, seukuran tombol ikon lain di dashboard */
+      .leaflet-control-layers-toggle {
+        width: 40px;
+        height: 40px;
+        background-image: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .leaflet-control-layers-toggle::before {
+        content: 'layers';
+        font-family: 'Material Symbols Outlined';
+        font-size: 21px;
+        line-height: 1;
+        color: #333333;
+        transition: color .15s;
+      }
+      .leaflet-control-layers:hover .leaflet-control-layers-toggle::before { color: #007BFF; }
+
+      /* Panel saat terbuka */
+      .leaflet-control-layers-expanded {
+        padding: 8px;
+        min-width: 174px;
+        background: #FFFFFF;
+        color: #333333;
+      }
+      .leaflet-control-layers-expanded .leaflet-control-layers-base::before {
+        content: 'Jenis Peta';
+        display: block;
+        padding: 2px 10px 8px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #9AA0A6;
+      }
+      .leaflet-control-layers label {
+        display: block;
+        margin: 0 0 2px;
+        padding: 7px 10px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #333333;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background .15s, color .15s;
+      }
+      .leaflet-control-layers label:last-child { margin-bottom: 0; }
+      .leaflet-control-layers label > span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .leaflet-control-layers label:hover { background: #F6F7F9; }
+      .leaflet-control-layers label:has(:checked) {
+        background: rgba(0, 123, 255, 0.09);
+        color: #007BFF;
+        font-weight: 600;
+      }
+
+      /* Radio bawaan Leaflet diganti lingkaran bergaya dashboard.
+         background & background-image dipaksa kosong karena plugin
+         @tailwindcss/forms memberi latar putih ke semua [type='radio'],
+         yang bikin lingkaran kosong tampak terisi saat mode gelap. */
+      .leaflet-control-layers-selector {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 15px;
+        height: 15px;
+        margin: 0;
+        flex-shrink: 0;
+        background: transparent !important;
+        background-image: none !important;
+        border: 2px solid #C7CBD1;
+        border-radius: 50%;
+        position: relative;
+        cursor: pointer;
+        box-shadow: none !important;
+        transition: border-color .15s;
+      }
+      .leaflet-control-layers-selector:focus { outline: none; }
+      .leaflet-control-layers-selector:checked { border-color: #007BFF; }
+      .leaflet-control-layers-selector:checked::after {
+        content: '';
+        position: absolute;
+        inset: 2px;
+        border-radius: 50%;
+        background: #007BFF;
+      }
+      .leaflet-control-layers-separator { display: none; }
+
+      /* ---- Mode gelap ---- */
+      .dark .leaflet-control-layers {
+        background: #1E1E1E;
+        border-color: #333333;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      }
+      .dark .leaflet-control-layers-expanded { background: #1E1E1E; color: #EAEAEA; }
+      .dark .leaflet-control-layers-toggle::before { color: #EAEAEA; }
+      .dark .leaflet-control-layers-expanded .leaflet-control-layers-base::before { color: #7A7F87; }
+      .dark .leaflet-control-layers label { color: #EAEAEA; }
+      .dark .leaflet-control-layers label:hover { background: rgba(255, 255, 255, 0.06); }
+      .dark .leaflet-control-layers label:has(:checked) {
+        background: rgba(0, 123, 255, 0.18);
+        color: #6CB6FF;
+      }
+      .dark .leaflet-control-layers-selector { border-color: #4B5563; }
+      .dark .leaflet-control-layers-selector:checked { border-color: #007BFF; }
+
+      /* ---- Tombol zoom peta: seragam dengan pemilih peta & kartu dashboard.
+             Tanda + / - bawaan Leaflet diganti ikon Material Symbols supaya
+             sebentuk dengan ikon lain di seluruh halaman. ---- */
+      .leaflet-control-zoom {
+        border: 1px solid #E0E0E0 !important;
+        border-radius: 12px !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+        background: #FFFFFF;
+        overflow: hidden;
+      }
+      .leaflet-control-zoom a,
+      .leaflet-touch .leaflet-control-zoom a {
+        width: 36px !important;
+        height: 36px !important;
+        line-height: 36px !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: #FFFFFF;
+        color: #333333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0;                 /* sembunyikan teks + dan - bawaan */
+        transition: background .15s, color .15s;
+      }
+      .leaflet-control-zoom a::before {
+        font-family: 'Material Symbols Outlined';
+        font-size: 20px;
+        line-height: 1;
+        font-variation-settings: 'wght' 500;
+      }
+      .leaflet-control-zoom-in::before { content: 'add'; }
+      .leaflet-control-zoom-out::before { content: 'remove'; }
+      .leaflet-control-zoom a:first-child { border-bottom: 1px solid #E0E0E0 !important; }
+      .leaflet-control-zoom a:hover { background: #F6F7F9; color: #007BFF; }
+      /* Saat sudah mentok di batas zoom */
+      .leaflet-control-zoom a.leaflet-disabled,
+      .leaflet-control-zoom a.leaflet-disabled:hover {
+        background: #FFFFFF;
+        color: #C7CBD1;
+        cursor: default;
+      }
+
+      .dark .leaflet-control-zoom {
+        background: #1E1E1E;
+        border-color: #333333 !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5) !important;
+      }
+      .dark .leaflet-control-zoom a { background: #1E1E1E; color: #EAEAEA; }
+      .dark .leaflet-control-zoom a:first-child { border-bottom-color: #333333 !important; }
+      .dark .leaflet-control-zoom a:hover { background: rgba(255, 255, 255, 0.06); color: #6CB6FF; }
+      .dark .leaflet-control-zoom a.leaflet-disabled,
+      .dark .leaflet-control-zoom a.leaflet-disabled:hover {
+        background: #1E1E1E;
+        color: #4B5563;
+      }
+
+      /* ---- Semua scrollbar disembunyikan di seluruh aplikasi ----
+         Menggulir tetap berfungsi seperti biasa (roda tetikus, sentuh,
+         papan ketik); yang hilang hanya batang penunjuknya. */
+      *{scrollbar-width:none;-ms-overflow-style:none;}
+      *::-webkit-scrollbar{width:0;height:0;display:none;}
+
+      /* .custom-scrollbar dulu menggambar batang 4px. Dimatikan di sini
+         supaya kelasnya boleh tetap menempel di markup tanpa efek. */
+      .custom-scrollbar::-webkit-scrollbar,
+      .custom-scrollbar::-webkit-scrollbar-thumb,
+      .custom-scrollbar::-webkit-scrollbar-track { width:0; height:0; display:none; background:transparent; }
+
+      
+
+      #loader {
+        opacity: 1;
+ 	transition: opacity 0.5s ease-out;
+  	z-index: 2147483647;
+        transition: opacity 0.5s ease-out;
+      }
+    

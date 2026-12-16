@@ -1,0 +1,20 @@
+
+/* tamu: tombol & bagian yang membuka data pribadi tidak ditampilkan */
+html.rk-tamu #route-button-link,html.rk-tamu #share-wa-btn,html.rk-tamu .rkd-cetak-grup,html.rk-tamu #download-laporan-btn,
+html.rk-tamu #sidebar .rkd-bagian:has(.rkd-dok-daftar),html.rk-tamu #sidebar [data-galeri="identitas"],
+html.rk-tamu #sidebar .rkd-bagian:has([id^="view-personil-"]),html.rk-tamu #sidebar .rkd-bagian:has(.rkd-kisi.satu),
+html.rk-tamu #sidebar .rkd-medan:has([id^="view-field-jalandusun-"]),
+html.rk-tamu #sidebar .rkd-lebar:has([id^="view-field-pengkajian-"]),
+html.rk-tamu #sk-detail a[href*="google.com/maps/dir"],html.rk-tamu #sk-detail [data-aksi="wa"],
+html.rk-tamu #sk-detail [data-aksi="cetak"]{display:none !important}
+html.rk-tamu #sidebar-footer{display:none !important}
+html.rk-tamu #sk-detail div:has(> [data-aksi="cetak"]){display:none !important}
+
+.rk-samar-catatan{display:flex;align-items:flex-start;gap:10px;margin:14px 0 4px;padding:11px 13px;border-radius:12px;
+  font-size:12px;line-height:1.5;color:var(--rk-sedang,#56605B);background:color-mix(in srgb,var(--rk-emas,#C98A12) 12%,transparent)}
+.rk-samar-catatan .material-symbols-outlined{font-size:18px;color:var(--rk-emas,#C98A12);flex:0 0 auto}
+.rk-samar-catatan button{padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--rk-api,#E0600E);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+html[data-saku] .rk-samar-catatan{margin:0;border-radius:18px;background:var(--sk-emas-lembut);color:var(--sk-sedang)}
+html[data-saku] .rk-samar-catatan .material-symbols-outlined{color:var(--sk-emas)}
+html[data-saku] .rk-samar-catatan button{color:var(--sk-api-tua)}
+html[data-saku] #sidebar .rk-samar-catatan{margin-top:0}

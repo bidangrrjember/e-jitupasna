@@ -1,0 +1,332 @@
+
+/* ══════════════════════════════════════════════════════════════════════
+   LOGISTIK — SATU BAHASA DOKUMEN
+   ══════════════════════════════════════════════════════════════════════
+   Ketiga laman memakai kosakata rupa yang sama, dipinjam dari dokumen
+   yang memang dipakai di gudang: pita warna di tepi, kepala berhuruf
+   mesin tik dengan garis putus, tepi sobek berlubang, dan cap miring.
+   Alasannya bukan hiasan - bentuknya datang dari dunia kerja pemakainya,
+   bukan dari dasbor mana pun.
+
+   Angka yang jadi dasar tindakan memakai fon aplikasi dengan lebar digit
+   tetap, BUKAN monospasi: nol bergaris membuat 100 mudah salah baca, dan
+   angka di sini dipakai untuk memutuskan penyaluran bantuan. Monospasi
+   hanya untuk nomor urut dan jam, yang memang perlu rata.
+   ══════════════════════════════════════════════════════════════════════ */
+/* overflow:visible supaya laci pemilih tidak terpotong tepi kartu;
+   pembulatan sudut dipindah ke .lgk-bagi yang memang perlu dipotong. */
+.stm-scope .lgk{background:var(--stm-card);border:1px solid var(--stm-border);border-radius:18px;
+  overflow:visible;margin-bottom:14px;display:flex;flex-direction:column;flex:1 0 auto;min-width:0}
+.stm-scope .lgk-bagi{border-radius:0 0 17px 17px;overflow:hidden}
+
+/* ── kepala laman + tab tersegmen ── */
+.stm-scope .lgk-kep{display:flex;align-items:center;gap:14px;padding:14px 18px;
+  border-bottom:1px solid var(--stm-border);flex-wrap:wrap}
+.stm-scope .lgk-jd{position:relative;min-width:0}
+.stm-scope .lgk-alis{font-size:9.5px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--stm-faint);margin-bottom:6px;padding-left:2px}
+/* Judul yang sekaligus tombol: menyatakan tempat, bukan sekadar menyebut
+   nama. Ketika tertutup, laman lain tidak terlihat - itu harganya; yang
+   dibayar balik adalah nol ruang terpakai untuk navigasi. */
+.stm-scope .lgk-pilih{display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+  background:var(--stm-low);border:1px solid var(--stm-border);border-radius:11px;
+  padding:7px 11px 7px 13px;font:inherit;color:var(--stm-text);max-width:100%;
+  transition:border-color .15s,background .15s}
+.stm-scope .lgk-pilih:hover{background:var(--stm-container)}
+.stm-scope .lgk-pilih[aria-expanded="true"]{border-color:var(--stm-primary)}
+.stm-scope .lgk-pilih .nm{font-size:17px;font-weight:800;letter-spacing:-.015em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stm-scope .lgk-pilih .mt{font-size:11.5px;font-weight:600;color:var(--stm-faint);
+  white-space:nowrap}
+.stm-scope .lgk-pilih .msym{font-size:19px;color:var(--stm-faint);flex:0 0 auto}
+.stm-scope .lgk-pilih .tanda{font-size:18px;transition:transform .18s}
+.stm-scope .lgk-pilih[aria-expanded="true"] .tanda{transform:rotate(180deg)}
+.stm-scope .lgk-laci{position:absolute;top:calc(100% + 7px);left:0;z-index:40;
+  min-width:286px;background:var(--stm-card);border:1px solid var(--stm-border);
+  border-radius:12px;padding:6px;box-shadow:0 18px 44px -16px rgba(0,0,0,.55)}
+.stm-scope .lgk-laci[hidden]{display:none}
+.stm-scope .lgk-laci button{display:flex;align-items:center;gap:10px;width:100%;
+  padding:9px 11px;border-radius:9px;border:0;background:none;font:inherit;font-size:12.5px;
+  font-weight:600;color:var(--stm-muted);cursor:pointer;text-align:left}
+.stm-scope .lgk-laci button .msym{font-size:18px;color:var(--stm-faint);flex:0 0 auto}
+.stm-scope .lgk-laci button:hover{background:var(--stm-low);color:var(--stm-text)}
+.stm-scope .lgk-laci button.on{background:var(--stm-primary-light);color:var(--stm-primary)}
+.stm-scope .lgk-laci button.on .msym{color:var(--stm-primary)}
+.stm-scope .lgk-laci button s{text-decoration:none;margin-left:auto;font-size:10.5px;
+  font-weight:500;color:var(--stm-faint);white-space:nowrap}
+.stm-scope .lgk-jd h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;
+  color:var(--stm-text)}
+.stm-scope .lgk-sb{font-size:11.5px;color:var(--stm-faint);margin-top:4px}
+.stm-scope .lgk-sb:empty{display:none}
+.stm-scope .lgk-balik{display:none;width:34px;height:34px;flex:0 0 auto;border-radius:10px;
+  border:1px solid var(--stm-border);background:var(--stm-low);color:var(--stm-primary);
+  cursor:pointer;align-items:center;justify-content:center;padding:0}
+.stm-scope .lgk-balik .msym{font-size:19px}
+.stm-scope .lgk-aksi{display:flex;gap:7px;align-items:center;justify-content:flex-end;
+  margin-left:auto;min-width:0;flex-wrap:wrap}
+.stm-scope .lgk-cari{display:flex;align-items:center;gap:7px;background:var(--stm-low);
+  border:1px solid var(--stm-border);border-radius:9px;padding:0 11px;height:34px;
+  color:var(--stm-faint)}
+.stm-scope .lgk-cari .msym{font-size:16px}
+.stm-scope .lgk-cari input{border:0;background:none;outline:none;color:var(--stm-text);
+  font:500 12.5px inherit;width:150px;height:100%}
+
+/* ── kosakata bersama ── */
+.stm-scope .lgk .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.stm-scope .lgk-cap{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.09em;
+  text-transform:uppercase;padding:4px 9px;border-radius:5px;border:1.5px solid var(--stm-border);
+  color:var(--stm-faint);white-space:nowrap;display:inline-block}
+/* Capnya TIDAK dimiringkan. Kemiringan itu meniru stempel karet, tapi
+   yang dicetak di sini kata yang harus dibaca cepat - dan teks miring
+   beberapa derajat terbaca sebagai cacat perataan, bukan sebagai watak. */
+.stm-scope .lgk-cap.k{border-color:var(--stm-danger);color:var(--stm-danger)}
+.stm-scope .lgk-cap.w{border-color:var(--stm-warning);color:var(--stm-warning)}
+.stm-scope .lgk-cap.a{border-color:var(--stm-success);color:var(--stm-success)}
+/* Kategori data TIDAK memakai warna aksen: aksen sudah menandai
+   "sedang dipilih" dan "tombol utama". Birunya berdiri sendiri. */
+.stm-scope .lgk{--lgk-auto:#1F6FB2}
+html.dark .stm-scope .lgk{--lgk-auto:#7FB2E8}
+.stm-scope .lgk-cap.auto{border-color:var(--lgk-auto);color:var(--lgk-auto)}
+
+/* meteran kesiapan: jalurnya beruas, tiap ruas satu rumah.
+   Ruasnya digambar satu lapisan gradien, bukan 30 elemen per baris. */
+.stm-scope .lgk-ruas{position:relative;height:11px;border-radius:3px;
+  background:var(--stm-container);overflow:hidden;flex:1 1 auto;min-width:60px}
+.stm-scope .lgk-ruas > span{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.stm-scope .lgk-ruas::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to right,transparent 0 calc(100%/var(--ruas,30) - 1.5px),
+    var(--stm-card) calc(100%/var(--ruas,30) - 1.5px) calc(100%/var(--ruas,30)))}
+.stm-scope .lgk-ruas .k{background:var(--stm-danger)}
+.stm-scope .lgk-ruas .w{background:var(--stm-warning)}
+.stm-scope .lgk-ruas .a{background:var(--stm-success)}
+.stm-scope .lgk-ruas.kcl{height:8px}
+
+/* ══════════ LAMAN RINGKASAN ══════════ */
+.stm-scope .lgk-form{display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:1px dashed var(--stm-highest);margin:0 18px;padding:13px 0 12px}
+.stm-scope .lgk-form > div{padding-right:18px;min-width:0}
+.stm-scope .lgk-fl{font-size:9.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--stm-faint);margin-bottom:5px}
+.stm-scope .lgk-fv{font-size:13.5px;font-weight:700;color:var(--stm-text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stm-scope .lgk-fv.mono{font-weight:500;font-size:12.5px}
+.stm-scope .lgk-sorot{margin:0 18px;padding:16px 0 15px;border-bottom:1px dashed var(--stm-highest)}
+.stm-scope .lgk-sorot h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.03em;
+  line-height:1.2;max-width:26ch;color:var(--stm-text);text-wrap:balance}
+.stm-scope .lgk-sorot p{margin:8px 0 0;font-size:12.5px;color:var(--stm-muted);line-height:1.55;
+  max-width:68ch}
+.stm-scope .lgk-tally{padding:4px 18px 6px}
+.stm-scope .lgk-thd{display:flex;align-items:center;gap:15px;padding:11px 0 8px;
+  border-bottom:1px solid var(--stm-border);font-size:9.5px;font-weight:800;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--stm-faint)}
+.stm-scope .lgk-trw{display:flex;align-items:center;gap:15px;padding:10px 0;
+  border-bottom:1px dashed var(--stm-container)}
+.stm-scope .lgk-trw:last-child{border-bottom:0}
+.stm-scope .lgk-tally .c1{width:180px;flex:0 0 auto;min-width:0}
+.stm-scope .lgk-tally .c1 b{display:block;font-size:13px;font-weight:700;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.stm-scope .lgk-tally .c1 s{text-decoration:none;display:block;font-size:10.5px;
+  color:var(--stm-faint);margin-top:3px}
+.stm-scope .lgk-tally .c2{width:128px;flex:0 0 auto;text-align:right;font-size:12.5px;
+  font-weight:600;color:var(--stm-muted);font-variant-numeric:tabular-nums}
+.stm-scope .lgk-tally .c3{flex:1 1 auto;min-width:0;display:flex}
+.stm-scope .lgk-tally .c4{width:92px;flex:0 0 auto;text-align:right}
+.stm-scope .lgk-tally .c4 u{text-decoration:none;font-size:16px;font-weight:800;
+  font-variant-numeric:tabular-nums}
+.stm-scope .lgk-tally .c4 u.k{color:var(--stm-danger)}
+.stm-scope .lgk-tally .c4 u.w{color:var(--stm-warning)}
+.stm-scope .lgk-tally .c4 u.a{color:var(--stm-success)}
+.stm-scope .lgk-tally .c4 u.n{color:var(--stm-faint)}
+.stm-scope .lgk-tally .c5{width:104px;flex:0 0 auto;display:flex;justify-content:flex-end}
+.stm-scope .lgk-kaki{padding:12px 18px 16px;font-size:11px;color:var(--stm-faint);line-height:1.6}
+
+/* ══════════ LAMAN MUTASI ══════════ */
+.stm-scope .lgk-bento{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:11px;padding:15px 18px 4px}
+.stm-scope .lgk-sel{background:var(--stm-low);border-radius:12px;overflow:hidden;display:flex;
+  min-width:0}
+.stm-scope .lgk-sel .pita{width:7px;flex:0 0 auto}
+.stm-scope .lgk-sel .dlm{flex:1 1 auto;min-width:0;padding:12px 15px 14px}
+.stm-scope .lgk-sel .lb{display:flex;align-items:center;gap:8px;padding-bottom:8px;
+  margin-bottom:10px;border-bottom:1px dashed var(--stm-highest);font-size:10px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--stm-faint)}
+.stm-scope .lgk-sel .lb s{text-decoration:none;margin-left:auto;font-size:9.5px;font-weight:500;
+  letter-spacing:.04em}
+.stm-scope .lgk-sel .bn{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--stm-text)}
+.stm-scope .lgk-sel .bn.k{color:var(--stm-danger)}
+.stm-scope .lgk-sel .kt{font-size:12px;color:var(--stm-muted);margin-top:9px;line-height:1.5}
+.stm-scope .lgk-sel .kt b{color:var(--stm-text)}
+.stm-scope .lgk-sel .dua{display:flex;gap:18px}
+.stm-scope .lgk-sel .dua > div b{display:block;font-size:21px;font-weight:800;line-height:1;
+  font-variant-numeric:tabular-nums}
+.stm-scope .lgk-sel .dua > div s{text-decoration:none;font-size:10.5px;color:var(--stm-faint);
+  margin-top:4px;display:block}
+.stm-scope .lgk-sel svg.grafik{margin-top:6px;height:74px;display:block;width:100%;overflow:visible}
+
+.stm-scope .lgk-saring{display:flex;gap:6px;padding:13px 18px 11px;align-items:center;
+  flex-wrap:wrap;border-bottom:1px solid var(--stm-border)}
+.stm-scope .lgk-cip{display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 12px;
+  border-radius:99px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+  border:1px solid var(--stm-border);color:var(--stm-faint);background:none}
+.stm-scope .lgk-cip i{width:7px;height:7px;border-radius:50%;display:block;font-style:normal}
+.stm-scope .lgk-cip.on{background:var(--stm-primary-light);border-color:var(--stm-primary);
+  color:var(--stm-primary)}
+.stm-scope .lgk-saring .ss{margin-left:auto;font-size:11.5px;color:var(--stm-faint)}
+
+.stm-scope .lgk-buku{padding:12px 18px 16px}
+.stm-scope .lgk-hr{font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--stm-faint);display:flex;align-items:center;gap:11px;padding:9px 0 8px}
+.stm-scope .lgk-hr .gs{flex:1 1 auto;height:1px;background:var(--stm-border)}
+.stm-scope .lgk-hr em{font-style:normal;color:var(--stm-muted);text-transform:none;
+  font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.stm-scope .lgk-br{display:flex;align-items:stretch;background:var(--stm-low);border-radius:11px;
+  overflow:hidden;min-height:58px;margin-bottom:7px}
+.stm-scope .lgk-br .sisi{width:40px;flex:0 0 auto;display:grid;place-items:center}
+.stm-scope .lgk-br .sisi .ar{font-size:8.5px;font-weight:800;letter-spacing:.14em;
+  writing-mode:vertical-rl;text-orientation:mixed}
+.stm-scope .lgk-br .sisi.m{background:var(--stm-success-light);color:var(--stm-success)}
+.stm-scope .lgk-br .sisi.b{background:var(--stm-danger-light);color:var(--stm-danger)}
+.stm-scope .lgk-br .sisi.i{background:var(--stm-warning-light);color:var(--stm-warning)}
+.stm-scope .lgk-br .sisi.s{background:var(--stm-container);color:var(--stm-faint)}
+/* Lubangnya dicat dengan warna di LUAR baris, bukan warna kartu: begitu
+   .lgk diratakan di tema gelap, "luar" bukan lagi permukaan kartu
+   melainkan lembar kacanya. Kalau dipaku ke --stm-card, lubangnya jadi
+   bercak yang warnanya tidak cocok dengan apa pun di sekitarnya. */
+.stm-scope .lgk{--lgk-luar:var(--stm-card)}
+.stm-scope .lgk-sobek{width:11px;flex:0 0 auto;position:relative;background:
+  radial-gradient(circle at 50% 0,var(--lgk-luar) 3.2px,transparent 3.4px) 0 0/11px 11px repeat-y}
+.stm-scope .lgk-sobek::after{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:0;
+  border-left:1px dashed var(--stm-highest)}
+.stm-scope .lgk-br .isi{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:15px;
+  padding:9px 15px 9px 11px}
+.stm-scope .lgk-br .no{width:138px;flex:0 0 auto}
+.stm-scope .lgk-br .no b{display:block;font-size:11.5px;font-weight:600;color:var(--stm-muted);
+  letter-spacing:.03em}
+.stm-scope .lgk-br .no s{text-decoration:none;display:block;font-size:11px;color:var(--stm-faint);
+  margin-top:3px}
+.stm-scope .lgk-br .tx{flex:1 1 auto;min-width:0}
+.stm-scope .lgk-br .tx b{display:block;font-size:13.5px;font-weight:700;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stm-scope .lgk-br .tx s{text-decoration:none;display:block;font-size:11.5px;color:var(--stm-faint);
+  margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stm-scope .lgk-br .tx s em{font-style:normal;color:var(--stm-muted);font-weight:600}
+.stm-scope .lgk-br .jm{flex:0 0 auto;text-align:right;min-width:146px}
+.stm-scope .lgk-br .jm u{text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums}
+.stm-scope .lgk-br .jm u.n{color:var(--stm-success)}
+.stm-scope .lgk-br .jm u.t{color:var(--stm-danger)}
+.stm-scope .lgk-br .jm u.x{color:var(--stm-faint)}
+.stm-scope .lgk-br .jm s{text-decoration:none;font-size:11px;color:var(--stm-faint);margin-left:5px}
+
+/* ══════════ LAMAN BARANG ══════════ */
+.stm-scope .lgk-bagi{display:flex;min-height:420px;flex:1 0 auto}
+.stm-scope .lgk-reg{width:276px;flex:0 0 auto;border-right:1px solid var(--stm-border);
+  display:flex;flex-direction:column;min-width:0}
+.stm-scope .lgk-rh{padding:11px 15px 9px;border-bottom:1px dashed var(--stm-highest);
+  font-size:9.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--stm-faint);display:flex;align-items:center}
+.stm-scope .lgk-rh s{text-decoration:none;margin-left:auto;font-weight:500;letter-spacing:.03em}
+.stm-scope .lgk-regIsi{overflow-y:auto;flex:1 1 auto;min-height:0;scrollbar-width:thin}
+/* Bilah gulir tipis dan tenang: ada ketika perlu, tidak menarik perhatian. */
+.stm-scope .lgk-regIsi::-webkit-scrollbar,
+.stm-scope .lgk-kartu::-webkit-scrollbar,
+.stm-scope .stm-page::-webkit-scrollbar{width:9px}
+.stm-scope .lgk-regIsi::-webkit-scrollbar-thumb,
+.stm-scope .lgk-kartu::-webkit-scrollbar-thumb,
+.stm-scope .stm-page::-webkit-scrollbar-thumb{
+  background:var(--stm-highest);border-radius:99px;
+  border:3px solid transparent;background-clip:content-box;
+}
+.stm-scope .lgk-regIsi::-webkit-scrollbar-track,
+.stm-scope .lgk-kartu::-webkit-scrollbar-track,
+.stm-scope .stm-page::-webkit-scrollbar-track{background:transparent}
+.stm-scope .lgk-it{display:flex;align-items:center;gap:10px;padding:9px 15px;width:100%;
+  border:0;border-bottom:1px solid var(--stm-container);border-left:3px solid transparent;
+  background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.stm-scope .lgk-it:hover{background:var(--stm-low)}
+.stm-scope .lgk-it.on{background:var(--stm-low);border-left-color:var(--stm-primary)}
+.stm-scope .lgk-it.mati{opacity:.5}
+.stm-scope .lgk-it .kd{font-size:10px;color:var(--stm-faint);width:38px;flex:0 0 auto}
+.stm-scope .lgk-it .tx{flex:1 1 auto;min-width:0}
+.stm-scope .lgk-it .tx b{display:block;font-size:12.5px;font-weight:700;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.stm-scope .lgk-it .tx .lgk-ruas{margin-top:5px}
+.stm-scope .lgk-it .kp{flex:0 0 auto;text-align:right;font-size:13px;font-weight:800;
+  font-variant-numeric:tabular-nums}
+.stm-scope .lgk-it .kp.k{color:var(--stm-danger)}
+.stm-scope .lgk-it .kp.w{color:var(--stm-warning)}
+.stm-scope .lgk-it .kp.a{color:var(--stm-success)}
+.stm-scope .lgk-it .kp.n{color:var(--stm-faint)}
+/* padding-atas DIPINDAH ke anak pertama: elemen menempel (thead) memakai
+   top:0 relatif tepi wadah gulir, jadi kalau wadahnya berpadding-atas,
+   ada celah setinggi padding itu tempat baris terlihat menyelinap. */
+.stm-scope .lgk-kartu{flex:1 1 auto;min-width:0;padding:0 19px 19px}
+.stm-scope .lgk-kartu > .lgk-kjd{margin-top:16px}
+.stm-scope .lgk-kjd{display:flex;align-items:flex-start;gap:14px;padding-bottom:12px;
+  border-bottom:1px dashed var(--stm-highest);margin-bottom:14px;flex-wrap:wrap}
+.stm-scope .lgk-kjd h2{margin:0;font-size:23px;font-weight:800;letter-spacing:-.025em;
+  line-height:1.15;color:var(--stm-text)}
+.stm-scope .lgk-kjd .sub{font-size:11.5px;color:var(--stm-faint);margin-top:5px}
+.stm-scope .lgk-kjd .kn{margin-left:auto;display:flex;gap:7px;align-items:center}
+.stm-scope .lgk-k4{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:13px}
+.stm-scope .lgk-k4 > div{padding-right:16px;border-right:1px dashed var(--stm-container);min-width:0}
+.stm-scope .lgk-k4 > div:last-child{border-right:0}
+.stm-scope .lgk-k4 .fv{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;
+  letter-spacing:-.025em;line-height:1;color:var(--stm-text)}
+.stm-scope .lgk-k4 .fv.k{color:var(--stm-danger)}
+.stm-scope .lgk-k4 .fv.w{color:var(--stm-warning)}
+.stm-scope .lgk-k4 .fv.a{color:var(--stm-success)}
+.stm-scope .lgk-k4 .fv.n{color:var(--stm-faint)}
+.stm-scope .lgk-k4 .fs{font-size:10.5px;color:var(--stm-faint);margin-top:5px}
+
+.stm-scope .lgk-ks{width:100%;border-collapse:collapse}
+.stm-scope .lgk-ks th{text-align:left;font-size:9.5px;font-weight:800;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--stm-faint);padding:9px 10px;
+  border-bottom:1px solid var(--stm-border);white-space:nowrap}
+.stm-scope .lgk-ks th.n,.stm-scope .lgk-ks td.n{text-align:right}
+.stm-scope .lgk-ks td{padding:10px;border-bottom:1px dashed var(--stm-container);
+  font-size:12.5px;vertical-align:middle}
+.stm-scope .lgk-ks tr:last-child td{border-bottom:0}
+.stm-scope .lgk-ks td.tg{color:var(--stm-faint);font-size:11px;white-space:nowrap}
+.stm-scope .lgk-ks td.ur b{display:block;font-size:12.5px;font-weight:700}
+.stm-scope .lgk-ks td.ur s{text-decoration:none;display:block;font-size:10.5px;
+  color:var(--stm-faint);margin-top:2px}
+.stm-scope .lgk-ks td.n{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px}
+.stm-scope .lgk-ks td.msk{color:var(--stm-success)}
+.stm-scope .lgk-ks td.klr{color:var(--stm-danger)}
+.stm-scope .lgk-ks td.sld{font-weight:800;font-size:13.5px}
+.stm-scope .lgk-ks td.sld.minus{color:var(--stm-danger)}
+.stm-scope .lgk-ks .kos{color:var(--stm-highest)}
+.stm-scope .lgk-hampa{display:grid;place-items:center;min-height:300px;text-align:center;
+  color:var(--stm-faint);font-size:12.5px;line-height:1.7}
+.stm-scope .lgk-kosong{padding:26px 10px;text-align:center;color:var(--stm-faint);
+  font-size:12.5px;line-height:1.6}
+
+/* ══════════ LAYAR SEMPIT ══════════ */
+@media (max-width:1100px){
+  .stm-scope .lgk-bento{grid-template-columns:1fr 1fr}
+  .stm-scope .lgk-sel.lebar{grid-column:1/-1}
+}
+@media (max-width:980px){
+  .stm-scope .lgk-bagi{flex-direction:column}
+  .stm-scope .lgk-reg{width:auto;border-right:0;border-bottom:1px solid var(--stm-border);
+    max-height:264px}
+  .stm-scope .lgk-br .no{display:none}
+  .stm-scope .lgk-tally .c2{display:none}
+}
+@media (max-width:767px){
+  .stm-scope .lgk-balik{display:flex}
+  .stm-scope .lgk-kep{gap:10px;padding:12px 14px}
+  .stm-scope .lgk-aksi{order:4;width:100%;margin-left:0}
+  .stm-scope .lgk-laci{min-width:0;width:min(286px,calc(100vw - 56px))}
+  .stm-scope .lgk-aksi .btn{flex:1 1 auto;justify-content:center}
+  .stm-scope .lgk-form{grid-template-columns:1fr 1fr;gap:10px 0}
+  .stm-scope .lgk-bento{grid-template-columns:1fr}
+  .stm-scope .lgk-sorot h2{font-size:21px}
+  .stm-scope .lgk-tally .c3{display:none}
+  .stm-scope .lgk-tally .c1{flex:1 1 auto;width:auto}
+  .stm-scope .lgk-br .jm{min-width:104px}
+  .stm-scope .lgk-k4{grid-template-columns:1fr 1fr;gap:12px 0}
+  .stm-scope .lgk-k4 > div:nth-child(2){border-right:0}
+  .stm-scope .lgk-ks td.tg{font-size:10px}
+}

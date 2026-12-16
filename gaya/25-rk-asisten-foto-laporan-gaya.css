@@ -1,0 +1,18 @@
+
+/* Hanya tampil saat panel dalam mode Edit */
+#sidebar .rka-kartu-laporan{display:none}
+#sidebar.rkd-menyunting .rka-kartu-laporan{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:14px 0 4px;padding:14px;
+  animation:rkaMuncul .32s cubic-bezier(.22,.61,.36,1) both}
+@keyframes rkaMuncul{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#sidebar .rka-kartu-laporan .rka-atas{display:flex;align-items:center;gap:12px;min-width:0}
+#sidebar .rka-kartu-laporan .rka-ikon{width:38px;height:38px;border-radius:11px}
+#sidebar .rka-kartu-laporan .rka-ikon .material-symbols-outlined{font-size:20px}
+#sidebar .rka-kartu-laporan .rka-tombol{width:100%;justify-content:center;height:40px}
+#sidebar .rkd-rusak.rka-segar{animation:rkaSegar 1.2s ease}
+@keyframes rkaSegar{0%{background:color-mix(in srgb,var(--rk-api) 14%,transparent)}100%{background:transparent}}
+html[data-saku] #sidebar.rkd-menyunting .rka-kartu-laporan{margin:0;padding:16px;border-radius:26px;box-shadow:var(--sk-bayang)}
+html[data-saku] #sidebar .rka-kartu-laporan .rka-ikon{width:42px;height:42px;border-radius:50%}
+html[data-saku] #sidebar .rka-kartu-laporan .rka-tombol{height:46px}
+html[data-saku] #sidebar .rkd-rusak.rka-segar{animation:rkaSegarSaku 1.2s ease}
+@keyframes rkaSegarSaku{0%{box-shadow:0 0 0 3px var(--sk-api),var(--sk-bayang)}100%{box-shadow:var(--sk-bayang)}}
+@media (prefers-reduced-motion:reduce){#sidebar.rkd-menyunting .rka-kartu-laporan,#sidebar .rkd-rusak.rka-segar{animation:none}}

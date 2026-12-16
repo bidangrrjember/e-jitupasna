@@ -1,0 +1,9 @@
+
+.rkd-antre-lokal{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;
+  background:#FFF4E5;color:#7A3E00;border:1px solid #F5C98A;font-size:12.5px;line-height:1.45}
+.rkd-antre-lokal .material-symbols-outlined{font-size:18px;line-height:1.2}
+.rkd-antre-lokal b{display:block;font-weight:700}
+.rkd-antre-lokal ul{margin:4px 0 0;padding-left:16px}
+.rkd-antre-lokal .galat{color:#B42318}
+html.dark .rkd-antre-lokal,html[data-tema="gelap"] .rkd-antre-lokal{background:#3A2A12;color:#FFD9A8;border-color:#6B4A1C}
+html.dark .rkd-antre-lokal .galat,html[data-tema="gelap"] .rkd-antre-lokal .galat{color:#FF9B8F}

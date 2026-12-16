@@ -1,0 +1,8 @@
+
+/* Batas kecamatan: perubahan tebal garis & isian saat disorot kursor
+   dianimasikan, bukan melompat. Sifat-sifat SVG ini memang properti CSS,
+   jadi cukup transisi biasa. */
+#map path.rk-kec{
+  transition:fill-opacity .22s ease,stroke-opacity .22s ease,stroke-width .22s ease;
+}
+@media (prefers-reduced-motion:reduce){#map path.rk-kec{transition:none}}

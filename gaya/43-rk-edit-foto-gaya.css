@@ -1,0 +1,53 @@
+
+#rk-ef{position:fixed;inset:0;z-index:100050;display:none;
+  background:rgba(8,12,14,.86);backdrop-filter:blur(6px);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#EFF4F5}
+#rk-ef.tampil{display:flex;flex-direction:column}
+#rk-ef .ef-kep{display:flex;align-items:center;gap:12px;padding:14px 18px;flex:0 0 auto}
+#rk-ef .ef-kep b{font-size:14px;font-weight:700;flex:1 1 auto;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rk-ef .ef-kep .material-symbols-outlined{font-size:20px;color:#FF7A2F}
+#rk-ef .ef-tutup{width:34px;height:34px;border:0;border-radius:10px;cursor:pointer;
+  background:rgba(255,255,255,.08);color:#EFF4F5;display:grid;place-items:center;flex:0 0 auto}
+#rk-ef .ef-tutup:hover{background:rgba(255,255,255,.16)}
+/* panggung: gambar + kotak potong */
+#rk-ef .ef-panggung{flex:1 1 auto;min-height:0;position:relative;display:grid;place-items:center;
+  padding:0 18px;overflow:hidden;touch-action:none}
+#rk-ef .ef-bingkai{position:relative;line-height:0}
+#rk-ef .ef-gbr{display:block;max-width:100%;max-height:100%;user-select:none;-webkit-user-drag:none}
+#rk-ef .ef-tirai{position:absolute;inset:0;box-shadow:0 0 0 9999px rgba(8,12,14,.6);
+  outline:1px solid rgba(255,255,255,.9);cursor:move}
+#rk-ef .ef-tirai i{position:absolute;width:18px;height:18px;background:#FF7A2F;
+  border:2px solid #fff;border-radius:4px;box-sizing:border-box}
+#rk-ef .ef-tirai i[data-sudut="nw"]{left:-9px;top:-9px;cursor:nwse-resize}
+#rk-ef .ef-tirai i[data-sudut="ne"]{right:-9px;top:-9px;cursor:nesw-resize}
+#rk-ef .ef-tirai i[data-sudut="sw"]{left:-9px;bottom:-9px;cursor:nesw-resize}
+#rk-ef .ef-tirai i[data-sudut="se"]{right:-9px;bottom:-9px;cursor:nwse-resize}
+/* garis sepertiga - membantu menaruh subjek, bukan hiasan */
+#rk-ef .ef-tirai::before,#rk-ef .ef-tirai::after{content:"";position:absolute;inset:0;pointer-events:none}
+#rk-ef .ef-tirai::before{background:
+  linear-gradient(to right,transparent 33.33%,rgba(255,255,255,.28) 33.33% calc(33.33% + 1px),transparent calc(33.33% + 1px),
+  transparent 66.66%,rgba(255,255,255,.28) 66.66% calc(66.66% + 1px),transparent calc(66.66% + 1px))}
+#rk-ef .ef-tirai::after{background:
+  linear-gradient(to bottom,transparent 33.33%,rgba(255,255,255,.28) 33.33% calc(33.33% + 1px),transparent calc(33.33% + 1px),
+  transparent 66.66%,rgba(255,255,255,.28) 66.66% calc(66.66% + 1px),transparent calc(66.66% + 1px))}
+/* kaki: kendali */
+#rk-ef .ef-kaki{flex:0 0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:14px 18px 18px;justify-content:center}
+#rk-ef .ef-grup{display:flex;gap:4px;background:rgba(255,255,255,.07);padding:4px;border-radius:12px}
+#rk-ef .ef-grup button{border:0;background:none;cursor:pointer;color:#C7D2D6;
+  padding:7px 11px;border-radius:9px;font:600 12px "Plus Jakarta Sans",system-ui,sans-serif;
+  display:flex;align-items:center;gap:6px}
+#rk-ef .ef-grup button:hover{background:rgba(255,255,255,.1);color:#fff}
+#rk-ef .ef-grup button[aria-pressed="true"]{background:#FF7A2F;color:#fff}
+#rk-ef .ef-grup button .material-symbols-outlined{font-size:18px}
+#rk-ef .ef-simpan{border:0;cursor:pointer;background:#FF7A2F;color:#fff;
+  padding:10px 20px;border-radius:12px;font:700 13px "Plus Jakarta Sans",system-ui,sans-serif;
+  display:flex;align-items:center;gap:7px}
+#rk-ef .ef-simpan:disabled{opacity:.55;cursor:default}
+#rk-ef .ef-ket{width:100%;text-align:center;font-size:11.5px;color:#9AACB1;margin:0}
+#rk-ef .ef-muat{position:absolute;inset:0;display:grid;place-items:center;
+  font-size:13px;color:#C7D2D6;text-align:center;padding:24px;line-height:1.6}
+/* display:grid di atas mengalahkan [hidden] bawaan peramban - tanpa baris
+   ini tulisan "Mengambil foto..." tetap menumpuk di atas fotonya */
+#rk-ef .ef-muat[hidden],#rk-ef .ef-bingkai[hidden]{display:none}

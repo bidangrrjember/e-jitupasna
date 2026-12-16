@@ -1,0 +1,27 @@
+
+/* ── Transisi login -> dasbor ── */
+#auth-modal.rk-pergi{pointer-events:none;animation:rkLoginLatarPergi .6s .22s cubic-bezier(.4,0,.2,1) both}
+#auth-modal.rk-pergi > *:not(.rk-latar){animation:rkLoginKartuPergi .42s cubic-bezier(.4,0,.2,1) both !important}
+@keyframes rkLoginLatarPergi{from{opacity:1}to{opacity:0}}
+@keyframes rkLoginKartuPergi{from{opacity:1;translate:0 0;scale:1;filter:blur(0)}to{opacity:0;translate:0 -14px;scale:.965;filter:blur(4px)}}
+
+/* dasbor masuk bergantian - memakai translate (bukan transform) supaya
+   transform bawaan tiap panel tidak tertimpa */
+html.rk-sambut #map{animation:rkSambutPeta .9s .2s cubic-bezier(.2,.8,.25,1) both}
+html.rk-sambut #rk-atas{animation:rkSambutAtas .7s .34s cubic-bezier(.2,.8,.25,1) both}
+html.rk-sambut #rk-rel{animation:rkSambutKiri .7s .38s cubic-bezier(.2,.8,.25,1) both}
+html.rk-sambut #rk-filter{animation:rkSambutKiri .7s .46s cubic-bezier(.2,.8,.25,1) both}
+html.rk-sambut #rk-kerja{animation:rkSambutKanan .7s .5s cubic-bezier(.2,.8,.25,1) both}
+html.rk-sambut #rk-bawah{animation:rkSambutBawah .7s .56s cubic-bezier(.2,.8,.25,1) both}
+html.rk-sambut #sk-nav{animation:rkSambutBawah .7s .42s cubic-bezier(.2,.8,.25,1) both}
+html.rk-sambut #saku{animation:rkSambutPudar .7s .34s ease-out both}
+@keyframes rkSambutPeta{from{opacity:.2;filter:blur(6px) saturate(.7)}to{opacity:1;filter:none}}
+@keyframes rkSambutAtas{from{opacity:0;translate:0 -18px}to{opacity:1;translate:0 0}}
+@keyframes rkSambutKiri{from{opacity:0;translate:-22px 0}to{opacity:1;translate:0 0}}
+@keyframes rkSambutKanan{from{opacity:0;translate:22px 0}to{opacity:1;translate:0 0}}
+@keyframes rkSambutBawah{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes rkSambutPudar{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  #auth-modal.rk-pergi,#auth-modal.rk-pergi > *,html.rk-sambut #map,html.rk-sambut #rk-atas,html.rk-sambut #rk-rel,
+  html.rk-sambut #rk-filter,html.rk-sambut #rk-kerja,html.rk-sambut #rk-bawah,html.rk-sambut #sk-nav,html.rk-sambut #saku{animation:none !important}
+}

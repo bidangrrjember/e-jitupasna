@@ -1,0 +1,4 @@
+
+/* Animasi masuk splash ditahan sampai fontnya siap (maks. 1,5 detik), supaya
+   judul tidak tampil dengan font cadangan lalu melompat ke font aslinya. */
+#rk-splash.rk-huruf-tunggu .rk-naik{animation-play-state:paused}

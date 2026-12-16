@@ -1,0 +1,1411 @@
+
+:root{
+  --rk-dasar:#E8EDEF; --rk-kaca:#FFFFFFE6; --rk-kaca2:#FFFFFFF5; --rk-sekat:#D3DDE0;
+  --rk-tinta:#0C1417; --rk-sedang:#4A5A5F; --rk-tipis:#7B8B90;
+  --rk-api:#D9540B; --rk-api-t:#FBE8DA; --rk-emas:#B07A05; --rk-laut:#0C6E6A;
+  --rk-muka:#F2F6F7; --rk-merah:#B4321F; --rk-merah-t:#FAE7E3; --rk-emas-t:#FBF1DA;
+  --rk-kartu:#FFFFFF;
+  --rk-laut-t:#DCEEED;
+  /* Tangga tingkat kerusakan. MERAH, bukan jingga: --rk-j1 (Cuaca
+     Ekstrem) sudah #D9540B, dan --rk-r3 dulu #C64E09 - praktis warna
+     yang sama untuk dua arti berbeda, dan keduanya kerap tampil dalam
+     satu layar. Merah di aplikasi ini sudah berarti bahaya. */
+  --rk-r1:#F2CFC7; --rk-r2:#D07A67; --rk-r3:#B4321F;
+  --rk-naik:0 1px 2px rgba(12,20,23,.06), 0 10px 30px -14px rgba(12,20,23,.3);
+  --rk-naikK:0 2px 8px rgba(12,20,23,.1), 0 28px 60px -28px rgba(12,20,23,.42);
+}
+html.dark{
+  --rk-dasar:#0B1215; --rk-kaca:#141D20E6; --rk-kaca2:#141D20F5; --rk-sekat:#253236;
+  --rk-tinta:#EFF4F5; --rk-sedang:#A3B3B7; --rk-tipis:#75868B;
+  --rk-api:#FF7A2F; --rk-api-t:#3A1E0C; --rk-emas:#F5B544; --rk-laut:#3FBFA8;
+  --rk-muka:#1D282B; --rk-merah:#FF8E7A; --rk-merah-t:#331714; --rk-emas-t:#2E2408;
+  --rk-kartu:#0F1719;
+  --rk-laut-t:#0E2C28;
+  /* Arahnya tetap pekat -> terang seperti sebelumnya, cuma ronanya
+     merah; di tema gelap --rk-j1 #FF7A2F dan --rk-r3 #FF8A3D dulu
+     bahkan lebih sulit dibedakan daripada di tema terang. */
+  --rk-r1:#5A2A24; --rk-r2:#B9584A; --rk-r3:#FF8E7A;
+  --rk-naik:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -14px rgba(0,0,0,.85);
+  --rk-naikK:0 2px 10px rgba(0,0,0,.55), 0 30px 66px -30px rgba(0,0,0,.95);
+}
+body.rk{background:var(--rk-dasar) !important;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.rk-kaca{background:var(--rk-kaca);backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--rk-naik)}
+
+/* ══ PITA ANTREAN LAPANGAN ══
+   Menetap selama ada laporan yang belum terkirim. Di mode saku ini
+   satu-satunya tanda yang dipunyai petugas - ikon di rel kiri tidak
+   ikut tampil di sana. */
+#rk-antre-pita{position:fixed;left:14px;right:14px;bottom:72px;z-index:99990;
+  display:flex;align-items:center;gap:11px;max-width:460px;margin:0 auto;padding:11px 12px;
+  border-radius:14px;border:1px solid color-mix(in srgb,var(--rk-emas,#F5B544) 45%,transparent);
+  background:color-mix(in srgb,var(--rk-emas,#F5B544) 14%,var(--rk-kaca2,#141D20F5));
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.75);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#rk-antre-pita[hidden]{display:none}
+#rk-antre-pita.sepi{border-color:color-mix(in srgb,var(--rk-merah,#FF8E7A) 45%,transparent);
+  background:color-mix(in srgb,var(--rk-merah,#FF8E7A) 13%,var(--rk-kaca2,#141D20F5))}
+#rk-antre-pita.kirim{border-color:color-mix(in srgb,var(--rk-laut,#3FBFA8) 45%,transparent);
+  background:color-mix(in srgb,var(--rk-laut,#3FBFA8) 13%,var(--rk-kaca2,#141D20F5))}
+#rk-antre-pita .rk-antre-ik{flex:0 0 auto;font-size:22px;color:var(--rk-emas,#F5B544)}
+#rk-antre-pita.sepi .rk-antre-ik{color:var(--rk-merah,#FF8E7A)}
+#rk-antre-pita.kirim .rk-antre-ik{color:var(--rk-laut,#3FBFA8)}
+.rk-antre-tk{flex:1 1 auto;min-width:0}
+.rk-antre-tk b{display:block;font-size:12.5px;font-weight:700;color:var(--rk-tinta,#EFF4F5)}
+.rk-antre-tk s{display:block;margin-top:2px;text-decoration:none;font-size:10.5px;line-height:1.4;
+  color:var(--rk-sedang,#A3B3B7)}
+#rk-antre-kirim{flex:0 0 auto;height:32px;padding:0 13px;border-radius:9px;cursor:pointer;
+  border:1px solid var(--rk-emas,#F5B544);background:none;color:var(--rk-emas,#F5B544);
+  font:700 11.5px "Plus Jakarta Sans",system-ui,sans-serif}
+#rk-antre-kirim:disabled{opacity:.6;cursor:default}
+#rk-antre-pita.sepi #rk-antre-kirim{border-color:var(--rk-merah,#FF8E7A);color:var(--rk-merah,#FF8E7A)}
+#rk-antre-pita.kirim #rk-antre-kirim{border-color:var(--rk-laut,#3FBFA8);color:var(--rk-laut,#3FBFA8)}
+/* di mode saku pita naik sedikit supaya tidak menutupi bilah tab bawah */
+html[data-saku] #rk-antre-pita{bottom:92px}
+/* ══ REL IKON ══ */
+#rk-rel{
+  width:60px;flex:0 0 auto;z-index:70;display:flex;flex-direction:column;align-items:center;
+  gap:5px;padding:12px 0;background:var(--rk-kaca2);backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);border-right:1px solid var(--rk-sekat);height:100%;
+}
+/* Logo BPBD tampil utuh di atas cakram putih - bukan di dalam kotak jingga
+   (jingga logo bertumpuk dengan jingga kotak dan logonya jadi terlalu kecil). */
+#rk-merek{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px;
+  background:#fff;padding:3px;flex:0 0 auto;overflow:hidden;
+  box-shadow:0 0 0 1px var(--rk-sekat),0 6px 16px -8px rgba(0,0,0,.55);transition:transform .2s}
+#rk-merek:hover{transform:scale(1.05)}
+#rk-merek img{width:100%;height:100%;object-fit:contain;display:block}
+#rk-rel .rk-sela{flex:1 1 auto;min-height:4px}
+#rk-rel .rk-garis{width:26px;height:1px;background:var(--rk-sekat);flex:0 0 auto;margin:4px 0}
+#rk-rel .rk-alat{display:flex;flex-direction:column;gap:4px;align-items:center;flex:0 0 auto}
+
+body.rk #main-nav{display:flex !important;flex-direction:column;gap:5px;width:auto !important;
+  background:none !important;border:0 !important;padding:0 !important;position:static !important}
+body.rk #nav-pill{display:none !important}
+body.rk #main-nav > button{
+  width:40px !important;height:40px !important;padding:0 !important;border-radius:12px !important;
+  display:grid !important;place-items:center;position:relative;background:none !important;
+  transition:background .16s,color .16s;color:var(--rk-tipis) !important;
+}
+body.rk #main-nav > button span:not(.material-symbols-outlined){display:none !important}
+body.rk #main-nav > button:hover{background:var(--rk-sekat) !important;color:var(--rk-tinta) !important}
+body.rk #main-nav > button.text-primary{background:var(--rk-api) !important;color:#fff !important;
+  box-shadow:0 4px 14px -5px var(--rk-api)}
+body.rk #main-nav > button .material-symbols-outlined{font-size:21px}
+
+body.rk #offline-btn,body.rk #fullscreen-btn,body.rk #auth-toggle-btn,body.rk #hamburger-btn{
+  width:40px !important;height:40px !important;border-radius:12px !important;
+  color:var(--rk-tipis) !important;transition:background .16s,color .16s;
+}
+body.rk #offline-btn:hover,body.rk #fullscreen-btn:hover,body.rk #auth-toggle-btn:hover,
+body.rk #hamburger-btn:hover{background:var(--rk-sekat) !important;color:var(--rk-tinta) !important}
+/* ── Panel Mode Lapangan: satu lapisan dengan panel saringan ─────────
+   Tiga hal yang dibereskan di sini, dan yang pertama tidak bisa
+   diselesaikan dengan CSS saja.
+
+   1. BAYANGAN DI SISINYA. Panel ini dulu tinggal di dalam #rk-rel, dan
+      rel itu ber-z-index:70 - jadi ia membentuk konteks penumpukan
+      sendiri, dan APA PUN di dalamnya selalu berada di atas panel
+      saringan (z-index:45), berapa pun z-index yang diberikan. Itulah
+      bayangan yang terlihat di tepinya: dua lapisan, bukan satu.
+      Perbaikannya pemindahan DOM - panelnya dijadikan saudara
+      #rk-filter di dalam <main>, lihat modul PANEL LAPANGAN SATU
+      LAPISAN di ekor berkas. Dari situ z-index:45 barulah berarti.
+
+   2. UKURANNYA disamakan persis dengan #rk-filter: tepi kiri 14px,
+      lebar 272px, sudut 15px, dan latar yang sama dengan .rk-kaca yang
+      dipakai panel saringan - termasuk bayangannya yang lebih tipis
+      (--rk-naik, bukan --rk-naikK). Bayangan tebal itu yang membuatnya
+      terbaca "mengambang di atas", bukan "sebaris dengan".
+
+   3. Bagian PETA OFFLINE disembunyikan. Fiturnya sudah tidak dipakai,
+      dan mengunduh ubin di muka memang dilanggar kebijakan OSM.
+      Disembunyikan lewat CSS, bukan dihapus dari markup: id-id di
+      dalamnya masih dipegang kode lama, dan membuangnya berarti
+      menyentuh berkas tampilan lama tanpa perlu. */
+body.rk #offline-panel{
+  position:absolute !important;
+  left:14px !important;right:auto !important;
+  top:70px !important;bottom:auto !important;
+  margin:0 !important;width:272px !important;
+  /* Tingginya dibatasi panggung dikurangi kedua pita, isinya yang
+     menggulir - panel sepanjang apa pun tetap muat dan tidak pernah
+     bisa melewati tepi atas. */
+  max-height:calc(100% - 158px) !important;overflow-y:auto;scrollbar-width:none;
+  border-radius:15px !important;border:0 !important;
+  /* Sama persis dengan .rk-kaca pada #rk-filter. */
+  background:var(--rk-kaca) !important;
+  backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:var(--rk-naik) !important;
+  color:var(--rk-tinta) !important;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  z-index:45;
+}
+/* .hidden dari kode lama tetap yang menentukan muncul-tidaknya. */
+body.rk #offline-panel.hidden{display:none !important}
+
+/* Bagian peta offline - tidak dipakai lagi. :has() dipakai supaya
+   patokannya isi, bukan urutan anak: nth-child akan meleset diam-diam
+   begitu susunan di dalamnya berubah. */
+body.rk #offline-panel div:has(#offline-ubin){display:none !important}
+
+/* Animasi munculnya. Dipakai animation, bukan transition: kode lama
+   membuka panel dengan melepas .hidden, dan display berpindah dari none -
+   transition tidak pernah berjalan pada perpindahan display, sedangkan
+   animation dimulai lagi tiap kali elemennya kembali tergambar. */
+body.rk #offline-panel:not(.hidden){
+  animation:rkPanelMasuk .26s cubic-bezier(.22,.61,.36,1) both;
+  transform-origin:left top;
+}
+@keyframes rkPanelMasuk{
+  from{opacity:0;transform:translateY(-8px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  body.rk #offline-panel:not(.hidden){animation:none}
+}
+
+/* ── isinya disenadakan ── */
+body.rk #offline-panel > div{border-color:var(--rk-sekat) !important}
+body.rk #offline-panel p,body.rk #offline-panel span{color:var(--rk-sedang) !important}
+/* Judul "Mode Lapangan" - satu-satunya yang bersuara penuh. */
+body.rk #offline-panel > div:first-child > p:first-child{
+  font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif !important;
+  font-size:13.5px !important;font-weight:700 !important;
+  letter-spacing:-.015em;color:var(--rk-tinta) !important;
+}
+body.rk #offline-panel > div:first-child{padding:13px 15px 11px !important}
+body.rk #offline-panel > div:nth-child(2){padding:12px 15px 14px !important}
+
+/* Angka antrean kiriman: dibaca sekilas, jadi pakai huruf angka. */
+body.rk #offline-jumlah{
+  font-family:"DM Mono",monospace !important;
+  color:var(--rk-api) !important;font-weight:500 !important;
+}
+/* Tombol utama - jingga, sama dengan tombol utama lain di halaman ini. */
+body.rk #offline-kirim{
+  background:var(--rk-api) !important;color:#fff !important;border:0 !important;
+  border-radius:11px !important;font-weight:700 !important;font-size:13px !important;
+  box-shadow:0 6px 18px -8px var(--rk-api) !important;
+  transition:filter .15s;
+}
+body.rk #offline-kirim:hover{filter:brightness(1.08)}
+body.rk #offline-kirim:disabled{opacity:.5;filter:none}
+
+@media (max-width:880px){
+  body.rk #offline-panel{
+    left:14px !important;right:14px !important;width:auto !important;
+    top:80px !important;max-height:calc(100% - 120px) !important;
+  }
+}
+}
+
+/* ══ PANGGUNG ══ */
+body.rk .rk-shell{background:var(--rk-dasar)}
+body.rk .rk-shell > main > header{display:none !important}
+body.rk .rk-shell > main{position:relative;overflow:hidden}
+body.rk #main-scroller{position:absolute !important;inset:0 !important;padding:0 !important;
+  background:transparent !important}
+body.rk #main-scroller:has(#dashboard-view:not(.hidden)){overflow:hidden !important}
+body.rk #dashboard-view{height:100%;position:relative}
+body.rk #dashboard-grid{display:block !important;height:100%;gap:0 !important}
+body.rk #dashboard-grid > div:first-child{position:absolute;inset:0;height:100%}
+body.rk #map-card{position:absolute !important;inset:0 !important;height:100% !important;
+  padding:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;
+  background:transparent !important}
+body.rk #map{border-radius:0 !important}
+body.rk #loader{z-index:200}
+
+/* ══ PITA ATAS ══ */
+#rk-atas{
+  /* 46, DI ATAS panel saringan (45). Pita ini sendiri tidak pernah
+     bertindihan dengan panel saringan - tingginya 42px di top:14px,
+     sedangkan panel saringan mulai di top:70px. Yang turun ke wilayah
+     panel itu hasil pencarian (#search-results, anak pita ini): pada
+     z-index 40 ia tertimpa panel saringan selebar 272px, jadi nama yang
+     dicari justru tidak terbaca. Tetap di bawah rel ikon (70). */
+  position:absolute;z-index:46;top:14px;left:14px;right:14px;
+  display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;pointer-events:none;
+}
+#rk-atas > *{pointer-events:auto}
+/* kotak cari: pembungkus aslinya dilepas dari posisi mengambangnya */
+body.rk #rk-atas .rk-cari{position:static !important;width:min(400px,34vw);min-width:210px;
+  top:auto !important;left:auto !important;right:auto !important;flex:0 1 auto}
+body.rk #rk-atas .rk-cari > label{border-radius:13px !important;box-shadow:var(--rk-naik) !important;
+  background:var(--rk-kaca) !important;backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);border:0 !important}
+body.rk #rk-atas .rk-cari input{height:42px !important;font-size:13px !important}
+body.rk #search-results{border-radius:13px !important;box-shadow:var(--rk-naik) !important;
+  background:var(--rk-kaca2) !important;backdrop-filter:blur(22px);border:0 !important}
+
+/* lencana status */
+body.rk #summary-box{
+  position:static !important;display:flex !important;align-items:center;gap:0 !important;
+  margin:0 !important;height:42px;
+  border-radius:13px;padding:4px;flex-wrap:nowrap;flex:0 1 auto;
+  background:var(--rk-kaca);backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--rk-naik);
+}
+body.rk #summary-box > div{
+  display:flex !important;flex-direction:row !important;align-items:center;gap:8px;
+  height:34px !important;padding:0 14px !important;border:0 !important;border-radius:9px !important;
+  background:none !important;box-shadow:none !important;
+  transform:none !important;transition:background .16s,opacity .16s;
+}
+body.rk #summary-box > div:hover{background:var(--rk-sekat) !important}
+body.rk #summary-box > div:focus-visible{outline:2px solid var(--rk-api);outline-offset:-2px}
+body.rk #rk-kerja li.rk-kosong-kerja{display:block;padding:22px 14px;text-align:center;color:var(--rk-tipis);font-size:13px;cursor:default;background:none}
+/* status yang sedang dipilih: disorot; yang lain diredupkan tapi tetap terbaca */
+body.rk #summary-box > div.rk-status-aktif{background:var(--rk-api-t) !important}
+body.rk #summary-box > div.rk-status-aktif p[class*="uppercase"]{color:var(--rk-tinta) !important}
+body.rk #summary-box > div.opacity-50{opacity:.55 !important}
+body.rk #summary-box > div.opacity-50:hover{opacity:1 !important}
+body.rk #summary-box > div > div:first-child{margin:0 !important;min-height:0 !important;gap:7px !important}
+body.rk #summary-box > div > div:first-child > div:first-child{
+  width:auto !important;height:auto !important;background:none !important;border-radius:0 !important}
+body.rk #summary-box p[class*="uppercase"]{
+  font-size:12px !important;letter-spacing:0 !important;text-transform:none !important;
+  font-weight:600 !important;color:var(--rk-sedang) !important;white-space:nowrap;
+  line-height:1 !important;margin:0 !important}
+body.rk #summary-box p[id^="stat-"]{
+  font-size:13px !important;font-family:"DM Mono",monospace !important;font-weight:500 !important;
+  color:var(--rk-tinta) !important;line-height:1 !important;margin:0 !important}
+body.rk #summary-box > div.ring-2{background:var(--rk-api-t) !important}
+
+#rk-atas-kanan{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+/* Urutan dipatok di sini, bukan diserahkan pada urutan penyisipan:
+   lonceng, sakelar tema, lalu sisanya (tombol Laporan Baru paling kanan). */
+#rk-atas-kanan > #rk-lonceng{order:-2}
+#rk-atas-kanan > #rk-tema{order:-1}
+#rk-atas-kanan > #open-form-btn{order:1}
+/* Sakelar tema bawaan sudah digantikan grup tiga tombol; aturan gayanya
+   dibuang supaya tidak lagi menimpa .rk-sembunyi. */
+body.rk #theme-toggle.rk-sembunyi{display:none !important}
+body.rk #open-form-btn{
+  position:static !important;width:auto !important;height:42px !important;
+  border-radius:13px !important;padding:0 17px;gap:7px;
+  background:var(--rk-api) !important;color:#fff !important;
+  box-shadow:0 6px 18px -8px var(--rk-api) !important;
+  display:inline-flex !important;align-items:center;font-weight:700;font-size:13px;white-space:nowrap;
+  /* Tanpa !important: animasi muncul/hilang (modul ANIMASI TOMBOL LAPORAN
+     BARU di ekor berkas) harus bisa menggerakkan sifat-sifat ini. Selektor
+     id ini sudah cukup berat untuk mengalahkan kelas opacity-0/scale-0 lama. */
+  transform:none;opacity:1;scale:1;overflow:hidden;transition:filter .15s;
+}
+body.rk #open-form-btn.hidden{display:none !important}
+body.rk #open-form-btn .material-symbols-outlined{font-size:19px}
+#rk-label-form{font-family:"Plus Jakarta Sans",sans-serif}
+
+/* ══ PANEL SARINGAN ══ */
+body.rk #filter-sidebar{
+  position:fixed !important;left:-9999px !important;top:70px !important;
+  width:268px !important;max-height:calc(100dvh - 160px);height:auto !important;
+  transform:none !important;border:0 !important;border-radius:15px !important;
+  padding:8px 6px !important;overflow-y:auto;z-index:45;
+  background:var(--rk-kaca);backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--rk-naik);scrollbar-width:none;
+}
+body.rk #filter-sidebar > *{padding-left:10px;padding-right:10px}
+body.rk #filter-sidebar > div:first-child{display:none !important}
+body.rk #filter-sidebar h3{font-size:10px !important;letter-spacing:.1em}
+@media (max-width:1180px){
+  body.rk #filter-sidebar{transform:translateX(calc(-100% - 80px)) !important;transition:transform .3s}
+  body.rk #filter-sidebar.rk-buka{transform:none !important}
+}
+
+/* ══ REL KANAN: Laporan Terbaru ══ */
+body.rk .rk-rail{
+  position:absolute !important;right:14px !important;top:70px !important;bottom:74px !important;
+  width:330px !important;height:auto !important;z-index:35;
+}
+body.rk #table-card{
+  border:0 !important;border-radius:15px !important;height:100%;display:flex;flex-direction:column;
+  background:var(--rk-kaca);backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--rk-naik);
+}
+body.rk #table-header{background:transparent !important;
+  border-bottom:1px solid var(--rk-sekat) !important;padding:13px 15px !important}
+body.rk #table-header h3{font-size:13.5px !important;letter-spacing:-.01em}
+body.rk #table-scroll-container{flex:1;max-height:none !important;height:auto !important;scrollbar-width:none}
+body.rk #table-scroll-container thead{background:transparent !important}
+body.rk #table-scroll-container th{font-size:10px !important;padding:9px 15px !important;
+  letter-spacing:.06em;background:var(--rk-kaca2)}
+body.rk #table-scroll-container td{padding:10px 15px !important;font-size:12.5px !important}
+@media (max-width:1180px){body.rk .rk-rail{width:300px !important}}
+@media (max-width:880px){
+  body.rk .rk-rail{left:14px !important;right:14px !important;width:auto !important;
+    top:auto !important;bottom:14px !important;height:38% !important}
+  body.rk #filter-sidebar{top:80px !important}
+}
+
+/* ══ PITA BAWAH ══ */
+#rk-bawah{
+  position:absolute;z-index:38;left:14px;right:14px;bottom:14px;
+  display:flex;align-items:stretch;gap:10px;pointer-events:none;flex-wrap:nowrap;
+}
+#rk-bawah > *{pointer-events:auto}
+#rk-alur{border-radius:13px;padding:11px 16px;display:flex;align-items:center;gap:14px;
+  flex:1 1 auto;min-width:0}
+#rk-alur .rk-bt{display:flex;gap:3px;height:9px;flex:1 1 auto;min-width:70px}
+#rk-alur .rk-bt i{display:block;border-radius:99px}
+#rk-alur .rk-tl{font-size:11.5px;color:var(--rk-sedang);white-space:nowrap;font-weight:600}
+#rk-alur .rk-tl b{font-family:"DM Mono",monospace;color:var(--rk-tinta);font-weight:500}
+
+/* cuaca dipadatkan jadi satu baris */
+body.rk #rk-bawah #weather-forecast-container{
+  margin:0 !important;padding:0 !important;border-radius:13px;flex:0 0 auto;
+  background:var(--rk-kaca);backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--rk-naik);
+  display:flex;align-items:center;overflow:hidden;max-width:340px;
+}
+body.rk #rk-bawah #weather-forecast-container > div:first-child,
+body.rk #rk-bawah #weather-forecast-container > h3{display:none !important}
+body.rk #rk-bawah #weather-forecast-container > div:last-child{
+  border:0 !important;background:none !important;border-radius:0 !important;
+  padding:9px 15px !important;margin:0 !important;display:flex;align-items:center;gap:12px}
+body.rk #rk-bawah #weather-forecast-container > div:last-child > div{margin:0 !important}
+@media (max-width:1180px){#rk-bawah{max-width:calc(100% - 340px)}}
+@media (max-width:880px){#rk-bawah{display:none}}
+
+/* pita atas & bawah menyingkir saat lembar terbuka */
+/* Pita atas dan bawah TETAP terlihat saat lembar terbuka - persis seperti
+   panel detail, yang juga mengambang di antara keduanya. */
+body.rk main.rk-lembar #dashboard-view.hidden,
+body.rk main.rk-lembar #dashboard-grid.hidden{display:block !important}
+body.rk main.rk-lembar #dashboard-view{
+  opacity:1 !important;transform:none !important;visibility:visible !important;
+}
+body.rk main.rk-lembar #main-scroller{overflow:hidden !important}
+body.rk .rk-lembar .rk-rail{display:none !important}
+body.rk .rk-lembar #filter-sidebar{display:none !important}
+
+/* ══ LEMBAR ══ */
+body.rk #reports-view,body.rk #logistik-view,body.rk #form-view,body.rk #weather-focus-view,body.rk #rks{
+  position:absolute !important;
+  top:70px !important;left:14px !important;right:14px !important;bottom:74px !important;
+  width:auto !important;height:auto !important;max-width:none !important;
+  min-height:0 !important;z-index:50;
+  margin:0 !important;padding:24px 28px 30px !important;overflow-y:auto;
+  border-radius:18px !important;border:0 !important;
+  background:var(--rk-kaca2);backdrop-filter:blur(26px) saturate(1.5);
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);
+  box-shadow:var(--rk-naikK);scrollbar-width:none;
+}
+/* ══════════════════════════════════════════════════════════════════════
+   LOGISTIK: TINGGI LEMBAR & BILAH NAVIGASINYA
+   ══════════════════════════════════════════════════════════════════════
+   Dua aturan lama saling bertabrakan dengan lembar mengambang:
+
+   1. #logistik-view{min-height:100%} membuat lembar selalu setinggi
+      wadahnya, jadi ia melewati batas bawah pita dan menempel ke dasar
+      halaman - bukan mengambang seperti lembar lain.
+
+   2. Bilah tabnya position:fixed dengan left:16rem, dulu untuk menghindari
+      sidebar 16rem yang sekarang sudah tidak ada. Dan karena lembar ini
+      punya backdrop-filter, ia jadi patokan baru bagi position:fixed di
+      dalamnya - jadi bilahnya berpatokan ke lembar, bukan ke layar, lalu
+      terdorong ke bawah lipatan bersama lembar yang kepanjangan tadi.
+
+   Keduanya dikembalikan: tinggi lembar dibiarkan mengikuti pitanya, dan
+   bilahnya menempel pada dasar lembar itu sendiri.
+   ══════════════════════════════════════════════════════════════════════ */
+body.rk #logistik-view{
+  /* min-height sudah dilepas di aturan bersama di atas */
+  overflow:hidden !important;
+  padding:0 !important;
+}
+body.rk #logistik-view > .stm-scope{
+  height:100% !important;
+  /* Lembarnya sendiri TIDAK bergulir - daerah gulirnya ada di dalam,
+     supaya kepala laman tidak ikut naik meninggalkan layar. */
+  overflow:hidden !important;
+  display:flex;flex-direction:column;min-height:0;
+  padding:24px 28px 20px !important;
+  scrollbar-width:none;
+}
+/* ── rantai tinggi sampai ke daerah gulir ──────────────────────────────
+   Tiap mata rantai perlu min-height:0; tanpa itu anak flex menolak
+   mengecil di bawah tinggi isinya dan overflow-y tidak pernah aktif. */
+body.rk #logistik-view .stm-scope .lgk{flex:1 1 auto;min-height:0}
+body.rk #logistik-view .stm-scope .lgk-kep{flex:0 0 auto}
+body.rk #logistik-view .stm-scope .stm-page.active{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+}
+/* Ringkasan & Mutasi: lamannya sendiri yang bergulir */
+body.rk #logistik-view #stm-page-ringkasan,
+body.rk #logistik-view #stm-page-mutasi{overflow-y:auto;scrollbar-width:thin}
+/* Barang: lamannya tidak bergulir; dua lajurnya masing-masing bergulir */
+body.rk #logistik-view #stm-page-barang{overflow:hidden}
+body.rk #logistik-view .stm-scope .lgk-bagi{flex:1 1 auto;min-height:0}
+body.rk #logistik-view .stm-scope .lgk-kartu{overflow-y:auto;min-height:0;scrollbar-width:thin}
+
+/* ── yang menempel di atas daerah gulir ──────────────────────────────
+   Penyaring dan baris kolom tetap terlihat sejauh apa pun digulir;
+   latarnya padat supaya baris yang lewat di bawahnya tidak menembus. */
+body.rk #logistik-view .stm-scope .lgk-saring,
+body.rk #logistik-view .stm-scope .lgk-thd{
+  position:sticky;top:0;z-index:3;background:var(--rk-padat);
+}
+body.rk #logistik-view .stm-scope .lgk-ks thead th{
+  position:sticky;top:0;z-index:3;background:var(--rk-padat);
+}
+/* Tab tersegmen di kepala laman memakai token --stm-*, yang sudah
+   dipetakan ke --rk-* di atas, jadi tidak perlu aturan tema sendiri.
+   Satu-satunya yang perlu: bayangan halus pada tab terpilih. */
+body.rk .stm-scope .lgk-pilih[aria-expanded="true"]{box-shadow:0 0 0 1px var(--rk-api)}
+body.rk .stm-scope .lgk{--lgk-auto:#7FB2E8}
+/* ── Satu bingkai, bukan dua ────────────────────────────────────────
+   #logistik-view sudah lembar kaca bersudut membulat dengan bayangannya
+   sendiri. Membiarkan .lgk tetap kartu berarti dua bingkai bertumpuk
+   berjarak beberapa piksel - terbaca sebagai cacat, bukan sebagai
+   lapisan. Di sini .lgk diratakan dan tepinya menempel pada tepi dalam
+   lembar; pemisahnya cukup garis kepala dan garis-garis putus. */
+body.rk #logistik-view .stm-scope .lgk{
+  background:transparent;border:0;border-radius:0;box-shadow:none;margin-bottom:0;
+  --lgk-luar:var(--rk-kaca2);
+}
+body.rk #logistik-view .stm-scope .lgk-kep{padding-left:0;padding-right:0}
+body.rk #logistik-view .stm-scope .lgk-form,
+body.rk #logistik-view .stm-scope .lgk-sorot{margin-left:0;margin-right:0}
+body.rk #logistik-view .stm-scope .lgk-tally,
+body.rk #logistik-view .stm-scope .lgk-kaki,
+body.rk #logistik-view .stm-scope .lgk-bento,
+body.rk #logistik-view .stm-scope .lgk-saring,
+body.rk #logistik-view .stm-scope .lgk-buku{padding-left:0;padding-right:0}
+/* Laman Barang: register menempel tepi kiri lembar, jadi garis
+   pemisahnya satu - bukan garis kartu lalu garis register. */
+body.rk #logistik-view .stm-scope .lgk-reg{margin-left:-28px}
+body.rk #logistik-view .stm-scope .lgk-rh,
+body.rk #logistik-view .stm-scope .lgk-it{padding-left:28px}
+body.rk #logistik-view .stm-scope .lgk-kartu{padding-right:0}
+@media (max-width:880px){
+  body.rk #reports-view,body.rk #logistik-view,body.rk #form-view,body.rk #weather-focus-view,body.rk #rks{
+    top:64px !important;left:10px !important;right:10px !important;bottom:10px !important}
+}
+/* Tombol tutup sudah tidak ada - navigasinya lewat rel ikon di kiri. */
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   PANEL DETAIL LAPORAN
+   ══════════════════════════════════════════════════════════════════════
+   Aturan lama di sini menebak kelas Tailwind (bg-red-50, text-blue-8, dst)
+   untuk mewarnai ulang markup lama. Markupnya sekarang sudah ditulis ulang
+   dengan kelas rkd-*, jadi seluruh gayanya pindah ke blok <style
+   id="rk-detail-gaya"> di ekor berkas. Yang tersisa di bawah hanya letak
+   dan animasi buka-tutup panelnya.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════
+PANEL DETAIL JADI TILE MENGAMBANG
+   ══════════════════════════════════════════════════════════════════════
+   Sebelumnya laci setinggi layar yang menempel ke tepi kanan. Sekarang
+   mengambang di atas peta pada pita yang sama dengan panel lain -
+   atas 70px, bawah 74px - jadi seluruh halaman terbaca sebagai satu set.
+
+   Animasi buka-tutupnya tetap memakai kelas yang sama (translate-x-full
+   dan translate-x-0), hanya jarak geser tertutupnya ditambah supaya
+   benar-benar keluar layar bersama bayangannya.
+   ══════════════════════════════════════════════════════════════════════ */
+body.rk #sidebar{
+  top:70px !important;right:14px !important;bottom:74px !important;
+  height:auto !important;width:min(432px, calc(100vw - 96px)) !important;max-width:none !important;
+  border-radius:18px !important;border:0 !important;overflow:hidden;
+}
+body.rk #sidebar.translate-x-full{transform:translateX(calc(100% + 34px)) !important}
+body.rk #sidebar.translate-x-0{transform:none !important}
+/* daftar kerja menyingkir saat panel detail terbuka - keduanya menempati
+   ruang yang persis sama */
+body:has(#sidebar.translate-x-0) #rk-kerja{opacity:0;pointer-events:none;transition:opacity .2s}
+body.rk #sidebar-footer{border-radius:0 0 18px 18px}
+@media (max-width:880px){
+  body.rk #sidebar{left:14px !important;width:auto !important;top:64px !important}
+}
+
+
+/* ── narasi panjang diringkas, bisa dibentangkan ── */
+.rk-ringkas{
+  position:relative;max-height:188px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 58px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 58px),transparent);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+.rk-ringkas.rk-bentang{max-height:none;-webkit-mask-image:none;mask-image:none}
+.rk-lagi{
+  background:none;border:0;padding:5px 0 0;cursor:pointer;
+  font:inherit;font-size:12px;font-weight:700;color:var(--rk-api);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.rk-lagi:hover{gap:9px}
+.rk-lagi svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.6;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.rk-lagi.rk-naik svg{transform:rotate(180deg)}
+
+/* ══════════════════════════════════════════════════════════════════════
+   LAMAN REPORTS
+   ══════════════════════════════════════════════════════════════════════
+   Kartunya masih kotak abu bergaris tepi dengan sudut tajam. Disamakan
+   dengan panel lain: kaca hangat, sudut membulat, tanpa garis tepi.
+   ══════════════════════════════════════════════════════════════════════ */
+/* lebar & sudut lembar diatur bersama di aturan .lembar di atas */
+
+/* kartu grafik */
+body.rk #reports-view > div > div,
+body.rk #reports-view > div{
+  border-color:transparent !important;
+}
+body.rk #reports-view [class*="bg-white"],
+body.rk #reports-view [class*="bg-card-light"]{
+  background:var(--rk-muka) !important;
+  border:0 !important;border-radius:16px !important;
+  box-shadow:var(--rk-naik) !important;
+}
+body.rk #reports-view [class*="rounded-lg"]{border-radius:16px !important}
+body.rk #reports-view [class*="p-6"]{padding:20px !important}
+
+/* judul kartu */
+body.rk #reports-view h4{
+  font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif !important;
+  font-size:15px !important;font-weight:700 !important;letter-spacing:-.02em !important;
+  color:var(--rk-tinta) !important;margin-bottom:16px !important;
+}
+body.rk #reports-view h4 .material-symbols-outlined{
+  color:var(--rk-api) !important;font-size:19px !important;
+}
+body.rk #reports-view [class*="text-gray-400"],
+body.rk #reports-view [class*="text-gray-500"]{color:var(--rk-tipis) !important}
+body.rk #reports-view [class*="text-gray-600"],
+body.rk #reports-view [class*="text-gray-700"],
+body.rk #reports-view [class*="dark:text-gray-200"]{color:var(--rk-sedang) !important}
+
+/* keterangan kecil di kanan judul */
+body.rk #reports-view [class*="text-xs"]{color:var(--rk-tipis) !important}
+
+/* tabel bila ada */
+body.rk #reports-view table th{
+  color:var(--rk-tipis) !important;font-size:10px !important;letter-spacing:.06em}
+body.rk #reports-view table td{color:var(--rk-tinta) !important}
+body.rk #reports-view [class*="divide-"] > * + *{border-color:var(--rk-sekat) !important}
+/* Batang gulir tidak digambar ulang - berkas lama sudah meniadakannya
+   untuk seluruh aplikasi, dan aturan ini dulu justru membatalkannya. */
+body.rk ::-webkit-scrollbar,
+body.rk ::-webkit-scrollbar-thumb,
+body.rk ::-webkit-scrollbar-track,
+body.rk ::-webkit-scrollbar-corner,
+body.rk ::-webkit-scrollbar-button{
+  width:0 !important;height:0 !important;display:none !important;background:transparent !important;
+}
+@media (prefers-reduced-motion:reduce){body.rk *{transition:none !important}}
+
+/* ══ elemen lama yang digantikan panel bergaya rancangan ══ */
+body.rk .rk-sembunyi{display:none !important}
+
+/* ══ PANEL SARINGAN ══ */
+#rk-filter{
+  position:absolute;z-index:45;left:14px;top:70px;width:272px;
+  bottom:74px;display:flex;flex-direction:column;
+  border-radius:15px;overflow:hidden;
+}
+#rk-filter .rk-gulir{overflow-y:auto;padding:6px 12px 12px;scrollbar-width:none}
+.rk-tajuk{
+  font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--rk-tipis);padding:14px 2px 7px;position:sticky;top:0;z-index:1;
+  background:linear-gradient(var(--rk-kaca2) 72%,transparent);
+}
+.rk-tajuk:first-child{padding-top:8px}
+.rk-opsi{display:flex;flex-direction:column}
+.rk-opsi button{
+  border:0;background:none;cursor:pointer;font:inherit;font-size:12.5px;text-align:left;
+  padding:7px 9px;margin:0 -9px;border-radius:9px;color:var(--rk-sedang);
+  display:flex;align-items:center;gap:9px;transition:background .15s,color .15s;width:calc(100% + 18px);
+}
+.rk-opsi button:hover{background:var(--rk-sekat);color:var(--rk-tinta)}
+.rk-opsi button[aria-pressed="true"]{color:var(--rk-tinta);font-weight:700}
+.rk-opsi button[aria-pressed="true"] .rk-p{background:var(--rk-api)}
+.rk-opsi .rk-p{width:6px;height:6px;border-radius:50%;background:var(--rk-sekat);flex:0 0 auto}
+.rk-opsi .rk-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-opsi em{font-style:normal;font-family:"DM Mono",monospace;font-size:11px;color:var(--rk-tipis);flex:0 0 auto}
+
+/* dua lencana cakupan dipindah ke dalam panel saringan */
+#rk-cakupan{display:flex;flex-direction:column;gap:2px;margin:2px -9px 0}
+body.rk #rk-cakupan > div{
+  display:flex !important;flex-direction:row !important;align-items:center;gap:9px;
+  padding:7px 9px !important;border:0 !important;border-radius:9px !important;
+  background:none !important;box-shadow:none !important;height:auto !important;
+  transform:none !important;cursor:pointer;transition:background .15s;
+}
+body.rk #rk-cakupan > div:hover{background:var(--rk-sekat) !important}
+body.rk #rk-cakupan > div.ring-2{background:var(--rk-api-t) !important}
+body.rk #rk-cakupan > div > div:first-child{margin:0 !important;min-height:0 !important;gap:9px !important;flex:1;min-width:0}
+body.rk #rk-cakupan > div > div:first-child > div:first-child{
+  width:auto !important;height:auto !important;background:none !important;border-radius:0 !important}
+body.rk #rk-cakupan p[class*="uppercase"]{
+  font-size:12.5px !important;letter-spacing:0 !important;text-transform:none !important;
+  font-weight:500 !important;color:var(--rk-sedang) !important;white-space:nowrap}
+body.rk #rk-cakupan p[id^="stat-"]{
+  font-size:11px !important;font-family:"DM Mono",monospace !important;font-weight:400 !important;
+  color:var(--rk-tipis) !important;margin-left:auto}
+
+/* ══ DAFTAR KERJA ══ */
+#rk-kerja{
+  position:absolute;z-index:35;right:14px;top:70px;bottom:74px;width:340px;
+  display:flex;flex-direction:column;border-radius:15px;overflow:hidden;
+}
+#rk-kerja .rk-kep{display:flex;align-items:baseline;gap:10px;padding:15px 16px 12px;
+  border-bottom:1px solid var(--rk-sekat)}
+#rk-kerja .rk-kep h2{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+#rk-kerja .rk-kep s{text-decoration:none;margin-left:auto;font-family:"DM Mono",monospace;
+  font-size:12.5px;color:var(--rk-api);font-weight:500}
+#rk-kerja .rk-gulir{overflow-y:auto;flex:1;scrollbar-width:none}
+#rk-kerja .rk-kaki{padding:11px 16px;border-top:1px solid var(--rk-sekat)}
+#rk-kerja ul{list-style:none;margin:0;padding:0}
+#rk-kerja li{display:flex;gap:12px;padding:13px 16px;cursor:pointer;
+  border-bottom:1px solid var(--rk-sekat);transition:background .15s}
+#rk-kerja li:last-child{border-bottom:0}
+#rk-kerja li:hover{background:var(--rk-sekat)}
+.rk-jam{width:34px;flex:0 0 auto;text-align:right}
+.rk-jam b{display:block;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
+  font-size:19px;font-weight:800;line-height:1;color:var(--rk-tinta)}
+.rk-jam b.u{color:var(--rk-api)}
+.rk-jam s{display:block;text-decoration:none;font-size:9.5px;color:var(--rk-tipis);margin-top:1px}
+.rk-det{min-width:0;flex:1}
+.rk-det .rk-a{font-weight:700;font-size:13px;color:var(--rk-tinta);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-det .rk-b{font-size:11.5px;color:var(--rk-tipis);margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-det .rk-c{margin-top:7px;display:flex;gap:12px;flex-wrap:wrap}
+.rk-cip{font-size:10.5px;font-weight:700;color:var(--rk-sedang);
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.rk-cip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rk-sekat);flex:0 0 auto}
+.rk-cip.u{color:var(--rk-api)} .rk-cip.u::before{background:var(--rk-api)}
+.rk-cip.m{font-family:"DM Mono",monospace;font-weight:400;color:var(--rk-tipis)}
+.rk-cip.m::before{display:none}
+.rk-taut{background:none;border:0;color:var(--rk-api);font:inherit;font-size:12.5px;font-weight:700;
+  cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:7px}
+.rk-taut:hover{gap:11px}
+.rk-taut svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+
+/* ══ SAKELAR TEMA ══ */
+#rk-tema{display:flex;align-items:center;gap:2px;border-radius:13px;padding:4px;
+  height:42px;flex:0 0 auto}
+#rk-tema button{border:0;background:none;cursor:pointer;width:32px;height:32px;border-radius:9px;
+  color:var(--rk-tipis);display:grid;place-items:center;transition:all .16s}
+#rk-tema button:hover{color:var(--rk-tinta)}
+#rk-tema button[aria-pressed="true"]{background:var(--rk-sekat);color:var(--rk-api)}
+#rk-tema svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* ══ PITA CUACA ══ */
+#rk-cuaca{display:flex;align-items:center;gap:13px;border-radius:13px;padding:11px 16px;
+  flex:0 0 auto;cursor:pointer;white-space:nowrap}
+@media (max-width:1080px){#rk-cuaca .rk-mono:last-of-type,#rk-cuaca .rk-g:last-of-type{display:none}}
+@media (max-width:860px){#rk-bawah{display:none}}
+#rk-cuaca .rk-suhu{display:flex;align-items:baseline;gap:7px;font-size:11.5px;color:var(--rk-sedang)}
+#rk-cuaca .rk-suhu b{font-size:13.5px;font-weight:700;color:var(--rk-tinta)}
+#rk-cuaca .rk-mono{font-family:"DM Mono",monospace;font-size:11.5px;color:var(--rk-tipis)}
+#rk-cuaca .rk-g{width:1px;height:18px;background:var(--rk-sekat);display:block;flex:0 0 auto}
+
+/* pita atas hanya memuat tiga tahap; dua lencana cakupan sudah pindah */
+body.rk #summary-box > div#tile-dibantu,
+body.rk #summary-box > div#tile-tidak-dibantu{display:none !important}
+
+body.rk .rk-lembar #rk-filter,body.rk .rk-lembar #rk-kerja{display:none !important}
+@media (max-width:1180px){#rk-kerja{width:308px}}
+@media (max-width:880px){
+  #rk-filter{transform:translateX(calc(-100% - 90px));transition:transform .3s}
+  #rk-filter.rk-buka{transform:none}
+  #rk-kerja{left:14px;right:14px;width:auto;top:auto;bottom:14px;height:38%}
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   NOTIFIKASI & DIALOG
+   ══════════════════════════════════════════════════════════════════════
+   Tiga keluarga pemberitahuan masih memakai palet bawaannya sendiri -
+   ungu, hijau terang, biru, abu netral - yang tidak ada di Ruang Kendali:
+
+     #notification        pita pesan singkat
+     #custom-popup-*      dialog peringatan & konfirmasi
+     .stm-scope .modal-*  dialog modul Logistik
+
+   Semuanya disetel ulang ke token --rk-*. Yang sengaja TIDAK disentuh:
+   display, transform, dan opacity - ketiganya dipakai kode lama sebagai
+   kanal animasi buka/tutup, jadi kalau ditimpa animasinya mati.
+
+   !important wajib di sini: varian gelap Tailwind berbobot dua kelas,
+   lebih berat dari pemilih saya yang cuma satu kelas satu id.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Pita pesan singkat ───────────────────────────────────────────────
+   Dulu selalu hijau, padahal fungsi yang sama juga dipakai untuk pesan
+   gagal. Dibuat netral berkaca dengan garis jingga di tepi kiri - jujur
+   untuk kedua hal, dan senada dengan pita atas & bawah. */
+body.rk #notification{
+  padding:12px 18px !important;border-radius:14px !important;
+  background:var(--rk-kaca2) !important;color:var(--rk-tinta) !important;
+  backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);
+  border:1px solid var(--rk-sekat) !important;
+  border-left:3px solid var(--rk-api) !important;
+  box-shadow:var(--rk-naikK) !important;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.45;
+  max-width:min(460px,calc(100vw - 40px));text-align:left;
+}
+
+/* ── Dialog peringatan & konfirmasi ───────────────────────────────── */
+body.rk #custom-popup-overlay{
+  background:color-mix(in srgb,var(--rk-dasar) 62%,transparent) !important;
+  backdrop-filter:blur(9px) saturate(1.2);-webkit-backdrop-filter:blur(9px) saturate(1.2);
+}
+/* Kotaknya tidak diberi backdrop-filter: --rk-kaca2 sudah 96% pekat jadi
+   nyaris tidak ada bedanya, sementara backdrop-filter akan menjadikannya
+   patokan baru bagi position:fixed di dalamnya. */
+body.rk #custom-popup-box{
+  background:var(--rk-kaca2) !important;
+  border:1px solid var(--rk-sekat) !important;
+  border-radius:20px !important;
+  box-shadow:var(--rk-naikK) !important;
+  max-width:396px !important;padding:22px 22px 18px !important;
+}
+body.rk #custom-popup-title{
+  font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif !important;
+  color:var(--rk-tinta) !important;
+  font-size:16px !important;font-weight:700 !important;
+  letter-spacing:-.015em;margin-bottom:3px !important;
+}
+body.rk #custom-popup-message{
+  color:var(--rk-sedang) !important;font-size:13px !important;line-height:1.55 !important;
+}
+
+/* Lencana ikon: bentuknya disamakan dengan ubin lain (persegi membulat),
+   warnanya tetap membedakan jenis pesan - hanya pindah ke palet rk.
+   Kelas .text-*-600 itu yang dipasang kode lama, dipakai sebagai kaitnya. */
+body.rk #custom-popup-icon{
+  width:38px !important;height:38px !important;border-radius:12px !important;
+  background:color-mix(in srgb,var(--rk-api) 14%,var(--rk-muka)) !important;
+  color:var(--rk-api) !important;
+  border:1px solid var(--rk-sekat) !important;
+}
+body.rk #custom-popup-icon .material-symbols-outlined{font-size:20px !important}
+/* Info & konfirmasi memang bersuara utama - jingga. Ditulis eksplisit,
+   bukan dibiarkan jatuh ke nilai bawaan di atas, supaya niatnya terbaca
+   dan uji bisa memeriksa kelimanya dengan takaran yang sama. */
+body.rk #custom-popup-icon.text-blue-600,
+body.rk #custom-popup-icon.text-purple-600{
+  background:color-mix(in srgb,var(--rk-api) 14%,var(--rk-muka)) !important;
+  color:var(--rk-api) !important;
+}
+body.rk #custom-popup-icon.text-green-600{
+  background:color-mix(in srgb,var(--rk-laut) 14%,var(--rk-muka)) !important;
+  color:var(--rk-laut) !important;
+}
+body.rk #custom-popup-icon.text-yellow-600{
+  background:color-mix(in srgb,var(--rk-emas) 14%,var(--rk-muka)) !important;
+  color:var(--rk-emas) !important;
+}
+body.rk #custom-popup-icon.text-red-600{
+  background:color-mix(in srgb,var(--rk-merah) 14%,var(--rk-muka)) !important;
+  color:var(--rk-merah) !important;
+}
+
+body.rk #custom-popup-buttons{gap:8px !important;margin-top:18px !important}
+body.rk #custom-popup-buttons button{
+  height:38px;padding:0 16px !important;border-radius:11px !important;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif !important;
+  font-size:13px !important;font-weight:700 !important;
+  transition:background .15s,border-color .15s,color .15s,filter .15s;
+}
+/* Tombol Batal - dikenali dari kelas garis tepinya */
+body.rk #custom-popup-buttons button.border-gray-300{
+  background:transparent !important;color:var(--rk-sedang) !important;
+  border:1px solid var(--rk-sekat) !important;
+}
+body.rk #custom-popup-buttons button.border-gray-300:hover{
+  background:var(--rk-muka) !important;color:var(--rk-tinta) !important;
+}
+/* Tombol utama - warnanya ikut jenis dialognya */
+body.rk #custom-popup-buttons button.bg-blue-500,
+body.rk #custom-popup-buttons button.bg-purple-500{
+  background:var(--rk-api) !important;color:#fff !important;border:0 !important;
+  box-shadow:0 6px 18px -8px var(--rk-api) !important;
+}
+body.rk #custom-popup-buttons button.bg-green-500{
+  background:var(--rk-laut) !important;color:#fff !important;border:0 !important;
+  box-shadow:0 6px 18px -8px var(--rk-laut) !important;
+}
+body.rk #custom-popup-buttons button.bg-yellow-500{
+  background:var(--rk-emas) !important;color:#fff !important;border:0 !important;
+  box-shadow:0 6px 18px -8px var(--rk-emas) !important;
+}
+body.rk #custom-popup-buttons button.bg-red-500{
+  background:var(--rk-merah) !important;color:#fff !important;border:0 !important;
+  box-shadow:0 6px 18px -8px var(--rk-merah) !important;
+}
+body.rk #custom-popup-buttons button:not(.border-gray-300):hover{filter:brightness(1.08)}
+
+/* ── Dialog modul Logistik ────────────────────────────────────────────
+   Alasan yang sama: kotaknya tidak diberi backdrop-filter, cukup
+   latarnya saja - tirainya sudah mengaburkan apa yang di belakang. */
+body.rk .stm-scope .modal-ov{
+  background:color-mix(in srgb,var(--rk-dasar) 62%,transparent) !important;
+  backdrop-filter:blur(9px) saturate(1.2);-webkit-backdrop-filter:blur(9px) saturate(1.2);
+}
+body.rk .stm-scope .modal-box{
+  background:var(--rk-kaca2) !important;color:var(--rk-tinta) !important;
+  border:1px solid var(--rk-sekat) !important;
+  border-radius:20px !important;
+  box-shadow:var(--rk-naikK) !important;
+}
+body.rk .stm-scope .modal-title{
+  font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif !important;
+  color:var(--rk-tinta) !important;
+  font-weight:700 !important;letter-spacing:-.015em;
+}
+body.rk .stm-scope .modal-sub{color:var(--rk-sedang) !important}
+body.rk .stm-scope .modal-box .form-label{color:var(--rk-sedang) !important}
+body.rk .stm-scope .modal-box .form-input{
+  background:var(--rk-muka) !important;color:var(--rk-tinta) !important;
+  border:1px solid var(--rk-sekat) !important;border-radius:11px !important;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif !important;
+}
+body.rk .stm-scope .modal-box .form-input:focus{
+  border-color:var(--rk-api) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--rk-api) 22%,transparent) !important;
+}
+body.rk .stm-scope .modal-box .item-row{
+  background:var(--rk-muka) !important;border:1px solid var(--rk-sekat) !important;
+  border-radius:11px !important;
+}
+body.rk .stm-scope .modal-box .btn{
+  border-radius:11px !important;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif !important;font-weight:700 !important;
+}
+body.rk .stm-scope .modal-box .btn-primary{
+  background:var(--rk-api) !important;color:#fff !important;
+  box-shadow:0 6px 18px -8px var(--rk-api) !important;
+}
+body.rk .stm-scope .modal-box .btn-primary:hover{filter:brightness(1.08)}
+body.rk .stm-scope .modal-box .btn-outline{
+  background:transparent !important;color:var(--rk-sedang) !important;
+  border:1px solid var(--rk-sekat) !important;
+}
+body.rk .stm-scope .modal-box .btn-outline:hover{
+  background:var(--rk-muka) !important;color:var(--rk-tinta) !important;
+}
+
+/* ── Jaring pengaman batang gulir ─────────────────────────────────────
+   Aturan paling belakang di blok ini. Kalau suatu saat ada aturan baru
+   yang lupa dan menyebut scrollbar-width, yang ini tetap menang. */
+html,body,body.rk *{scrollbar-width:none !important;-ms-overflow-style:none !important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,body.rk *::-webkit-scrollbar{
+  width:0 !important;height:0 !important;display:none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SPLASH & LOGIN
+   ══════════════════════════════════════════════════════════════════════
+   Tidak dipagari body.rk seperti aturan lain di blok ini. Alasannya:
+   kelas .rk baru dipasang saat load, sedangkan kedua layar ini justru
+   tampil SEBELUM itu - splash selama memuat, login tepat sesudahnya.
+   #loader dan #auth-modal sudah unik, jadi pemagaran id sudah cukup.
+
+   !important dipakai di tempat yang bertabrakan dengan kelas Tailwind
+   pada markup lama; sisanya tidak perlu.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Latar bersama: garis kontur seperti peta topografi ─────────────── */
+#loader,#auth-modal{
+  background:var(--rk-dasar) !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+}
+.rk-latar{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.rk-latar svg{position:absolute;inset:0;width:100%;height:100%}
+.rk-latar .rk-sinar{position:absolute;left:50%;top:44%;width:760px;height:760px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,color-mix(in srgb,var(--rk-api) 16%,transparent) 0%,transparent 62%)}
+.rk-latar .rk-sinar2{position:absolute;left:14%;bottom:-14%;width:520px;height:520px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--rk-laut) 13%,transparent) 0%,transparent 64%)}
+
+/* ── Splash ─────────────────────────────────────────────────────────── */
+#rk-splash{position:relative;z-index:2;display:flex;flex-direction:column;
+  align-items:center;text-align:center;padding:24px}
+
+#rk-splash .rk-cincin{position:relative;width:132px;height:132px;display:grid;place-items:center;
+  margin-bottom:30px}
+#rk-splash .rk-cincin::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg,
+    color-mix(in srgb,var(--rk-api) 85%,transparent) 60deg,transparent 130deg);
+  animation:rkPutar 2.6s linear infinite;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px))}
+#rk-splash .rk-cincin::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1px solid var(--rk-sekat)}
+@keyframes rkPutar{to{transform:rotate(360deg)}}
+
+#rk-splash .rk-lencana{position:relative;width:104px;height:104px;border-radius:28px;
+  display:grid;place-items:center;background:var(--rk-kaca2);border:1px solid var(--rk-sekat);
+  box-shadow:var(--rk-naikK);z-index:1}
+#rk-splash .rk-lencana img{width:64px;height:64px;object-fit:contain}
+
+#rk-splash h1{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
+  font-size:clamp(38px,7vw,60px);font-weight:800;letter-spacing:-.045em;line-height:.95;
+  margin:0;color:var(--rk-tinta)}
+#rk-splash h1 span{color:var(--rk-api)}
+#rk-splash .rk-instansi{margin:16px 0 0;font-family:"DM Mono",monospace;font-size:11.5px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--rk-tipis);
+  display:flex;align-items:center;justify-content:center;gap:11px;flex-wrap:wrap}
+#rk-splash .rk-instansi i{width:4px;height:4px;border-radius:50%;background:var(--rk-api);
+  font-style:normal;flex:0 0 auto}
+
+#rk-splash .rk-jalur{margin-top:42px;width:min(320px,72vw);height:3px;border-radius:99px;
+  background:var(--rk-sekat);overflow:hidden;position:relative}
+#rk-splash .rk-jalur b{position:absolute;inset:0 auto 0 0;width:38%;border-radius:99px;
+  background:linear-gradient(90deg,transparent,var(--rk-api),
+    color-mix(in srgb,var(--rk-emas) 80%,transparent));
+  animation:rkGeser 1.45s cubic-bezier(.6,0,.35,1) infinite}
+@keyframes rkGeser{0%{left:-40%}100%{left:102%}}
+#rk-splash .rk-tahap{margin-top:14px;font-family:"DM Mono",monospace;font-size:11px;
+  color:var(--rk-tipis);letter-spacing:.04em;min-height:14px}
+
+#rk-splash .rk-naik{opacity:0;transform:translateY(14px);
+  animation:rkNaik .7s cubic-bezier(.2,.8,.25,1) forwards}
+@keyframes rkNaik{to{opacity:1;transform:none}}
+
+/* ── Login ──────────────────────────────────────────────────────────── */
+#rk-masuk{position:relative;z-index:2;width:min(392px,100%);border-radius:24px;
+  padding:28px 28px 24px;background:var(--rk-kaca2);border:1px solid var(--rk-sekat);
+  box-shadow:var(--rk-naikK);color:var(--rk-tinta)}
+
+#rk-masuk .rk-kep{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+#rk-masuk .rk-kep .rk-ubin{width:52px;height:52px;border-radius:16px;display:grid;
+  place-items:center;flex:0 0 auto;background:var(--rk-muka);border:1px solid var(--rk-sekat)}
+#rk-masuk .rk-kep .rk-ubin img{width:36px;height:36px;object-fit:contain}
+#rk-masuk .rk-kep h2{margin:0;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
+  font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--rk-tinta)}
+#rk-masuk .rk-kep p{margin:5px 0 0;font-family:"DM Mono",monospace;font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--rk-tipis)}
+
+#rk-masuk .rk-lab{display:block;font-size:11px;font-weight:700;color:var(--rk-sedang);
+  margin-bottom:7px}
+#rk-masuk .rk-isian{position:relative;display:flex;align-items:center}
+#rk-masuk .rk-isian .rk-gembok{position:absolute;left:14px;color:var(--rk-tipis);
+  font-size:19px;pointer-events:none}
+
+#rk-masuk #login-password{
+  width:100% !important;height:50px !important;
+  padding:0 52px 0 42px !important;margin:0 !important;
+  border-radius:14px !important;
+  background:var(--rk-muka) !important;border:1px solid var(--rk-sekat) !important;
+  color:var(--rk-tinta) !important;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif !important;
+  font-size:14px !important;font-weight:600 !important;
+  letter-spacing:.16em !important;text-align:left !important;outline:none !important;
+  transition:border-color .16s,box-shadow .16s;
+}
+#rk-masuk #login-password::placeholder{letter-spacing:normal;font-weight:500;color:var(--rk-tipis)}
+#rk-masuk #login-password:focus{
+  border-color:var(--rk-api) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--rk-api) 20%,transparent) !important;
+}
+#rk-masuk .rk-kirim{position:absolute;right:7px;width:38px;height:38px;border-radius:11px;
+  border:0;background:var(--rk-api);color:#fff;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 6px 16px -8px var(--rk-api);transition:filter .16s}
+#rk-masuk .rk-kirim:hover{filter:brightness(1.08)}
+#rk-masuk .rk-kirim .material-symbols-outlined{font-size:20px}
+
+#rk-masuk #btn-biometric-login{
+  width:100% !important;height:46px !important;margin-top:10px !important;
+  padding:0 !important;border-radius:14px !important;
+  background:transparent !important;border:1px solid var(--rk-sekat) !important;
+  color:var(--rk-tinta) !important;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif !important;
+  font-size:13px !important;font-weight:700 !important;
+  display:flex !important;align-items:center;justify-content:center;gap:8px;
+  transform:none !important;transition:background .16s,border-color .16s,color .16s;
+}
+#rk-masuk #btn-biometric-login.hidden{display:none !important}
+#rk-masuk #btn-biometric-login:hover{
+  background:var(--rk-muka) !important;border-color:var(--rk-api) !important;
+  color:var(--rk-api) !important;
+}
+#rk-masuk #btn-biometric-login .material-symbols-outlined{font-size:21px !important}
+
+#rk-masuk #login-error{
+  margin:10px 0 0 !important;font-size:11.5px !important;font-weight:700 !important;
+  color:var(--rk-merah) !important;animation:none !important;
+  display:flex;align-items:center;gap:6px;
+}
+#rk-masuk #login-error.hidden{display:none !important}
+#rk-masuk #login-error::before{
+  content:"error";font-family:"Material Symbols Outlined";font-size:16px;font-weight:400;
+  letter-spacing:normal;text-transform:none;flex:0 0 auto;
+}
+
+#rk-masuk .rk-pisah{display:flex;align-items:center;gap:12px;margin:22px 0 16px}
+#rk-masuk .rk-pisah span{height:1px;flex:1;background:var(--rk-sekat)}
+#rk-masuk .rk-pisah b{font-family:"DM Mono",monospace;font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--rk-tipis);font-weight:400}
+
+#rk-masuk .rk-tamu{
+  width:100% !important;height:46px !important;padding:0 !important;
+  border-radius:14px !important;cursor:pointer;background:transparent !important;
+  border:1px dashed var(--rk-sekat) !important;color:var(--rk-sedang) !important;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif !important;
+  font-size:13px !important;font-weight:700 !important;
+  display:flex !important;align-items:center;justify-content:center;gap:8px;
+  transform:none !important;transition:background .16s,color .16s,border-style .16s;
+}
+#rk-masuk .rk-tamu:hover{
+  background:var(--rk-muka) !important;color:var(--rk-tinta) !important;
+  border-style:solid !important;
+}
+#rk-masuk .rk-tamu .material-symbols-outlined{font-size:19px !important}
+#rk-masuk .rk-kaki{margin:18px 0 0;text-align:center;font-family:"DM Mono",monospace;
+  font-size:10px;letter-spacing:.1em;color:var(--rk-tipis);text-transform:uppercase}
+
+@media (max-width:420px){
+  #rk-masuk{padding:22px 20px 20px}
+  #rk-splash .rk-cincin{width:112px;height:112px;margin-bottom:24px}
+  #rk-splash .rk-lencana{width:88px;height:88px;border-radius:24px}
+  #rk-splash .rk-lencana img{width:54px;height:54px}
+}
+
+/* ── Penanda peta berlambang ──────────────────────────────────────────
+   Warnanya dipasang sebaris oleh penyusunnya (satu warna per status),
+   jadi di sini hanya bentuk dan ukurannya. Tidak dipagari body.rk:
+   peta sudah ada sebelum kelas itu terpasang. */
+.rk-titik{
+  width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);
+  box-sizing:border-box;
+}
+.rk-titik svg{display:block;width:14px;height:14px;overflow:visible}
+/* Penanda baru (<24 jam) sudah punya animasinya sendiri dari kode lama;
+   yang perlu dijaga cuma dentingnya tetap bulat saat membesar. */
+.leaflet-marker-icon.marker-new .rk-titik{transform-origin:50% 50%}
+
+/* ── Tooltip kecamatan di peta ────────────────────────────────────────
+   Kotak putih bersudut tajam berikut segitiga kecil itu tampilan bawaan
+   Leaflet - selama ini kelas .tooltip-kecamatan memang dipasang di kode
+   lama tapi tidak pernah ada aturannya sama sekali.
+
+   Tidak dipagari body.rk: peta sudah hidup sebelum kelas itu terpasang.
+   !important dipakai di tempat yang menimpa gaya bawaan Leaflet, yang
+   berbobot dua kelas (.leaflet-tooltip.leaflet-tooltip-top). */
+.leaflet-tooltip.tooltip-kecamatan{
+  padding:9px 13px !important;
+  border:1px solid var(--rk-sekat) !important;
+  border-radius:12px !important;
+  background:var(--rk-kaca2) !important;
+  backdrop-filter:blur(20px) saturate(1.5);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);
+  box-shadow:var(--rk-naikK) !important;
+  color:var(--rk-tinta) !important;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif !important;
+  line-height:1.35 !important;
+  white-space:nowrap;
+}
+.leaflet-tooltip.tooltip-kecamatan b{
+  font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:-.015em;color:var(--rk-tinta);
+}
+/* opacity:.75 ditulis sebaris di kode lama - hanya bisa ditimpa dengan
+   !important. Warnanya diambil alih token supaya tetap terbaca di kedua
+   tema, bukan sekadar teks pudar. */
+.leaflet-tooltip.tooltip-kecamatan span{
+  display:block;margin-top:3px;opacity:1 !important;
+  font-family:"DM Mono",monospace;font-size:10.5px;font-weight:400;
+  letter-spacing:.03em;color:var(--rk-tipis);
+}
+/* Segitiga penunjuknya dibuang. Tooltipnya sticky - ia mengikuti kursor,
+   jadi penunjuk arah tidak menunjuk apa pun; dan segitiga bawaan Leaflet
+   itu digambar dari border, yang tidak bisa ikut tembus pandang seperti
+   badan kacanya. */
+.leaflet-tooltip.tooltip-kecamatan::before{display:none !important}
+
+/* ── Panel menyingkir saat perangkat diam ────────────────────────────
+   Hanya di layar lebar. Di bawah 880px kedua panel sudah punya perilaku
+   sendiri - #rk-filter jadi laci geser yang SUDAH memakai transform, dan
+   #rk-kerja pindah ke bawah - jadi menambah transform lagi di sana akan
+   bertabrakan dengan lacinya. */
+@media (min-width:881px){
+  #rk-filter,#rk-kerja{
+    transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .38s ease,
+               top .34s cubic-bezier(.22,.61,.36,1);
+  }
+  /* Digeser melewati tepi berikut jarak 14px-nya, plus sedikit lebih
+     supaya bayangannya ikut lenyap, bukan menyisakan garis gelap. */
+  body.rk-sepi #rk-filter{
+    transform:translateX(calc(-100% - 26px));
+    opacity:0;pointer-events:none;
+  }
+  body.rk-sepi #rk-kerja{
+    transform:translateX(calc(100% + 26px));
+    opacity:0;pointer-events:none;
+  }
+}
+/* Pengguna yang meminta gerak dikurangi tetap dapat perilakunya, tanpa
+   geseran - panelnya langsung hilang dan muncul. */
+@media (prefers-reduced-motion:reduce){
+  #rk-filter,#rk-kerja{transition:none}
+}
+
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   REPORTS & LOGISTIK: TAMPILANNYA DISENADAKAN
+   ══════════════════════════════════════════════════════════════════════
+   Kedua laman ini masih memakai palet bawaannya sendiri: Reports pakai
+   kartu putih/abu Tailwind, Logistik punya kumpulan token --stm-* sendiri
+   (biru #007BFF, kartu #1E1E1E). Di atas lembar kaca Ruang Kendali,
+   keduanya terbaca seperti tempelan dari aplikasi lain.
+
+   Yang diubah HANYA penampilannya. Tidak satu pun angka, susunan, atau
+   perilaku disentuh - semua aturan di sini soal warna, huruf, sudut, dan
+   jarak.
+
+   DUA PENDEKATAN BERBEDA, dan bedanya disengaja:
+
+   Logistik dibangun di atas kumpulan token. Jadi yang dilakukan bukan
+   menata ulang komponennya satu per satu, melainkan MEMETAKAN ULANG
+   tokennya - satu blok, dan seluruh modul ikut. Cara ini juga tahan
+   terhadap komponen baru: apa pun yang kelak ditambahkan di sana akan
+   memakai token yang sama dan langsung senada.
+
+   Reports tidak punya token; kartunya memakai kelas Tailwind langsung.
+   Jadi di sana kelas kartunya yang disasar.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── LOGISTIK: token dipetakan ulang ────────────────────────────────
+   Kekhususan: token aslinya ditulis di .stm-scope (0,1,0) dan
+   .dark .stm-scope (0,2,0). "body.rk .stm-scope" berbobot (0,2,1) -
+   menang atas keduanya tanpa perlu !important. Varian gelapnya ditulis
+   sekali lagi dengan bobot lebih tinggi supaya tetap menang di sana. */
+body.rk .stm-scope,
+html.dark body.rk .stm-scope{
+  --stm-primary:var(--rk-api);
+  --stm-primary-hover:color-mix(in srgb,var(--rk-api) 84%,#fff);
+  --stm-primary-light:color-mix(in srgb,var(--rk-api) 16%,transparent);
+  --stm-danger:var(--rk-merah);
+  --stm-danger-light:color-mix(in srgb,var(--rk-merah) 16%,transparent);
+  --stm-warning:var(--rk-emas);
+  --stm-warning-light:color-mix(in srgb,var(--rk-emas) 16%,transparent);
+  --stm-success:var(--rk-laut);
+  --stm-success-light:color-mix(in srgb,var(--rk-laut) 16%,transparent);
+  /* Kartunya duduk DI ATAS lembar kaca. Kaca bertumpuk kaca jadi keruh,
+     jadi kartunya dibuat permukaan padat yang sedikit terangkat. */
+  --stm-card:var(--rk-muka);
+  --stm-surface:transparent;
+  --stm-low:color-mix(in srgb,var(--rk-sekat) 40%,transparent);
+  --stm-container:color-mix(in srgb,var(--rk-sekat) 70%,transparent);
+  --stm-highest:var(--rk-sekat);
+  --stm-border:var(--rk-sekat);
+  --stm-text:var(--rk-tinta);
+  --stm-muted:var(--rk-sedang);
+  --stm-faint:var(--rk-tipis);
+  --stm-shadow:transparent;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+/* Huruf 'Inter' ditulis langsung di beberapa aturan lama; ditimpa di
+   tempat yang sama supaya seluruh modul memakai satu keluarga huruf. */
+body.rk .stm-scope .btn,
+body.rk .stm-scope .form-input{font-family:"Plus Jakarta Sans",system-ui,sans-serif !important}
+/* Angka dibaca sekilas - huruf mono membuatnya sejajar antar baris.
+   Nama kelasnya diperiksa dulu di markup, bukan ditebak: .card, .kpi,
+   dan .panel yang semula saya kira ada ternyata tidak pernah dipakai -
+   yang benar .sc dan .kpi-card. */
+body.rk .stm-scope .kpi-val{font-family:"DM Mono",monospace !important}
+body.rk .stm-scope .sc-title{
+  font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif !important;
+  letter-spacing:-.015em;color:var(--rk-tinta) !important;
+}
+body.rk .stm-scope .sc-sub,
+body.rk .stm-scope .kpi-label{color:var(--rk-tipis) !important}
+/* Sudutnya diselaraskan dengan ubin lain di halaman ini, dan bayangannya
+   dimatikan: lembarnya sendiri sudah berbayang, dan bayangan bertumpuk
+   membuat tiap kartu terbaca sebagai lapisan sendiri. */
+body.rk .stm-scope .sc,
+body.rk .stm-scope .kpi-card{
+  border-radius:15px !important;box-shadow:none !important;
+  border:1px solid var(--rk-sekat) !important;
+}
+body.rk .stm-scope .kpi-icon{border-radius:12px !important}
+body.rk .stm-scope .btn{border-radius:11px !important}
+/* Tabel data: garisnya tipis, kepalanya tenang, angkanya sejajar. */
+body.rk .stm-scope .dt th{
+  background:transparent !important;color:var(--rk-tipis) !important;
+  border-bottom:1px solid var(--rk-sekat) !important;
+}
+body.rk .stm-scope .dt td{border-color:var(--rk-sekat) !important}
+
+/* ── REPORTS: kartunya disasar langsung ─────────────────────────────
+   Delapan kartu di sana memakai pola kelas yang sama: bg-white +
+   dark:bg-card-dark + border + rounded-lg + shadow-sm. Dipagari
+   #reports-view supaya kelas yang sama di tempat lain tidak ikut. */
+body.rk #reports-view .bg-white{
+  background:var(--rk-muka) !important;
+  border-color:var(--rk-sekat) !important;
+  border-radius:15px !important;
+  box-shadow:none !important;
+  color:var(--rk-tinta) !important;
+}
+/* Judul tiap kartu. */
+body.rk #reports-view h3,
+body.rk #reports-view h4,
+body.rk #reports-view h5{
+  font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif !important;
+  color:var(--rk-tinta) !important;letter-spacing:-.015em;
+}
+body.rk #reports-view p,
+body.rk #reports-view .text-gray-500,
+body.rk #reports-view .text-gray-400{color:var(--rk-sedang) !important}
+/* Tabel material: garisnya disamakan, angkanya pakai huruf angka. */
+body.rk #reports-view th{
+  color:var(--rk-tipis) !important;
+  border-color:var(--rk-sekat) !important;
+  background:transparent !important;
+  font-size:10px !important;letter-spacing:.06em;
+}
+body.rk #reports-view td{border-color:var(--rk-sekat) !important}
+body.rk #reports-view #material-table-body .text-primary{
+  color:var(--rk-api) !important;
+  font-family:"DM Mono",monospace !important;font-weight:500 !important;
+}
+/* Ikon judul kartu - jingga, sama dengan aksen halaman ini. */
+body.rk #reports-view .material-symbols-outlined.text-primary{color:var(--rk-api) !important}
+
+/* ══════════════════════════════════════════════════════════════════════
+   PITA PESAN: NADANYA IKUT ISINYA
+   ══════════════════════════════════════════════════════════════════════
+   Sejak keberhasilan tidak lagi diumumkan, yang lewat pita ini tinggal
+   tiga macam: kegagalan, peringatan, dan kabar (laporan baru masuk,
+   sedang menyimpan, tidak ada yang diubah). Ketiganya tidak pantas
+   berwarna sama - yang gagal harus terbaca sebagai gagal dari sudut mata.
+
+   Lambangnya dipasang lewat ::before, BUKAN sebagai elemen di dalamnya:
+   kode lama menulis isinya dengan innerText, yang akan menghapus apa pun
+   yang ditaruh di sana. Yang digambar browser sendiri tidak bisa
+   dihapus begitu.
+   ══════════════════════════════════════════════════════════════════════ */
+body.rk #notification::before{
+  content:"";display:inline-block;width:15px;height:15px;
+  margin-right:10px;vertical-align:-3px;background:var(--rk-api);
+  -webkit-mask:var(--pita-lambang) center/contain no-repeat;
+  mask:var(--pita-lambang) center/contain no-repeat;
+  --pita-lambang:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/></svg>');
+}
+/* Gagal & peringatan: merah, dan lambangnya berganti jadi segitiga. */
+body.rk #notification.rk-pita-gagal{border-left-color:var(--rk-merah) !important}
+body.rk #notification.rk-pita-gagal::before{
+  background:var(--rk-merah);
+  --pita-lambang:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 16.5v.01"/><path d="M10.3 4.4 2.4 17.9a1.9 1.9 0 0 0 1.6 2.9h16a1.9 1.9 0 0 0 1.6-2.9L13.7 4.4a1.9 1.9 0 0 0-3.4 0z"/></svg>');
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   BILAH "DATA TIDAK SAMPAI"
+   ══════════════════════════════════════════════════════════════════════
+   Duduk di atas bilah bawah, di tengah. Sengaja tidak menutupi peta dan
+   tidak menghalangi apa pun - ia keterangan, bukan tuntutan jawaban.
+   Warnanya merah tipis: cukup untuk membedakannya dari angka nol yang
+   sah di sekitarnya, tanpa berteriak.
+   ══════════════════════════════════════════════════════════════════════ */
+body.rk #rk-putus-data{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(8px);
+  bottom:76px;z-index:60;max-width:min(560px,calc(100vw - 28px));
+  display:none;gap:12px;align-items:flex-start;
+  padding:12px 14px;border-radius:15px;
+  background:var(--rk-muka);border:1px solid color-mix(in srgb,var(--rk-merah) 45%,var(--rk-sekat));
+  box-shadow:var(--rk-naik);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--rk-tinta);
+  opacity:0;transition:opacity .28s ease,transform .28s ease;
+}
+body.rk #rk-putus-data.tampil{display:flex;opacity:1;transform:translateX(-50%) translateY(0)}
+body.rk #rk-putus-data .lambang{
+  flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--rk-merah) 16%,transparent);color:var(--rk-merah);
+}
+body.rk #rk-putus-data .lambang svg{width:15px;height:15px}
+body.rk #rk-putus-data .isi{min-width:0}
+body.rk #rk-putus-data b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+body.rk #rk-putus-data span.sebab{
+  display:block;margin-top:3px;font-family:"DM Mono",monospace;font-size:11px;
+  color:var(--rk-sedang);word-break:break-word;
+}
+body.rk #rk-putus-data button{
+  flex:none;align-self:center;border:1px solid var(--rk-sekat);background:transparent;
+  color:var(--rk-tinta);border-radius:10px;padding:6px 11px;font-size:11.5px;font-weight:600;
+  font-family:inherit;cursor:pointer;transition:background .18s ease,border-color .18s ease;
+}
+body.rk #rk-putus-data button:hover{background:var(--rk-kaca2);border-color:var(--rk-api)}
+@media (max-width:767px){ body.rk #rk-putus-data{bottom:132px} }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   BERPINDAH LAMAN: PETA TETAP DI TEMPAT, LEMBAR YANG MELUNCUR
+   ══════════════════════════════════════════════════════════════════════
+   Dulu peta (#dashboard-view) ikut dipudarkan dan digeser setiap kali
+   pindah laman, lalu dimunculkan paksa begitu lembar terbuka - itu yang
+   terlihat sebagai "peta menghitam lalu muncul lagi".
+
+   Sekarang peta tidak pernah dipudarkan. Urutannya:
+     1. begitu tombol ditekan: peta meredup, panel saringan & daftar kerja
+        menyingkir ke sisinya (kelas .rk-fokus, dipasang modul TRANSISI
+        LEMBAR di ekor berkas - bukan menunggu lembarnya tampil);
+     2. lembar meluncur masuk dari arah tombolnya: Reports, Logistik, dan
+        Cuaca dari rel ikon di kiri; Laporan Baru dari tombolnya di kanan;
+     3. menutup: lembar mundur ke arah datangnya (lebih cepat dari masuk,
+        karena kode lama menyembunyikannya setelah 300 ms), peta kembali
+        terang dan panel pulang bersamaan.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* peta tidak pernah dipudarkan, digeser, atau disembunyikan */
+body.rk #dashboard-view,
+body.rk #dashboard-view.hidden,
+body.rk #dashboard-view.opacity-0{
+  display:block !important;opacity:1 !important;transform:none !important;visibility:visible !important;
+}
+body.rk #dashboard-grid.hidden{display:block !important}
+
+/* ── lembar ── */
+body.rk #reports-view,body.rk #logistik-view,body.rk #form-view,body.rk #weather-focus-view,body.rk #rks{
+  --geser:-44px;transform-origin:left center;will-change:transform,opacity;
+}
+body.rk #form-view{--geser:44px;transform-origin:right top}
+
+/* masuk: panjang dan melambat di ujung */
+body.rk #reports-view.opacity-100,body.rk #logistik-view.opacity-100,
+body.rk #form-view.opacity-100,body.rk #weather-focus-view.opacity-100,body.rk #rks.opacity-100{
+  opacity:1 !important;transform:none !important;
+  transition:opacity .32s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.16,1,.3,1) !important;
+}
+/* keluar: singkat dan tegas, harus selesai sebelum 300 ms milik kode lama */
+body.rk #reports-view.opacity-0,body.rk #logistik-view.opacity-0,
+body.rk #form-view.opacity-0,body.rk #weather-focus-view.opacity-0,body.rk #rks.opacity-0{
+  opacity:0 !important;transform:translateX(var(--geser)) scale(.99) !important;pointer-events:none !important;
+  transition:opacity .2s ease-in,transform .26s cubic-bezier(.5,0,.75,0) !important;
+}
+@media (max-width:640px){
+  body.rk #reports-view,body.rk #logistik-view,body.rk #weather-focus-view,body.rk #rks{--geser:-24px}
+  body.rk #form-view{--geser:24px}
+}
+
+/* ── peta: redup & diam sejak tombol ditekan ── */
+body.rk main.rk-fokus #dashboard-view{pointer-events:none !important}
+body.rk #map{transition:filter .45s ease !important}
+body.rk main.rk-fokus #map{filter:brightness(var(--rk-redup-gelap,.42)) saturate(.7)}
+html:not(.dark) body.rk main.rk-fokus #map{filter:brightness(var(--rk-redup-terang,.6)) saturate(.65)}
+
+/* ── panel saringan & daftar kerja menyingkir, bukan lenyap ── */
+@media (min-width:881px){
+  body.rk main.rk-lembar #rk-filter,body.rk main.rk-lembar #rk-kerja{display:flex !important}
+  body.rk main.rk-fokus #rk-filter{transform:translateX(calc(-100% - 26px)) !important;opacity:0 !important;pointer-events:none !important}
+  body.rk main.rk-fokus #rk-kerja{transform:translateX(calc(100% + 26px)) !important;opacity:0 !important;pointer-events:none !important}
+}
+
+/* Yang meminta gerak dikurangi: hanya pudar, tanpa geser. */
+@media (prefers-reduced-motion:reduce){
+  body.rk #reports-view,body.rk #logistik-view,body.rk #form-view,body.rk #weather-focus-view{--geser:0px}
+  body.rk #map{transition:none !important}
+}

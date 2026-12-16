@@ -1,0 +1,59 @@
+
+.rlb-tombol{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border:0;border-radius:11px;cursor:pointer;
+  background:var(--rk-api);color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:12.5px;font-weight:700;white-space:nowrap;
+  box-shadow:0 6px 18px -8px var(--rk-api)}
+.rlb-tombol .material-symbols-outlined{font-size:18px}
+.rlb-tombol:hover{filter:brightness(1.07)}
+html[data-saku] .rlb-tombol{display:none}
+
+#rlb{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:color-mix(in srgb,var(--rk-dasar,#0b1215) 62%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .22s}
+#rlb[hidden]{display:none}
+#rlb.buka{opacity:1}
+.rlb-kotak{position:relative;width:100%;max-width:440px;border-radius:20px;background:var(--rk-kaca2,#fff);border:1px solid var(--rk-sekat);box-shadow:var(--rk-naikK);
+  color:var(--rk-tinta);font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding:20px;transform:translateY(14px);transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+#rlb.buka .rlb-kotak{transform:none}
+.rlb-mata{display:block;margin-bottom:6px;font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--rk-api)}
+.rlb-kotak h3{margin:0 0 16px;font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-size:23px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.rlb-label{display:block;margin:14px 0 7px;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--rk-tipis)}
+.rlb-pilih{width:100%;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--rk-sekat);background:var(--rk-muka);color:var(--rk-tinta);
+  font-family:inherit;font-size:13.5px;font-weight:600}
+.rlb-seg{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--rk-muka);border:1px solid var(--rk-sekat)}
+/* pembungkus yang tidak ikut menata: isinya tetap mengalir seperti saudara
+   kandung, tapi seluruh blok bisa disembunyikan sekaligus */
+.rlb-blok{display:contents}
+.rlb-blok[hidden]{display:none}
+.rlb-seg button{flex:1;height:34px;border:0;border-radius:9px;background:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--rk-sedang)}
+.rlb-seg button[aria-pressed="true"]{background:var(--rk-api);color:#fff}
+.rlb-ringkas{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--rk-sekat) 55%,transparent);font-size:12.5px;line-height:1.55;color:var(--rk-sedang)}
+.rlb-ringkas b{color:var(--rk-tinta)}
+.rlb-kaki{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.rlb-hantu,.rlb-utama{height:42px;padding:0 16px;border:0;border-radius:11px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700}
+.rlb-hantu{background:none;color:var(--rk-sedang)}
+.rlb-utama{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--rk-api);color:#fff}
+.rlb-utama:disabled{opacity:.5;cursor:not-allowed}
+.rlb-utama .material-symbols-outlined{font-size:18px}
+.rlb-utama:disabled.rlb-putar,.rlb-sibuk .rlb-utama:disabled{opacity:1;cursor:progress}
+.rlb-putar{animation:rlb-putar .9s linear infinite}
+@keyframes rlb-putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rlb-putar{animation:none}}
+.rlb-sibuk .rlb-pilih,.rlb-sibuk .rlb-seg,.rlb-sibuk .rkx-pilih{opacity:.55;pointer-events:none}
+@media print{#rlb-cetak{display:none}}
+
+html[data-saku] #rlb{background:var(--sk-tirai);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html[data-saku] .rlb-kotak{border:0;border-radius:28px;background:var(--sk-kartu);box-shadow:var(--sk-bayang-tinggi);color:var(--sk-tinta)}
+html[data-saku] .rlb-mata{color:var(--sk-api)}
+html[data-saku] .rlb-label{color:var(--sk-tipis)}
+html[data-saku] .rlb-pilih,html[data-saku] .rlb-kotak .rkx-pilih{height:48px;border:0;border-radius:99px;background:var(--sk-kartu2);color:var(--sk-tinta)}
+html[data-saku] .rlb-seg{border:0;border-radius:99px;background:var(--sk-kartu2)}
+html[data-saku] .rlb-seg button{border-radius:99px;color:var(--sk-sedang)}
+html[data-saku] .rlb-seg button[aria-pressed="true"]{background:var(--sk-kartu);color:var(--sk-tinta);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+html[data-saku] .rlb-ringkas{border-radius:18px;background:var(--sk-kartu2);color:var(--sk-sedang)}
+html[data-saku] .rlb-ringkas b{color:var(--sk-tinta)}
+html[data-saku] .rlb-hantu,html[data-saku] .rlb-utama{height:48px;border-radius:99px}
+html[data-saku] .rlb-hantu{background:var(--sk-kartu2);color:var(--sk-tinta)}
+html[data-saku] .rlb-utama{background:var(--sk-fab);color:var(--sk-fab-isi)}
+html[data-saku="hp"] #rlb{align-items:flex-end;padding:0}
+html[data-saku="hp"] .rlb-kotak{max-width:none;border-radius:30px 30px 0 0;padding:26px 18px calc(var(--sk-aman-b) + 18px);transform:translateY(40%)}
+html[data-saku="hp"] .rlb-kotak::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:99px;background:var(--sk-garis)}
+html[data-saku="hp"] .rlb-kaki > *{flex:1}

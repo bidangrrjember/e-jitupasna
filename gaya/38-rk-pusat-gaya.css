@@ -1,0 +1,115 @@
+
+/* ══════════════════════════════════════════════════════════════════════
+   PUSAT NOTIFIKASI
+   ══════════════════════════════════════════════════════════════════════
+   Kartu yang muncul di atas tile cuaca hanya hidup beberapa detik. Di
+   sini riwayatnya disimpan, jadi kabar yang terlewat masih bisa dicari
+   lagi. Loncengnya duduk di pita atas, di sebelah sakelar tema.
+
+   Mode saku belum dapat pintu masuknya - pita atas memang tidak ada di
+   sana, dan bilah atasnya punya rancangan sendiri.
+   ══════════════════════════════════════════════════════════════════════ */
+#rk-lonceng{
+  position:relative;width:42px;height:42px;flex:0 0 auto;border:0;border-radius:13px;
+  display:grid;place-items:center;cursor:pointer;color:var(--rk-tipis);
+  background:var(--rk-kaca);backdrop-filter:blur(22px) saturate(1.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--rk-naik);
+  transition:color .16s,background .16s;
+}
+#rk-lonceng:hover{color:var(--rk-tinta)}
+#rk-lonceng[aria-expanded="true"]{background:color-mix(in srgb,var(--rk-api) 16%,var(--rk-kaca));color:#FDBA74}
+#rk-lonceng .material-symbols-outlined{font-size:20px}
+#rk-lonceng .rkl-bulat{
+  position:absolute;top:5px;right:5px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;
+  background:var(--rk-api);color:#fff;font:700 10px/16px "Plus Jakarta Sans",sans-serif;
+  box-shadow:0 0 0 2px var(--rk-muka);
+}
+#rk-lonceng .rkl-bulat[hidden]{display:none}
+html[data-saku] #rk-lonceng{display:none}
+
+#rk-pusat{
+  position:fixed;z-index:120;top:66px;right:14px;width:390px;
+  max-height:min(560px,calc(100vh - 92px));
+  border-radius:16px;border:1px solid var(--rk-sekat);overflow:hidden;
+  background:var(--rk-kaca2);backdrop-filter:blur(24px) saturate(1.5);
+  -webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 30px 70px -28px rgba(0,0,0,.95);
+  display:flex;flex-direction:column;color:var(--rk-tinta);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  animation:rkp-masuk .22s cubic-bezier(.2,.8,.25,1);
+}
+#rk-pusat[hidden]{display:none}
+@keyframes rkp-masuk{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#rk-pusat{animation:none}}
+
+#rk-pusat .rkp-kep{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--rk-sekat)}
+#rk-pusat .rkp-kep h2{margin:0;font:700 14px "Bricolage Grotesque","Plus Jakarta Sans",sans-serif}
+#rk-pusat .rkp-taut{
+  margin-left:auto;border:0;background:none;color:var(--rk-api);cursor:pointer;
+  font:700 11.5px "Plus Jakarta Sans",sans-serif;padding:4px 2px;
+}
+#rk-pusat .rkp-taut:hover{text-decoration:underline}
+#rk-pusat .rkp-taut[disabled]{color:var(--rk-tipis);cursor:default;text-decoration:none}
+
+#rk-pusat .rkp-saring{display:flex;gap:6px;padding:11px 16px;border-bottom:1px solid var(--rk-sekat);flex-wrap:wrap}
+#rk-pusat .rkp-cip{
+  padding:5px 11px;border-radius:99px;border:1px solid var(--rk-sekat);background:var(--rk-muka);
+  font:600 11.5px "Plus Jakarta Sans",sans-serif;color:var(--rk-tipis);white-space:nowrap;cursor:pointer;
+}
+#rk-pusat .rkp-cip.on{background:var(--rk-api);border-color:var(--rk-api);color:#fff}
+#rk-pusat .rkp-cip i{font-style:normal;margin-left:5px;font-family:"DM Mono",monospace;font-size:10.5px}
+
+#rk-pusat .rkp-isi{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+#rk-pusat .rkp-hari{
+  font:500 9.5px "DM Mono",monospace;letter-spacing:.14em;color:var(--rk-tipis);
+  text-transform:uppercase;padding:14px 16px 7px;
+}
+#rk-pusat .rkp-brs{
+  display:grid;grid-template-columns:30px minmax(0,1fr) auto 7px;gap:11px;
+  padding:11px 16px;border-bottom:1px solid var(--rk-sekat);align-items:start;
+}
+#rk-pusat .rkp-brs:last-child{border-bottom:0}
+#rk-pusat .rkp-brs.belum{background:color-mix(in srgb,var(--rk-api) 7%,transparent)}
+/* hanya baris yang membawa penunjuk laporan yang terlihat bisa ditekan */
+#rk-pusat .rkp-brs.rkp-buka{cursor:pointer}
+#rk-pusat .rkp-brs.rkp-buka:hover{background:var(--rk-muka)}
+#rk-pusat .rkp-brs.rkp-buka:focus-visible{outline:2px solid var(--rk-api);outline-offset:-2px}
+#rk-pusat .rkp-lmb{width:30px;height:30px;border-radius:10px;display:grid;place-items:center}
+#rk-pusat .rkp-lmb .material-symbols-outlined{font-size:17px}
+#rk-pusat .rkp-brs b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+#rk-pusat .rkp-brs s{
+  display:block;text-decoration:none;font-size:11.5px;color:var(--rk-tipis);margin-top:3px;line-height:1.45;
+}
+#rk-pusat .rkp-brs s.mono{font-family:"DM Mono",monospace;font-size:11px;color:var(--rk-sedang);word-break:break-word}
+#rk-pusat .rkp-wkt{font-family:"DM Mono",monospace;font-size:10.5px;color:var(--rk-tipis);white-space:nowrap;padding-top:2px}
+#rk-pusat .rkp-tandai{width:7px;height:7px;border-radius:50%;background:var(--rk-api);align-self:center}
+#rk-pusat .rkp-jbaru  .rkp-lmb{background:color-mix(in srgb,var(--rk-api) 16%,transparent);color:var(--rk-api)}
+#rk-pusat .rkp-jsukses .rkp-lmb{background:color-mix(in srgb,var(--rk-laut) 16%,transparent);color:var(--rk-laut)}
+#rk-pusat .rkp-jinfo  .rkp-lmb{background:color-mix(in srgb,var(--rk-sekat) 70%,transparent);color:var(--rk-sedang)}
+#rk-pusat .rkp-jgalat .rkp-lmb{background:color-mix(in srgb,var(--rk-merah) 16%,transparent);color:var(--rk-merah)}
+
+#rk-pusat .rkp-kosong{padding:36px 20px;text-align:center;color:var(--rk-tipis);font-size:12.5px;line-height:1.6}
+#rk-pusat .rkp-kaki{
+  display:flex;align-items:center;gap:10px;padding:11px 16px;border-top:1px solid var(--rk-sekat);
+  font-size:12px;color:var(--rk-sedang);flex:0 0 auto;
+}
+#rk-pusat .rkp-kaki .material-symbols-outlined{font-size:17px;color:var(--rk-tipis)}
+#rk-pusat .rkp-sw{
+  margin-left:auto;width:36px;height:20px;border-radius:99px;background:var(--rk-api);
+  position:relative;flex:0 0 auto;border:0;cursor:pointer;transition:background .18s;
+}
+#rk-pusat .rkp-sw::after{
+  content:"";position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;
+  background:#fff;transition:left .18s;
+}
+#rk-pusat .rkp-sw.mati{background:var(--rk-sekat)}
+#rk-pusat .rkp-sw.mati::after{left:2px}
+#rk-pusat .rkp-bersih{
+  border:0;background:none;color:var(--rk-tipis);cursor:pointer;font:600 11.5px "Plus Jakarta Sans",sans-serif;
+  padding:4px 6px;border-radius:8px;
+}
+#rk-pusat .rkp-bersih:hover{background:var(--rk-sekat);color:var(--rk-tinta)}
+
+/* di layar sempit pusatnya jadi lembar bawah */
+@media (max-width:640px){
+  #rk-pusat{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:min(70vh,560px)}
+}

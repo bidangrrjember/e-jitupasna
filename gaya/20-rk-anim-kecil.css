@@ -1,0 +1,80 @@
+
+/* ── tombol Laporan Baru ── */
+body.rk #open-form-btn.rk-fab-mati{
+  max-width:0;padding-left:0;padding-right:0;margin-left:-8px;
+  opacity:0;transform:translateX(10px) scale(.86);pointer-events:none;
+}
+/* Selama animasi keluar, .hidden belum boleh menghilangkannya. Aturan ini
+   sama beratnya dengan "#open-form-btn.hidden", dan ditulis sesudahnya. */
+body.rk #open-form-btn.rk-fab-keluar{
+  display:inline-flex !important;
+  animation:rkFabKeluar .34s cubic-bezier(.4,0,.2,1) both;
+}
+body.rk #open-form-btn.rk-fab-masuk{
+  animation:rkFabMasuk .42s cubic-bezier(.22,.61,.36,1) both;
+}
+body.rk #open-form-btn.rk-fab-masuk > *{
+  animation:rkFabIsi .42s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes rkFabKeluar{
+  0%  {max-width:var(--rk-fab-lebar,170px);padding-left:17px;padding-right:17px;margin-left:0;
+       opacity:1;transform:none;filter:none}
+  45% {opacity:.55;filter:blur(1px)}
+  100%{max-width:0;padding-left:0;padding-right:0;margin-left:-8px;
+       opacity:0;transform:translateX(10px) scale(.86);filter:blur(2px)}
+}
+@keyframes rkFabMasuk{
+  0%  {max-width:0;padding-left:0;padding-right:0;margin-left:-8px;
+       opacity:0;transform:translateX(10px) scale(.86);filter:blur(2px)}
+  55% {opacity:1;filter:none}
+  78% {transform:translateX(-2px) scale(1.03)}
+  100%{max-width:var(--rk-fab-lebar,170px);padding-left:17px;padding-right:17px;margin-left:0;
+       opacity:1;transform:none;filter:none}
+}
+@keyframes rkFabIsi{
+  0%,35%{opacity:0;transform:translateX(6px)}
+  100%  {opacity:1;transform:none}
+}
+
+/* ── hasil pencarian ── */
+body.rk #search-results{transform-origin:top center}
+body.rk #search-results.rk-cari-masuk{
+  animation:rkCariMasuk .28s cubic-bezier(.22,.61,.36,1) both;
+}
+body.rk #search-results.rk-cari-masuk > *{
+  animation:rkCariBaris .34s cubic-bezier(.22,.61,.36,1) both;
+}
+body.rk #search-results.rk-cari-masuk > :nth-child(2){animation-delay:.03s}
+body.rk #search-results.rk-cari-masuk > :nth-child(3){animation-delay:.06s}
+body.rk #search-results.rk-cari-masuk > :nth-child(4){animation-delay:.09s}
+body.rk #search-results.rk-cari-masuk > :nth-child(5){animation-delay:.12s}
+body.rk #search-results.rk-cari-masuk > :nth-child(6){animation-delay:.15s}
+body.rk #search-results.rk-cari-masuk > :nth-child(n+7){animation-delay:.18s}
+body.rk #search-results.rk-cari-keluar{
+  display:block !important;pointer-events:none;
+  animation:rkCariKeluar .2s cubic-bezier(.4,0,1,1) both;
+}
+@keyframes rkCariMasuk{
+  from{opacity:0;transform:translateY(-10px) scale(.97)}
+  to  {opacity:1;transform:none}
+}
+@keyframes rkCariBaris{
+  from{opacity:0;transform:translateY(-6px)}
+  to  {opacity:1;transform:none}
+}
+@keyframes rkCariKeluar{
+  from{opacity:1;transform:none}
+  to  {opacity:0;transform:translateY(-8px) scale(.97)}
+}
+
+/* Yang meminta gerak dikurangi: langsung muncul dan hilang. */
+@media (prefers-reduced-motion:reduce){
+  body.rk #open-form-btn.rk-fab-keluar,body.rk #open-form-btn.rk-fab-masuk,
+  body.rk #open-form-btn.rk-fab-masuk > *,
+  body.rk #search-results.rk-cari-masuk,body.rk #search-results.rk-cari-masuk > *,
+  body.rk #search-results.rk-cari-keluar{animation:none}
+}
+html.rk-tenang body.rk #open-form-btn.rk-fab-keluar,html.rk-tenang body.rk #open-form-btn.rk-fab-masuk,
+html.rk-tenang body.rk #open-form-btn.rk-fab-masuk > *,
+html.rk-tenang body.rk #search-results.rk-cari-masuk,html.rk-tenang body.rk #search-results.rk-cari-masuk > *,
+html.rk-tenang body.rk #search-results.rk-cari-keluar{animation:none}
